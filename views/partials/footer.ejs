@@ -1,0 +1,105 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="site-footer__grid">
+      <!-- 1. Brand & Business Summary Block -->
+      <div class="site-footer__col site-footer__col--brand">
+        <a href="/" class="site-footer__logo-link" aria-label="<%= business.brandName %> home">
+          <img src="/images/brand/logo.svg" alt="<%= business.brandName %>" width="180" height="36" class="site-footer__logo-img">
+        </a>
+        
+        <% if (hasValue(business.tagline)) { %>
+          <p class="site-footer__tagline"><%= business.tagline %></p>
+        <% } %>
+
+        <% if (hasValue(business.dealsIn)) { %>
+          <p class="site-footer__deals">
+            <strong class="site-footer__label-lead">Specialised in:</strong><br>
+            <%= business.dealsIn.join(' · ') %>
+          </p>
+        <% } %>
+      </div>
+
+      <!-- 2. Store Location & Address Block -->
+      <div class="site-footer__col site-footer__col--address">
+        <h3 class="site-footer__heading">Store Location</h3>
+        <% const addressLines = getAddressParts(); %>
+        <% if (addressLines.length > 0) { %>
+          <address class="site-footer__address">
+            <% addressLines.forEach(function(line, idx) { %>
+              <span><%= line %></span><%= idx < addressLines.length - 1 ? '<br>' : '' %>
+            <% }); %>
+          </address>
+        <% } %>
+      </div>
+
+      <!-- 3. Direct Contact Block -->
+      <div class="site-footer__col site-footer__col--contact">
+        <h3 class="site-footer__heading">Customer Desk</h3>
+        <ul class="site-footer__contact-list">
+          <% if (hasValue(business.phone.display) && hasValue(business.phone.tel)) { %>
+            <li>
+              <span class="site-footer__contact-icon" aria-hidden="true">📞</span>
+              <a href="<%= business.phone.tel %>" class="site-footer__link site-footer__link--highlight">
+                <%= business.phone.display %>
+              </a>
+            </li>
+          <% } %>
+
+          <% if (hasValue(business.phone.whatsapp)) { %>
+            <li>
+              <span class="site-footer__contact-icon" aria-hidden="true">💬</span>
+              <a href="https://wa.me/<%= business.phone.whatsapp %>" class="site-footer__link" target="_blank" rel="noopener noreferrer">
+                WhatsApp: <%= business.phone.whatsapp %>
+              </a>
+            </li>
+          <% } %>
+
+          <% if (hasValue(business.email)) { %>
+            <li>
+              <span class="site-footer__contact-icon" aria-hidden="true">✉️</span>
+              <a href="mailto:<%= business.email %>" class="site-footer__link">
+                <%= business.email %>
+              </a>
+            </li>
+          <% } %>
+
+          <% if (hasValue(business.hours)) { %>
+            <li>
+              <span class="site-footer__contact-icon" aria-hidden="true">🕒</span>
+              <span><%= business.hours %></span>
+            </li>
+          <% } %>
+        </ul>
+      </div>
+
+      <!-- 4. Quick Links & Policies -->
+      <div class="site-footer__col site-footer__col--links">
+        <h3 class="site-footer__heading">Quick Navigation</h3>
+        <ul class="site-footer__links-list">
+          <li><a href="/mobile" class="site-footer__link">Mobile Phones</a></li>
+          <li><a href="/utilities" class="site-footer__link">Utility Payments</a></li>
+          <li><a href="/gift-cards" class="site-footer__link">Gift Vouchers</a></li>
+          <li><a href="/retailer/login" class="site-footer__link">Retailer Portal</a></li>
+          <li><a href="/privacy-policy" class="site-footer__link">Privacy Policy</a></li>
+          <li><a href="/refund-policy" class="site-footer__link">Refund Policy</a></li>
+          <li><a href="/terms" class="site-footer__link">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Legal Line & Attribution -->
+    <div class="site-footer__bottom">
+      <p class="site-footer__copyright">
+        &copy; <%= currentYear %> <%= business.legalName %>. All rights reserved.
+      </p>
+
+      <% if (hasValue(business.legal.gst)) { %>
+        <p class="site-footer__legal-item">GST: <%= business.legal.gst %></p>
+      <% } %>
+
+      <% if (hasValue(business.legal.registration)) { %>
+        <p class="site-footer__legal-item">Reg: <%= business.legal.registration %></p>
+      <% } %>
+    </div>
+  </div>
+</footer>

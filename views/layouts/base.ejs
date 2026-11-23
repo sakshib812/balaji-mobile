@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle : business.brandName %></title>
+  <meta name="description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : (business.brandName + ' - Retail & Utility Services') %>">
+  <meta name="theme-color" content="#0F172A">
+
+  <!-- Open Graph Basics -->
+  <meta property="og:title" content="<%= typeof pageTitle !== 'undefined' ? pageTitle : business.brandName %>">
+  <meta property="og:description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : (business.brandName + ' - Retail & Utility Services') %>">
+  <meta property="og:site_name" content="<%= business.brandName %>">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/images/brand/logo.svg" type="image/svg+xml">
+
+  <!-- Progressive Enhancement: Add .js class to <html> immediately -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Core Stylesheets in strict cascade order -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/motion.css">
+</head>
+<body>
+  <!-- Accessible Skip-to-Content Link -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Global Header -->
+  <%- include('../partials/header') %>
+
+  <!-- Main Landmark -->
+  <main id="main">
+    <%- body %>
+  </main>
+
+  <!-- Global Footer -->
+  <%- include('../partials/footer') %>
+
+  <!-- Deferred Scripts -->
+  <script src="/js/motion.js" defer></script>
+</body>
+</html>
