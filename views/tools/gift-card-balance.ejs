@@ -1,0 +1,455 @@
+<div class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-16);">
+
+  <!-- Tool Hero Banner -->
+  <header style="text-align: center; max-width: 800px; margin: 0 auto var(--space-10) auto;">
+    <div style="display: inline-flex; align-items: center; gap: var(--space-2); background: rgba(0, 102, 255, 0.08); border: 1px solid rgba(0, 102, 255, 0.2); color: var(--color-brand); padding: 4px 12px; border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-3);">
+      ⚡ Automated Verification Engine
+    </div>
+    <h1 style="font-size: var(--text-3xl); font-weight: 900; color: var(--color-brand); margin-bottom: var(--space-3); line-height: 1.2;">
+      Gift Card Balance & Validity Check Software
+    </h1>
+    <p style="font-size: var(--text-base); color: var(--color-text-muted); line-height: 1.6;">
+      Instant multi-brand voucher balance lookup, validity checks, and automated bulk Excel / CSV batch processing for retail merchants and customers.
+    </p>
+
+    <!-- Quick Stats Summary -->
+    <div style="display: flex; justify-content: center; gap: var(--space-6); margin-top: var(--space-6); flex-wrap: wrap; font-size: var(--text-xs); color: var(--color-text-muted);">
+      <div>Verified Cards in Registry: <strong style="color: var(--color-text);"><%= stats.totalCardsInRegistry %></strong></div>
+      <div>•</div>
+      <div>Total Enquiries Run: <strong style="color: var(--color-text);"><%= stats.totalEnquiries %></strong></div>
+      <div>•</div>
+      <div>Bulk Batches Cleared: <strong style="color: var(--color-text);"><%= stats.totalBatches %></strong></div>
+    </div>
+  </header>
+
+  <!-- Main Software Card with Tabs -->
+  <div style="max-width: 900px; margin: 0 auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden;">
+
+    <!-- Tab Navigation -->
+    <div style="display: flex; border-bottom: 1px solid var(--color-border); background: #F8FAFC;">
+      <button type="button" id="tab-btn-single" class="tab-trigger active" style="flex: 1; padding: var(--space-4); border: none; background: #FFFFFF; font-weight: 700; font-size: var(--text-sm); color: var(--color-brand); cursor: pointer; border-bottom: 3px solid var(--color-brand); display: flex; align-items: center; justify-content: center; gap: var(--space-2);">
+        💳 Single Card Check
+      </button>
+      <button type="button" id="tab-btn-bulk" class="tab-trigger" style="flex: 1; padding: var(--space-4); border: none; background: transparent; font-weight: 600; font-size: var(--text-sm); color: var(--color-text-muted); cursor: pointer; border-bottom: 3px solid transparent; display: flex; align-items: center; justify-content: center; gap: var(--space-2);">
+        📂 Bulk Excel / CSV Batch Verification
+      </button>
+    </div>
+
+    <!-- TAB 1: Single Card Verification -->
+    <div id="tab-pane-single" style="padding: var(--space-8);">
+      <h2 style="font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-2);">
+        Verify Voucher Balance & Expiry
+      </h2>
+      <p style="font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-6);">
+        Select the card issuer brand and enter the voucher code along with the secret PIN.
+      </p>
+
+      <!-- Quick Test Sample Pills -->
+      <div style="background: #F1F5F9; border-radius: var(--radius-sm); padding: var(--space-3); margin-bottom: var(--space-6);">
+        <div style="font-size: var(--text-xs); font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; margin-bottom: var(--space-2);">
+          Quick Demo Card Pre-fills:
+        </div>
+        <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+          <button type="button" class="btn-demo-pill" data-brand="Amazon" data-card="AMZN-8832-1094-7721" data-pin="4821" style="font-size: var(--text-xs); padding: 4px 10px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-full); cursor: pointer;">
+            Amazon (₹2,500)
+          </button>
+          <button type="button" class="btn-demo-pill" data-brand="Flipkart" data-card="FLPK-4421-9982-1049" data-pin="9921" style="font-size: var(--text-xs); padding: 4px 10px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-full); cursor: pointer;">
+            Flipkart (₹1,000)
+          </button>
+          <button type="button" class="btn-demo-pill" data-brand="Croma" data-card="CRMA-7712-4439-0012" data-pin="5566" style="font-size: var(--text-xs); padding: 4px 10px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-full); cursor: pointer;">
+            Croma (₹5,000)
+          </button>
+          <button type="button" class="btn-demo-pill" data-brand="Swiggy" data-card="SWGY-3321-7788-9944" data-pin="7788" style="font-size: var(--text-xs); padding: 4px 10px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-full); cursor: pointer;">
+            Swiggy (Redeemed/0)
+          </button>
+          <button type="button" class="btn-demo-pill" data-brand="Zomato" data-card="ZMTO-9988-1122-3344" data-pin="1122" style="font-size: var(--text-xs); padding: 4px 10px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-full); cursor: pointer;">
+            Zomato (Expired)
+          </button>
+        </div>
+      </div>
+
+      <form id="single-card-form">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-4);">
+          <div class="form-group">
+            <label for="sc-brand" class="form-label" style="font-weight: 600;">Gift Card Brand *</label>
+            <select id="sc-brand" class="form-input" required>
+              <option value="Amazon">Amazon Pay Gift Card</option>
+              <option value="Flipkart">Flipkart E-Gift Voucher</option>
+              <option value="Croma">Croma Retail Voucher</option>
+              <option value="Myntra">Myntra Fashion Voucher</option>
+              <option value="Swiggy">Swiggy Money Voucher</option>
+              <option value="Zomato">Zomato Dining & Delivery</option>
+              <option value="BookMyShow">BookMyShow Movie Voucher</option>
+              <option value="MakeMyTrip">MakeMyTrip Holiday Card</option>
+              <option value="Brand Voucher">Other Brand Voucher</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sc-card" class="form-label" style="font-weight: 600;">Card / Voucher Number *</label>
+            <input type="text" id="sc-card" class="form-input" required placeholder="e.g. AMZN-8832-1094-7721" style="font-family: monospace; text-transform: uppercase;">
+          </div>
+
+          <div class="form-group">
+            <label for="sc-pin" class="form-label" style="font-weight: 600;">Security PIN / CVV *</label>
+            <input type="password" id="sc-pin" class="form-input" required placeholder="••••" maxlength="8">
+          </div>
+        </div>
+
+        <button type="submit" id="sc-submit-btn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: var(--space-3); font-size: var(--text-base); font-weight: 700;">
+          🔍 Check Card Balance & Validity Now
+        </button>
+      </form>
+
+      <!-- Single Card Result Display -->
+      <div id="sc-result-box" style="display: none; margin-top: var(--space-8); border: 2px solid #E2E8F0; border-radius: var(--radius-md); padding: var(--space-6); background: #F8FAFC;">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <!-- TAB 2: Bulk Batch Verification -->
+    <div id="tab-pane-bulk" style="display: none; padding: var(--space-8);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-2);">
+        <h2 style="font-size: var(--text-lg); font-weight: 700;">
+          Bulk Gift Card Batch Processing Software
+        </h2>
+        <a href="/tools/gift-card-balance/sample-template.csv" class="btn btn-outline" style="font-size: var(--text-xs); padding: 4px 10px;">
+          📥 Download Sample CSV Template
+        </a>
+      </div>
+      <p style="font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-6);">
+        Upload a spreadsheet (.csv, .txt) or paste multi-card records below. Columns: <code>Brand, CardNumber, PIN</code>.
+      </p>
+
+      <form id="bulk-upload-form">
+        <!-- File Dropzone -->
+        <div style="border: 2px dashed var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); text-align: center; background: #F8FAFC; margin-bottom: var(--space-4);">
+          <div style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">📁</div>
+          <label for="bulk-file-input" style="font-weight: 700; color: var(--color-brand); cursor: pointer; text-decoration: underline;">
+            Click to upload your CSV file
+          </label>
+          <span style="font-size: var(--text-xs); color: var(--color-text-muted);"> or drag and drop here</span>
+          <input type="file" id="bulk-file-input" accept=".csv,.txt" style="display: block; margin: var(--space-2) auto 0 auto; font-size: var(--text-xs);">
+        </div>
+
+        <div style="text-align: center; margin-bottom: var(--space-4); font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 700; text-transform: uppercase;">
+          — OR PASTE RECORDS DIRECTLY —
+        </div>
+
+        <!-- Direct Paste Area -->
+        <div class="form-group" style="margin-bottom: var(--space-6);">
+          <textarea id="bulk-text-input" class="form-input" rows="5" placeholder="Amazon,AMZN-8832-1094-7721,4821&#10;Flipkart,FLPK-4421-9982-1049,9921&#10;Croma,CRMA-7712-4439-0012,5566" style="font-family: monospace; font-size: var(--text-xs);"></textarea>
+        </div>
+
+        <button type="submit" id="bulk-submit-btn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: var(--space-3); font-size: var(--text-base); font-weight: 700;">
+          ⚡ Process Batch Verification
+        </button>
+      </form>
+
+      <!-- Bulk Result Box -->
+      <div id="bulk-result-box" style="display: none; margin-top: var(--space-8);">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Trust Bar -->
+  <div style="max-width: 900px; margin: var(--space-8) auto 0 auto; display: flex; justify-content: space-around; flex-wrap: wrap; gap: var(--space-4); font-size: var(--text-xs); color: var(--color-text-muted); text-align: center;">
+    <div>🔒 256-Bit SSL Encrypted Verification</div>
+    <div>⚡ Direct Gateway Validation</div>
+    <div>🏢 Supported by Balaji Mobile Maur Mandi</div>
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    // Tab toggling
+    const tabSingleBtn = document.getElementById('tab-btn-single');
+    const tabBulkBtn = document.getElementById('tab-btn-bulk');
+    const paneSingle = document.getElementById('tab-pane-single');
+    const paneBulk = document.getElementById('tab-pane-bulk');
+
+    tabSingleBtn.addEventListener('click', function() {
+      tabSingleBtn.style.background = '#FFFFFF';
+      tabSingleBtn.style.color = 'var(--color-brand)';
+      tabSingleBtn.style.borderBottom = '3px solid var(--color-brand)';
+
+      tabBulkBtn.style.background = 'transparent';
+      tabBulkBtn.style.color = 'var(--color-text-muted)';
+      tabBulkBtn.style.borderBottom = '3px solid transparent';
+
+      paneSingle.style.display = 'block';
+      paneBulk.style.display = 'none';
+    });
+
+    tabBulkBtn.addEventListener('click', function() {
+      tabBulkBtn.style.background = '#FFFFFF';
+      tabBulkBtn.style.color = 'var(--color-brand)';
+      tabBulkBtn.style.borderBottom = '3px solid var(--color-brand)';
+
+      tabSingleBtn.style.background = 'transparent';
+      tabSingleBtn.style.color = 'var(--color-text-muted)';
+      tabSingleBtn.style.borderBottom = '3px solid transparent';
+
+      paneBulk.style.display = 'block';
+      paneSingle.style.display = 'none';
+    });
+
+    // Demo pills fill
+    document.querySelectorAll('.btn-demo-pill').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.getElementById('sc-brand').value = this.getAttribute('data-brand');
+        document.getElementById('sc-card').value = this.getAttribute('data-card');
+        document.getElementById('sc-pin').value = this.getAttribute('data-pin');
+      });
+    });
+
+    // Single Form Submit
+    const singleForm = document.getElementById('single-card-form');
+    const scSubmitBtn = document.getElementById('sc-submit-btn');
+    const scResultBox = document.getElementById('sc-result-box');
+
+    singleForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      scSubmitBtn.disabled = true;
+      scSubmitBtn.innerText = 'Verifying with Gateway...';
+      scResultBox.style.display = 'none';
+
+      const payload = {
+        brand: document.getElementById('sc-brand').value,
+        cardNumber: document.getElementById('sc-card').value,
+        pinCode: document.getElementById('sc-pin').value
+      };
+
+      try {
+        const res = await fetch('/api/gift-cards/verify-balance', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.success && data.result) {
+          const r = data.result;
+          let badgeColor = '#047857';
+          let badgeBg = '#D1FAE5';
+          let statusText = 'VALID & ACTIVE';
+
+          if (r.status === 'invalid_pin') {
+            badgeColor = '#B45309';
+            badgeBg = '#FEF3C7';
+            statusText = 'INVALID PIN / CVV';
+          } else if (r.status === 'expired') {
+            badgeColor = '#991B1B';
+            badgeBg = '#FEE2E2';
+            statusText = 'EXPIRED VOUCHER';
+          } else if (r.status === 'zero_balance') {
+            badgeColor = '#64748B';
+            badgeBg = '#F1F5F9';
+            statusText = 'FULLY REDEEMED (₹0)';
+          } else if (r.status === 'not_found') {
+            badgeColor = '#991B1B';
+            badgeBg = '#FEE2E2';
+            statusText = 'CARD NOT FOUND';
+          } else if (r.status === 'blocked') {
+            badgeColor = '#991B1B';
+            badgeBg = '#FEE2E2';
+            statusText = 'CARD BLOCKED';
+          }
+
+          scResultBox.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
+              <div>
+                <span style="font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; color: var(--color-text-muted); letter-spacing: 0.05em;">
+                  ${r.brand} Verification Result
+                </span>
+                <h3 style="font-size: var(--text-xl); font-weight: 800; color: var(--color-brand); margin-top: 2px;">
+                  ${r.cardNumberMasked}
+                </h3>
+                <div style="font-size: var(--text-xs); color: var(--color-text-muted);">
+                  Audit Reference: <strong>${r.reference}</strong>
+                </div>
+              </div>
+
+              <div>
+                <span style="display: inline-block; padding: 6px 14px; border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 800; background: ${badgeBg}; color: ${badgeColor}; letter-spacing: 0.05em;">
+                  ${statusText}
+                </span>
+              </div>
+            </div>
+
+            <div style="background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); text-align: center; margin-bottom: var(--space-4);">
+              <span style="font-size: var(--text-xs); text-transform: uppercase; font-weight: 700; color: var(--color-text-muted);">
+                Available Gift Card Balance
+              </span>
+              <div style="font-size: 36px; font-weight: 900; color: ${r.status === 'valid' ? '#047857' : 'var(--color-brand)'}; margin-top: 4px;">
+                ₹${r.balance.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </div>
+              <div style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 4px;">
+                ${r.expiryDate ? `Valid Until: <strong>${new Date(r.expiryDate).toLocaleDateString('en-IN')}</strong>` : 'Lifetime Validity / No Expiry Date'}
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: var(--text-xs); color: var(--color-text-muted); flex-wrap: wrap; gap: var(--space-2);">
+              <span>Checked on: ${new Date(r.verifiedAt).toLocaleString('en-IN')}</span>
+              <a href="/gift-cards" style="color: var(--color-brand); font-weight: 700; text-decoration: underline;">
+                Need More Brand Vouchers? Order Now →
+              </a>
+            </div>
+          `;
+          scResultBox.style.display = 'block';
+        } else {
+          scResultBox.innerHTML = `
+            <div style="color: #991B1B; background: #FEF2F2; border: 1px solid #FCA5A5; padding: var(--space-4); border-radius: var(--radius-sm); font-size: var(--text-sm);">
+              ${data.message || 'Verification could not be processed.'}
+            </div>
+          `;
+          scResultBox.style.display = 'block';
+        }
+      } catch (err) {
+        scResultBox.innerHTML = `
+          <div style="color: #991B1B; background: #FEF2F2; border: 1px solid #FCA5A5; padding: var(--space-4); border-radius: var(--radius-sm); font-size: var(--text-sm);">
+            Network or server connection failed. Please try again.
+          </div>
+        `;
+        scResultBox.style.display = 'block';
+      } finally {
+        scSubmitBtn.disabled = false;
+        scSubmitBtn.innerText = '🔍 Check Card Balance & Validity Now';
+      }
+    });
+
+    // Bulk Form Submit
+    const bulkForm = document.getElementById('bulk-upload-form');
+    const bulkSubmitBtn = document.getElementById('bulk-submit-btn');
+    const bulkResultBox = document.getElementById('bulk-result-box');
+    const bulkFileInput = document.getElementById('bulk-file-input');
+    const bulkTextInput = document.getElementById('bulk-text-input');
+
+    bulkForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      bulkSubmitBtn.disabled = true;
+      bulkSubmitBtn.innerText = 'Processing Batch Queue...';
+      bulkResultBox.style.display = 'none';
+
+      const formData = new FormData();
+      if (bulkFileInput.files.length > 0) {
+        formData.append('bulkFile', bulkFileInput.files[0]);
+      } else if (bulkTextInput.value.trim().length > 0) {
+        formData.append('batchText', bulkTextInput.value.trim());
+      } else {
+        alert('Please either upload a CSV file or paste records into the text box.');
+        bulkSubmitBtn.disabled = false;
+        bulkSubmitBtn.innerText = '⚡ Process Batch Verification';
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/gift-cards/bulk-verify', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+
+        if (data.success && data.batch) {
+          const b = data.batch;
+          let rowsHtml = '';
+          b.results.forEach(item => {
+            rowsHtml += `
+              <tr>
+                <td><code>${item.reference}</code></td>
+                <td><strong>${item.brand}</strong></td>
+                <td><code>${item.cardNumberMasked}</code></td>
+                <td>
+                  <span style="display: inline-block; padding: 2px 8px; border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; background: ${item.status === 'valid' ? '#D1FAE5' : '#FEE2E2'}; color: ${item.status === 'valid' ? '#047857' : '#991B1B'};">
+                    ${item.status}
+                  </span>
+                </td>
+                <td style="text-align: right; font-weight: 700;">₹${item.balance.toFixed(2)}</td>
+                <td>${item.expiryDate ? new Date(item.expiryDate).toLocaleDateString('en-IN') : 'N/A'}</td>
+              </tr>
+            `;
+          });
+
+          bulkResultBox.innerHTML = `
+            <div style="border-top: 2px solid var(--color-border); padding-top: var(--space-6);">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-6);">
+                <div>
+                  <h3 style="font-size: var(--text-xl); font-weight: 800; color: var(--color-brand); margin-bottom: 2px;">
+                    Batch Results Summary (${b.batchId})
+                  </h3>
+                  <div style="font-size: var(--text-xs); color: var(--color-text-muted);">
+                    File: <strong>${b.fileName}</strong> | Processed at: ${new Date(b.createdAt).toLocaleTimeString('en-IN')}
+                  </div>
+                </div>
+
+                <a href="/api/gift-cards/export-batch/${b.batchId}" class="btn btn-primary" style="font-size: var(--text-xs); font-weight: 700;">
+                  📥 Download Report (CSV)
+                </a>
+              </div>
+
+              <!-- Metrics -->
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6);">
+                <div style="background: #F8FAFC; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-4); text-align: center;">
+                  <div style="font-size: var(--text-xs); font-weight: 700; color: var(--color-text-muted);">Total Processed</div>
+                  <div style="font-size: var(--text-2xl); font-weight: 800; color: var(--color-brand);">${b.totalCards}</div>
+                </div>
+                <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: var(--radius-sm); padding: var(--space-4); text-align: center;">
+                  <div style="font-size: var(--text-xs); font-weight: 700; color: #166534;">Valid & Active</div>
+                  <div style="font-size: var(--text-2xl); font-weight: 800; color: #15803D;">${b.validCards}</div>
+                </div>
+                <div style="background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: var(--radius-sm); padding: var(--space-4); text-align: center;">
+                  <div style="font-size: var(--text-xs); font-weight: 700; color: #991B1B;">Invalid / Expired</div>
+                  <div style="font-size: var(--text-2xl); font-weight: 800; color: #DC2626;">${b.invalidCards}</div>
+                </div>
+                <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: var(--radius-sm); padding: var(--space-4); text-align: center;">
+                  <div style="font-size: var(--text-xs); font-weight: 700; color: #1E40AF;">Total Value</div>
+                  <div style="font-size: var(--text-2xl); font-weight: 800; color: #1D4ED8;">₹${b.totalValue.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
+                </div>
+              </div>
+
+              <!-- Table -->
+              <div style="overflow-x: auto; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-md);">
+                <table style="width: 100%; border-collapse: collapse; font-size: var(--text-xs); text-align: left;">
+                  <thead style="background: #F8FAFC; border-bottom: 1px solid var(--color-border);">
+                    <tr>
+                      <th style="padding: 10px;">Reference</th>
+                      <th style="padding: 10px;">Brand</th>
+                      <th style="padding: 10px;">Masked Card</th>
+                      <th style="padding: 10px;">Status</th>
+                      <th style="padding: 10px; text-align: right;">Balance</th>
+                      <th style="padding: 10px;">Expiry</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rowsHtml}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          bulkResultBox.style.display = 'block';
+        } else {
+          bulkResultBox.innerHTML = `
+            <div style="color: #991B1B; background: #FEF2F2; border: 1px solid #FCA5A5; padding: var(--space-4); border-radius: var(--radius-sm); font-size: var(--text-sm);">
+              ${data.message || 'Batch verification failed.'}
+            </div>
+          `;
+          bulkResultBox.style.display = 'block';
+        }
+      } catch (err) {
+        bulkResultBox.innerHTML = `
+          <div style="color: #991B1B; background: #FEF2F2; border: 1px solid #FCA5A5; padding: var(--space-4); border-radius: var(--radius-sm); font-size: var(--text-sm);">
+            Failed to process batch upload. Please check your CSV format and network connection.
+          </div>
+        `;
+        bulkResultBox.style.display = 'block';
+      } finally {
+        bulkSubmitBtn.disabled = false;
+        bulkSubmitBtn.innerText = '⚡ Process Batch Verification';
+      }
+    });
+  })();
+</script>

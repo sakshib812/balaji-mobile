@@ -19,6 +19,7 @@ const db = new DatabaseSync(DB_PATH);
 // Enable WAL mode & foreign keys
 db.exec('PRAGMA journal_mode = WAL;');
 db.exec('PRAGMA foreign_keys = ON;');
+db.exec('PRAGMA busy_timeout = 5000;');
 
 // Execute Schema
 const schemaSql = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf-8');
@@ -89,6 +90,36 @@ db.exec(schemaSql);
   }
 })();
 
+// Auto-seed Sample Gift Cards for Phase 5 Tool Verification
+(function seedPhase5GiftCards() {
+  const sampleCards = [
+    { brand: 'Amazon', card: 'AMZN-8832-1094-7721', pin: '4821', initBal: 2500, currBal: 2500, status: 'active', exp: '2027-12-31' },
+    { brand: 'Flipkart', card: 'FLPK-4421-9982-1049', pin: '9921', initBal: 1000, currBal: 1000, status: 'active', exp: '2027-06-30' },
+    { brand: 'Myntra', card: 'MYNT-1123-5564-8890', pin: '1234', initBal: 500, currBal: 500, status: 'active', exp: '2027-08-15' },
+    { brand: 'Croma', card: 'CRMA-7712-4439-0012', pin: '5566', initBal: 5000, currBal: 5000, status: 'active', exp: '2028-01-01' },
+    { brand: 'Swiggy', card: 'SWGY-3321-7788-9944', pin: '7788', initBal: 750, currBal: 0, status: 'redeemed', exp: '2027-10-10' },
+    { brand: 'Zomato', card: 'ZMTO-9988-1122-3344', pin: '1122', initBal: 250, currBal: 250, status: 'expired', exp: '2024-01-01' },
+    { brand: 'BookMyShow', card: 'BMSH-5544-2211-6677', pin: '3344', initBal: 1500, currBal: 1500, status: 'active', exp: '2027-11-20' },
+    { brand: 'MakeMyTrip', card: 'MMTR-8811-9922-4455', pin: '6677', initBal: 10000, currBal: 10000, status: 'active', exp: '2028-05-15' }
+  ];
+
+  for (const c of sampleCards) {
+    const existing = db.prepare('SELECT id FROM gift_card_registry WHERE card_number = ?').get(c.card);
+    if (!existing) {
+      db.prepare(`
+        INSERT INTO gift_card_registry (brand, card_number, pin_code, initial_balance, current_balance, status, expiry_date)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+      `).run(c.brand, c.card, c.pin, c.initBal, c.currBal, c.status, c.exp);
+    } else {
+      db.prepare(`
+        UPDATE gift_card_registry
+        SET pin_code = ?, current_balance = ?, status = ?, expiry_date = ?
+        WHERE card_number = ?
+      `).run(c.pin, c.currBal, c.status, c.exp, c.card);
+    }
+  }
+})();
+
 // Reference generator: BM-{TYPE}-{YEAR}-{NNNN}
 function getNextReference(type) {
   const prefixMap = {
@@ -139,6 +170,44 @@ function getNextTransactionReference() {
   }
 
   return `BM-TXN-${year}-${nextNum}`;
+}
+
+// Gift Card Enquiry Reference: BM-GCB-{YEAR}-{NNNN}
+function getNextGiftCardEnquiryReference() {
+  const year = new Date().getFullYear();
+  const searchPrefix = `BM-GCB-${year}-`;
+  const row = db.prepare(`
+    SELECT reference FROM gift_card_enquiries
+    WHERE reference LIKE ?
+    ORDER BY id DESC LIMIT 1
+  `).get(`${searchPrefix}%`);
+
+  let nextNum = 1001;
+  if (row && row.reference) {
+    const parts = row.reference.split('-');
+    const lastNum = parseInt(parts[parts.length - 1], 10);
+    if (!isNaN(lastNum)) nextNum = lastNum + 1;
+  }
+  return `BM-GCB-${year}-${nextNum}`;
+}
+
+// Gift Card Batch Reference: BM-BATCH-{YEAR}-{NNNN}
+function getNextBatchReference() {
+  const year = new Date().getFullYear();
+  const searchPrefix = `BM-BATCH-${year}-`;
+  const row = db.prepare(`
+    SELECT batch_id FROM gift_card_batches
+    WHERE batch_id LIKE ?
+    ORDER BY id DESC LIMIT 1
+  `).get(`${searchPrefix}%`);
+
+  let nextNum = 1001;
+  if (row && row.batch_id) {
+    const parts = row.batch_id.split('-');
+    const lastNum = parseInt(parts[parts.length - 1], 10);
+    if (!isNaN(lastNum)) nextNum = lastNum + 1;
+  }
+  return `BM-BATCH-${year}-${nextNum}`;
 }
 
 // Data Access Methods
@@ -659,6 +728,214 @@ const dbLayer = {
       totalWalletBalance,
       totalPendingTxns,
       totalProcessedVolume
+    };
+  },
+
+  // =========================================================================
+  // Phase 5: Gift Card Balance Software / Tool Methods
+  // =========================================================================
+
+  // Single Card Balance & Validity Check
+  verifySingleGiftCard({ brand, cardNumber, pinCode, queriedBy = 'Public', batchId = null }) {
+    if (!cardNumber || !pinCode) {
+      throw new Error('Card Number and PIN Code are required.');
+    }
+
+    const cleanCard = cardNumber.toString().trim().toUpperCase();
+    const cleanPin = pinCode.toString().trim();
+    const ref = getNextGiftCardEnquiryReference();
+    const now = new Date().toISOString();
+
+    // Mask card number: show first 4 and last 4 (e.g. AMZN-••••-••••-7721)
+    const digitsOnly = cleanCard.replace(/[^A-Z0-9]/g, '');
+    let masked = cleanCard;
+    if (digitsOnly.length >= 8) {
+      const start = digitsOnly.slice(0, 4);
+      const end = digitsOnly.slice(-4);
+      masked = `${start}-••••-••••-${end}`;
+    } else {
+      masked = `••••-${digitsOnly.slice(-4)}`;
+    }
+
+    // Try finding exact or normalized match in registry
+    let cardRow = db.prepare('SELECT * FROM gift_card_registry WHERE card_number = ?').get(cleanCard);
+    if (!cardRow) {
+      const allRows = db.prepare('SELECT * FROM gift_card_registry').all();
+      cardRow = allRows.find(r => r.card_number.replace(/[^A-Z0-9]/g, '') === digitsOnly);
+    }
+
+    let status = 'not_found';
+    let balance = 0.00;
+    let expiry = null;
+
+    if (!cardRow) {
+      status = 'not_found';
+    } else if (cardRow.pin_code !== cleanPin) {
+      status = 'invalid_pin';
+      expiry = cardRow.expiry_date;
+    } else if (new Date(cardRow.expiry_date) < new Date()) {
+      status = 'expired';
+      balance = cardRow.current_balance;
+      expiry = cardRow.expiry_date;
+    } else if (cardRow.status === 'blocked') {
+      status = 'blocked';
+      balance = cardRow.current_balance;
+      expiry = cardRow.expiry_date;
+    } else if (cardRow.status === 'redeemed' || cardRow.current_balance <= 0) {
+      status = 'zero_balance';
+      balance = 0.00;
+      expiry = cardRow.expiry_date;
+    } else {
+      status = 'valid';
+      balance = cardRow.current_balance;
+      expiry = cardRow.expiry_date;
+    }
+
+    const targetBrand = brand || (cardRow ? cardRow.brand : 'Brand Voucher');
+
+    // Save audit enquiry
+    db.prepare(`
+      INSERT INTO gift_card_enquiries (
+        reference, brand, card_number_masked, card_number_hash, queried_balance,
+        card_status, expiry_date, batch_id, queried_by, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      ref,
+      targetBrand,
+      masked,
+      digitsOnly,
+      balance,
+      status,
+      expiry,
+      batchId,
+      queriedBy,
+      now
+    );
+
+    return {
+      reference: ref,
+      brand: targetBrand,
+      cardNumberMasked: masked,
+      balance,
+      status,
+      expiryDate: expiry,
+      queriedBy,
+      verifiedAt: now
+    };
+  },
+
+  // Bulk Gift Cards Verification (Batch CSV / Excel processing)
+  verifyBulkGiftCards({ items, fileName = 'bulk_upload.csv', queriedBy = 'Public' }) {
+    if (!Array.isArray(items) || items.length === 0) {
+      throw new Error('No gift card records provided for bulk verification.');
+    }
+
+    const batchId = getNextBatchReference();
+    const results = [];
+    let validCount = 0;
+    let invalidCount = 0;
+    let totalValue = 0;
+
+    for (const item of items) {
+      const res = this.verifySingleGiftCard({
+        brand: item.brand,
+        cardNumber: item.cardNumber || item.card,
+        pinCode: item.pinCode || item.pin,
+        queriedBy,
+        batchId
+      });
+      results.push(res);
+      if (res.status === 'valid') {
+        validCount++;
+        totalValue += res.balance;
+      } else {
+        invalidCount++;
+      }
+    }
+
+    totalValue = parseFloat(totalValue.toFixed(2));
+    const now = new Date().toISOString();
+
+    db.prepare(`
+      INSERT INTO gift_card_batches (
+        batch_id, file_name, total_cards, valid_cards,
+        invalid_cards, total_value, created_by, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      batchId,
+      fileName,
+      items.length,
+      validCount,
+      invalidCount,
+      totalValue,
+      queriedBy,
+      now
+    );
+
+    return {
+      batchId,
+      fileName,
+      totalCards: items.length,
+      validCards: validCount,
+      invalidCards: invalidCount,
+      totalValue,
+      results,
+      createdAt: now
+    };
+  },
+
+  // Query Gift Card Enquiries
+  getGiftCardEnquiries({ limit = 50, offset = 0, brand = null, status = null, search = null } = {}) {
+    let sql = 'SELECT * FROM gift_card_enquiries WHERE 1=1';
+    const params = [];
+
+    if (brand && brand !== 'all') {
+      sql += ' AND brand = ?';
+      params.push(brand);
+    }
+    if (status && status !== 'all') {
+      sql += ' AND card_status = ?';
+      params.push(status);
+    }
+    if (search) {
+      sql += ' AND (reference LIKE ? OR card_number_masked LIKE ? OR batch_id LIKE ?)';
+      const wild = `%${search}%`;
+      params.push(wild, wild, wild);
+    }
+
+    sql += ' ORDER BY id DESC LIMIT ? OFFSET ?';
+    params.push(limit, offset);
+
+    return db.prepare(sql).all(...params);
+  },
+
+  // Query Gift Card Batches
+  getGiftCardBatches({ limit = 50, offset = 0 } = {}) {
+    return db.prepare('SELECT * FROM gift_card_batches ORDER BY id DESC LIMIT ? OFFSET ?').all(limit, offset);
+  },
+
+  // Get Batch by ID
+  getGiftCardBatchById(batchId) {
+    return db.prepare('SELECT * FROM gift_card_batches WHERE batch_id = ?').get(batchId);
+  },
+
+  // Get Items for a Batch
+  getGiftCardBatchItems(batchId) {
+    return db.prepare('SELECT * FROM gift_card_enquiries WHERE batch_id = ? ORDER BY id ASC').all(batchId);
+  },
+
+  // Gift Card System Stats for Admin
+  getGiftCardStats() {
+    const totalEnquiries = db.prepare('SELECT COUNT(*) as count FROM gift_card_enquiries').get().count;
+    const totalBatches = db.prepare('SELECT COUNT(*) as count FROM gift_card_batches').get().count;
+    const totalCardsInRegistry = db.prepare('SELECT COUNT(*) as count FROM gift_card_registry').get().count;
+    const totalActiveValue = db.prepare("SELECT COALESCE(SUM(current_balance), 0) as total FROM gift_card_registry WHERE status = 'active'").get().total;
+
+    return {
+      totalEnquiries,
+      totalBatches,
+      totalCardsInRegistry,
+      totalActiveValue
     };
   }
 };

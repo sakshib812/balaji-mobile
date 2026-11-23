@@ -126,3 +126,51 @@ CREATE INDEX IF NOT EXISTS idx_bill_txn_status ON bill_transactions(status);
 CREATE INDEX IF NOT EXISTS idx_bill_txn_created ON bill_transactions(created_at);
 CREATE INDEX IF NOT EXISTS idx_wallet_txn_retailer ON wallet_transactions(retailer_id);
 CREATE INDEX IF NOT EXISTS idx_wallet_txn_created ON wallet_transactions(created_at);
+
+-- ============================================================================
+-- Phase 5: Gift Card Balance Software / Tool
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS gift_card_registry (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  brand TEXT NOT NULL,
+  card_number TEXT UNIQUE NOT NULL,
+  pin_code TEXT NOT NULL,
+  initial_balance REAL NOT NULL,
+  current_balance REAL NOT NULL,
+  status TEXT NOT NULL DEFAULT 'active', -- 'active' | 'redeemed' | 'expired' | 'blocked'
+  expiry_date TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS gift_card_enquiries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  reference TEXT UNIQUE NOT NULL, -- e.g. BM-GCB-2026-1001
+  brand TEXT NOT NULL,
+  card_number_masked TEXT NOT NULL,
+  card_number_hash TEXT,
+  queried_balance REAL,
+  card_status TEXT NOT NULL, -- 'valid' | 'invalid_pin' | 'not_found' | 'expired' | 'zero_balance' | 'blocked'
+  expiry_date TEXT,
+  batch_id TEXT,
+  queried_by TEXT NOT NULL DEFAULT 'Public',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS gift_card_batches (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  batch_id TEXT UNIQUE NOT NULL, -- e.g. BM-BATCH-2026-1001
+  file_name TEXT NOT NULL,
+  total_cards INTEGER NOT NULL DEFAULT 0,
+  valid_cards INTEGER NOT NULL DEFAULT 0,
+  invalid_cards INTEGER NOT NULL DEFAULT 0,
+  total_value REAL NOT NULL DEFAULT 0.00,
+  created_by TEXT NOT NULL DEFAULT 'Public',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_gift_card_num ON gift_card_registry(card_number);
+CREATE INDEX IF NOT EXISTS idx_gift_card_brand ON gift_card_registry(brand);
+CREATE INDEX IF NOT EXISTS idx_gc_enquiries_ref ON gift_card_enquiries(reference);
+CREATE INDEX IF NOT EXISTS idx_gc_enquiries_batch ON gift_card_enquiries(batch_id);
+CREATE INDEX IF NOT EXISTS idx_gc_batches_id ON gift_card_batches(batch_id);

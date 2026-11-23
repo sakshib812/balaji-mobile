@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <link rel="icon" href="/images/brand/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <style>
+    body {
+      background-color: #F1F5F9;
+      min-height: 100vh;
+    }
+    .admin-navbar {
+      background: var(--color-brand);
+      color: #FFFFFF;
+      padding: var(--space-3) 0;
+      border-bottom: 2px solid var(--color-accent);
+    }
+  </style>
+</head>
+<body>
+
+  <%- include('partials/admin-nav') %>
+
+  <main style="padding: var(--space-8) 0 var(--space-16) 0;">
+    <div class="container">
+      <!-- Title & Action -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
+        <div>
+          <h1 style="font-size: var(--text-2xl); font-weight: 800; color: var(--color-brand); margin-bottom: var(--space-1);">
+            Gift Card Balance Software & Enquiry Audit
+          </h1>
+          <p style="color: var(--color-text-muted); font-size: var(--text-sm);">
+            Monitor customer & partner balance queries, card validity verifications, and bulk batch execution logs.
+          </p>
+        </div>
+
+        <a href="/tools/gift-card-balance" target="_blank" class="btn btn-primary" style="font-size: var(--text-sm); font-weight: 700;">
+          ⚡ Open Balance Software Tool &nearr;
+        </a>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="portal-grid-4">
+        <div class="portal-card" style="border-top: 4px solid var(--color-brand);">
+          <div class="card-label">Total Card Enquiries</div>
+          <div class="card-val"><%= stats.totalEnquiries %></div>
+          <div class="card-subtext">Lifetime verification requests</div>
+        </div>
+
+        <div class="portal-card" style="border-top: 4px solid #3B82F6;">
+          <div class="card-label">Bulk Batch Runs</div>
+          <div class="card-val"><%= stats.totalBatches %></div>
+          <div class="card-subtext">Excel / CSV uploads processed</div>
+        </div>
+
+        <div class="portal-card" style="border-top: 4px solid #10B981;">
+          <div class="card-label">Cards in Registry</div>
+          <div class="card-val"><%= stats.totalCardsInRegistry %></div>
+          <div class="card-subtext">Registered brand vouchers</div>
+        </div>
+
+        <div class="portal-card" style="border-top: 4px solid #047857;">
+          <div class="card-label">Active Registry Float</div>
+          <div class="card-val" style="color: #047857;">
+            ₹<%= stats.totalActiveValue.toLocaleString('en-IN') %>
+          </div>
+          <div class="card-subtext">Cumulative valid card balance</div>
+        </div>
+      </div>
+
+      <!-- Bulk Batches Table -->
+      <div style="margin-bottom: var(--space-8);">
+        <h2 style="font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-3);">
+          Recent Bulk Upload Batches
+        </h2>
+        <div class="portal-table-container">
+          <table class="portal-table">
+            <thead>
+              <tr>
+                <th>Batch Reference</th>
+                <th>File Name</th>
+                <th>Total Cards</th>
+                <th>Valid & Active</th>
+                <th>Invalid / Expired</th>
+                <th style="text-align: right;">Total Value</th>
+                <th>Uploaded By</th>
+                <th>Date & Time</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (batches && batches.length > 0) { %>
+                <% batches.forEach(b => { %>
+                  <tr>
+                    <td><strong><%= b.batch_id %></strong></td>
+                    <td><code><%= b.file_name %></code></td>
+                    <td><%= b.total_cards %></td>
+                    <td><span style="color: #047857; font-weight: 700;"><%= b.valid_cards %></span></td>
+                    <td><span style="color: #DC2626; font-weight: 700;"><%= b.invalid_cards %></span></td>
+                    <td style="text-align: right; font-weight: 800; color: #047857;">₹<%= b.total_value.toFixed(2) %></td>
+                    <td><%= b.created_by %></td>
+                    <td><%= new Date(b.created_at).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }) %></td>
+                    <td style="text-align: right;">
+                      <a href="/api/gift-cards/export-batch/<%= b.batch_id %>" class="btn btn-outline" style="padding: 2px 8px; font-size: var(--text-xs);">
+                        📥 Download CSV
+                      </a>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="9" style="text-align: center; padding: var(--space-6); color: var(--color-text-muted);">
+                    No bulk batches processed yet.
+                  </td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Single Enquiry Logs Table -->
+      <div>
+        <h2 style="font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-3);">
+          Individual Card Enquiry Logs
+        </h2>
+        <div class="portal-table-container">
+          <table class="portal-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Date & Time</th>
+                <th>Brand</th>
+                <th>Masked Card Number</th>
+                <th>Status</th>
+                <th style="text-align: right;">Verified Balance</th>
+                <th>Expiry Date</th>
+                <th>Queried By</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (enquiries && enquiries.length > 0) { %>
+                <% enquiries.forEach(e => { %>
+                  <tr>
+                    <td><strong><%= e.reference %></strong></td>
+                    <td><%= new Date(e.created_at).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }) %></td>
+                    <td><%= e.brand %></td>
+                    <td><code><%= e.card_number_masked %></code></td>
+                    <td>
+                      <span class="badge-status badge-<%= e.card_status === 'valid' ? 'successful' : 'failed' %>">
+                        <%= e.card_status %>
+                      </span>
+                    </td>
+                    <td style="text-align: right; font-weight: 700; color: <%= e.card_status === 'valid' ? '#047857' : 'inherit' %>;">
+                      ₹<%= (e.queried_balance || 0).toFixed(2) %>
+                    </td>
+                    <td><%= e.expiry_date || 'N/A' %></td>
+                    <td><%= e.queried_by %></td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="8" style="text-align: center; padding: var(--space-6); color: var(--color-text-muted);">
+                    No card enquiry logs found.
+                  </td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -302,4 +302,20 @@ router.get('/api/export-transactions', requireAdminAuth, (req, res) => {
   return res.send(csvContent);
 });
 
+// 15. Admin Gift Card Balance Software & Audit Desk
+router.get('/gift-cards', requireAdminAuth, (req, res) => {
+  const stats = dbLayer.getGiftCardStats();
+  const enquiries = dbLayer.getGiftCardEnquiries({ limit: 100 });
+  const batches = dbLayer.getGiftCardBatches({ limit: 50 });
+
+  res.render('admin/gift-cards', {
+    pageTitle: 'Gift Card Balance Enquiries & Batch Logs | Balaji Admin',
+    adminUser: req.session.user,
+    stats,
+    enquiries,
+    batches,
+    layout: false
+  });
+});
+
 module.exports = router;

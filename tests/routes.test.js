@@ -52,6 +52,7 @@ test('Every navigation route returns 200 OK (no 404s)', async () => {
     '/mobile',
     '/utilities',
     '/gift-cards',
+    '/tools/gift-card-balance',
     '/contact'
   ];
 

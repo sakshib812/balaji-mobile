@@ -16,6 +16,7 @@ const dbLayer = require('../db/database');
 const emailService = require('./services/email.service');
 const adminRoutes = require('./routes/admin.routes');
 const portalRoutes = require('./routes/portal.routes');
+const giftcardRoutes = require('./routes/giftcard.routes');
 
 const app = express();
 
@@ -45,7 +46,7 @@ app.use(
         fontSrc: ["'self'"],
         imgSrc: ["'self'", 'data:', 'blob:'],
         objectSrc: ["'none'"],
-        upgradeInsecureRequests: []
+        upgradeInsecureRequests: process.env.NODE_ENV === 'production' ? [] : null
       }
     },
     crossOriginEmbedderPolicy: false
@@ -211,6 +212,9 @@ app.use('/admin', adminRoutes);
 
 // Mount Retailer & Merchant B2B Portal Routes
 app.use('/portal', portalRoutes);
+
+// Mount Gift Card Balance Software & Tools Routes
+app.use('/', giftcardRoutes);
 
 // Redirect /retailer/login to /portal/login
 app.get('/retailer/login', (req, res) => res.redirect('/portal/login'));
