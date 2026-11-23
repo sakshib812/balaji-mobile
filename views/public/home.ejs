@@ -1,0 +1,110 @@
+<!-- Balaji Mobile: Home Page Shell (Phase 1 Baseline) -->
+<section class="hero-shell" style="padding: var(--space-16) 0 var(--space-12) 0; background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg) 100%); border-bottom: 1px solid var(--color-border-subtle);">
+  <div class="container">
+    <div class="hero-shell__content reveal" style="max-width: 800px; margin: 0 auto; text-align: center;">
+      <span class="badge badge--accent" style="margin-bottom: var(--space-4);">
+        Official Store · Maur Mandi
+      </span>
+
+      <h1 style="margin-bottom: var(--space-4); letter-spacing: -0.03em;">
+        <%= business.brandName %>
+      </h1>
+
+      <% if (hasValue(business.dealsIn)) { %>
+        <p style="font-size: var(--text-xl); color: var(--color-text-muted); line-height: var(--leading-relaxed); margin-bottom: var(--space-8);">
+          <%= business.dealsIn.join(' · ') %>
+        </p>
+      <% } %>
+
+      <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+        <a href="/mobile" class="btn btn--primary btn--lg">
+          Explore Mobile Catalog
+        </a>
+        <a href="/retailer/login" class="btn btn--secondary btn--lg">
+          Retailer Portal
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Three Core Pillars Section -->
+<section style="padding: var(--space-16) 0;">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-heading__eyebrow">Our Core Services</span>
+      <h2 class="section-heading__title">Everything You Need Under One Roof</h2>
+      <p class="section-heading__lead">
+        From the newest smartphones and protective glass to fast utility settlements and digital vouchers.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8);">
+      <!-- Pillar 1: Mobile Handsets -->
+      <div class="card card--hoverable reveal reveal--delay-1">
+        <div class="card__header">
+          <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(37, 99, 235, 0.1); color: var(--color-accent); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: var(--space-3);" aria-hidden="true">
+            📱
+          </div>
+          <span class="badge badge--accent" style="margin-bottom: var(--space-2);">All Major Brands</span>
+          <h3>Mobile Phones &amp; Accessories</h3>
+        </div>
+        <div class="card__body">
+          <p style="color: var(--color-text-muted);">
+            All kinds of new mobile handsets across Apple, Samsung, OnePlus, Vivo, Oppo, Realme, and Xiaomi. Screen replacement glass and fancy covers.
+          </p>
+        </div>
+        <div class="card__footer">
+          <span style="font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 500;">Phase 2 Catalog</span>
+          <a href="/mobile" class="btn btn--sm btn--primary">
+            View Phones &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Pillar 2: Utility Payments -->
+      <div class="card card--hoverable reveal reveal--delay-2">
+        <div class="card__header">
+          <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.1); color: var(--color-success); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: var(--space-3);" aria-hidden="true">
+            ⚡
+          </div>
+          <span class="badge badge--success" style="margin-bottom: var(--space-2);">Instant Recharges</span>
+          <h3>Utility Bill Payments</h3>
+        </div>
+        <div class="card__body">
+          <p style="color: var(--color-text-muted);">
+            Seamless bill payments for electricity, piped gas, water, insurance premiums, mobile recharges, and DTH subscriptions with instant receipt generation.
+          </p>
+        </div>
+        <div class="card__footer">
+          <span style="font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 500;">Coming Soon</span>
+          <a href="/utilities" class="btn btn--sm btn--secondary">
+            View Services &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Pillar 3: Gift Cards -->
+      <div class="card card--hoverable reveal reveal--delay-3">
+        <div class="card__header">
+          <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(56, 189, 248, 0.1); color: #0284C7; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: var(--space-3);" aria-hidden="true">
+            🎁
+          </div>
+          <span class="badge badge--neutral" style="margin-bottom: var(--space-2);">Brand Vouchers</span>
+          <h3>Gift Cards &amp; Vouchers</h3>
+        </div>
+        <div class="card__body">
+          <p style="color: var(--color-text-muted);">
+            Instant brand vouchers and digital gift cards for Amazon, Flipkart, Croma, Swiggy, and lifestyle brands with retail and corporate bulk order support.
+          </p>
+        </div>
+        <div class="card__footer">
+          <span style="font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 500;">Coming Soon</span>
+          <a href="/gift-cards" class="btn btn--sm btn--secondary">
+            View Vouchers &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

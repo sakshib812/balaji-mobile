@@ -1,0 +1,40 @@
+<!-- Balaji Mobile: Placeholder & Coming Soon Page -->
+<section style="padding: var(--space-16) 0 var(--space-20) 0; min-height: 55vh; display: flex; align-items: center;">
+  <div class="container">
+    <div class="card reveal" style="max-width: 640px; margin: 0 auto; text-align: center; padding: var(--space-10) var(--space-8);">
+      <div style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: var(--radius-full); background: rgba(37, 99, 235, 0.08); color: var(--color-accent); font-size: 32px; margin: 0 auto var(--space-4) auto;" aria-hidden="true">
+        🚀
+      </div>
+
+      <span class="badge badge--accent" style="margin-bottom: var(--space-3); align-self: center;">
+        Phase 2 Preparation
+      </span>
+
+      <h1 style="font-size: var(--text-3xl); margin-bottom: var(--space-3);">
+        <%= title %>
+      </h1>
+
+      <p style="font-size: var(--text-lg); color: var(--color-text-muted); line-height: var(--leading-relaxed); margin-bottom: var(--space-6);">
+        <%= description %>
+      </p>
+
+      <div class="alert alert--info" style="text-align: left; margin-bottom: var(--space-8);">
+        <div class="alert__icon" aria-hidden="true">ℹ️</div>
+        <div class="alert__content">
+          <strong>Notice:</strong> This section is currently being prepared for <strong><%= business.brandName %></strong>. Our customer desk and phone support remain fully operational at <strong><%= business.phone.display %></strong>.
+        </div>
+      </div>
+
+      <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+        <a href="/" class="btn btn--primary">
+          &larr; Back to Home
+        </a>
+        <% if (hasValue(business.phone.tel)) { %>
+          <a href="<%= business.phone.tel %>" class="btn btn--secondary">
+            Call <%= business.phone.display %>
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>

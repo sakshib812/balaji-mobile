@@ -5,6 +5,7 @@
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
+const expressLayouts = require('express-ejs-layouts');
 const helmet = require('helmet');
 const businessConfig = require('../data/business.json');
 
@@ -28,9 +29,11 @@ app.use(
   })
 );
 
-// View Engine Setup (EJS)
+// View Engine Setup (EJS + Express Layouts)
 app.set('views', path.join(__dirname, '..', 'views'));
 app.set('view engine', 'ejs');
+app.use(expressLayouts);
+app.set('layout', 'layouts/base');
 
 // Static File Serving
 app.use(express.static(path.join(__dirname, '..', 'public')));
