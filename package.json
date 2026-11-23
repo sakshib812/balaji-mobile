@@ -22,5 +22,8 @@
     "express": "^4.21.2",
     "express-ejs-layouts": "^2.5.1",
     "helmet": "^8.0.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.18.1"
   }
 }

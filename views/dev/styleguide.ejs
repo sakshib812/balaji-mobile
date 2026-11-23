@@ -1,7 +1,7 @@
 <div class="styleguide-page" style="padding: var(--space-12) 0 var(--space-20) 0;">
   <div class="container">
     <!-- Styleguide Header -->
-    <div style="border-bottom: 2px solid var(--color-border-subtle); padding-bottom: var(--space-6); margin-bottom: var(--space-10); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: gap; gap: var(--space-4);">
+    <div style="border-bottom: 2px solid var(--color-border-subtle); padding-bottom: var(--space-6); margin-bottom: var(--space-10); display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-4);">
       <div>
         <span class="badge badge--accent" style="margin-bottom: var(--space-2);">Design System · Direction A</span>
         <h1 style="margin-bottom: var(--space-2);">Electric Sapphire &amp; Titanium</h1>
@@ -12,7 +12,7 @@
 
       <!-- Reduced Motion Toggle for live review -->
       <div>
-        <button type="button" class="btn btn--secondary" id="toggle-reduced-motion-btn" onclick="toggleTestMotion()">
+        <button type="button" class="btn btn--secondary" id="toggle-reduced-motion-btn">
           Toggle Simulated Reduced Motion
         </button>
       </div>
@@ -114,29 +114,29 @@
       </div>
 
       <div class="card" style="display: flex; flex-direction: column; gap: var(--space-6);">
-        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3);">
-          <h1>Heading 1 (var(--text-4xl))</h1>
-          <span style="color: var(--color-text-muted); font-size: var(--text-xs);">36px - 52px Clamp</span>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2);">
+          <h1 style="word-break: break-word; max-width: 100%;">Heading 1</h1>
+          <span style="color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap;">var(--text-4xl)</span>
         </div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3);">
-          <h2>Heading 2 (var(--text-3xl))</h2>
-          <span style="color: var(--color-text-muted); font-size: var(--text-xs);">30px - 40px Clamp</span>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2);">
+          <h2 style="word-break: break-word; max-width: 100%;">Heading 2</h2>
+          <span style="color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap;">var(--text-3xl)</span>
         </div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3);">
-          <h3>Heading 3 (var(--text-2xl))</h3>
-          <span style="color: var(--color-text-muted); font-size: var(--text-xs);">24px - 30px Clamp</span>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2);">
+          <h3 style="word-break: break-word; max-width: 100%;">Heading 3</h3>
+          <span style="color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap;">var(--text-2xl)</span>
         </div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3);">
-          <h4>Heading 4 (var(--text-xl))</h4>
-          <span style="color: var(--color-text-muted); font-size: var(--text-xs);">20px - 24px Clamp</span>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2);">
+          <h4 style="word-break: break-word; max-width: 100%;">Heading 4</h4>
+          <span style="color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap;">var(--text-xl)</span>
         </div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3);">
-          <p style="font-size: var(--text-base); margin: 0;">Body Regular: The quick brown fox jumps over the lazy dog. 16px fluid.</p>
-          <span style="color: var(--color-text-muted); font-size: var(--text-xs);">16px - 17px Clamp</span>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2);">
+          <p style="font-size: var(--text-base); margin: 0; word-break: break-word;">Body Regular: Fluid responsive text.</p>
+          <span style="color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap;">var(--text-base)</span>
         </div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between;">
-          <p style="font-size: var(--text-sm); color: var(--color-text-muted); margin: 0;">Body Small: Captions, helper text, and secondary navigation elements.</p>
-          <span style="color: var(--color-text-muted); font-size: var(--text-xs);">14px - 15px Clamp</span>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2);">
+          <p style="font-size: var(--text-sm); color: var(--color-text-muted); margin: 0; word-break: break-word;">Body Small: Captions and secondary text.</p>
+          <span style="color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap;">var(--text-sm)</span>
         </div>
       </div>
     </section>
@@ -183,7 +183,7 @@
       </div>
 
       <div class="card" style="max-width: 680px;">
-        <form onsubmit="event.preventDefault();">
+        <form id="styleguide-test-form">
           <div class="form-group">
             <label for="demo-name" class="label">
               Full Name <span class="label__required">*</span>
@@ -297,17 +297,28 @@
 </div>
 
 <script>
-  function toggleTestMotion() {
-    const isCurrentlyReduced = document.body.classList.toggle('reduce-motion-simulation');
-    const btn = document.getElementById('toggle-reduced-motion-btn');
-    if (isCurrentlyReduced) {
-      btn.innerText = 'Disable Simulated Reduced Motion';
-      btn.classList.add('btn--primary');
-      btn.classList.remove('btn--secondary');
-    } else {
-      btn.innerText = 'Toggle Simulated Reduced Motion';
-      btn.classList.add('btn--secondary');
-      btn.classList.remove('btn--primary');
+  document.addEventListener('DOMContentLoaded', function () {
+    const motionBtn = document.getElementById('toggle-reduced-motion-btn');
+    if (motionBtn) {
+      motionBtn.addEventListener('click', function () {
+        const isCurrentlyReduced = document.body.classList.toggle('reduce-motion-simulation');
+        if (isCurrentlyReduced) {
+          motionBtn.innerText = 'Disable Simulated Reduced Motion';
+          motionBtn.classList.add('btn--primary');
+          motionBtn.classList.remove('btn--secondary');
+        } else {
+          motionBtn.innerText = 'Toggle Simulated Reduced Motion';
+          motionBtn.classList.add('btn--secondary');
+          motionBtn.classList.remove('btn--primary');
+        }
+      });
     }
-  }
+
+    const testForm = document.getElementById('styleguide-test-form');
+    if (testForm) {
+      testForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+      });
+    }
+  });
 </script>
