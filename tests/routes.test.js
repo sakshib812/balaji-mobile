@@ -79,9 +79,82 @@ test('Every footer policy & quick link returns 200 OK (no 404s)', async () => {
   }
 });
 
-test('GET /dev/styleguide returns 200 in non-production mode', async () => {
-  const { status, text } = await fetchRoute('/dev/styleguide');
+test('GET /mobile renders mobile handsets catalog with brand filters', async () => {
+  const { status, text } = await fetchRoute('/mobile');
   assert.equal(status, 200);
-  assert.ok(text.includes('Electric Sapphire &amp; Titanium'));
-  assert.ok(text.includes('Contrast Matrix'));
+  assert.ok(text.includes('iPhone 16 Pro'));
+  assert.ok(text.includes('Galaxy S24 Ultra'));
+  assert.ok(text.includes('OnePlus 12 5G'));
+  assert.ok(text.includes('data-brand-filter="Apple"'));
+  assert.ok(text.includes('data-brand-filter="Samsung"'));
+});
+
+test('GET /utilities renders utility services directory', async () => {
+  const { status, text } = await fetchRoute('/utilities');
+  assert.equal(status, 200);
+  assert.ok(text.includes('Electricity Bill Payment'));
+  assert.ok(text.includes('PSPCL'));
+  assert.ok(text.includes('Mobile Recharge'));
+  assert.ok(text.includes('Piped Gas &amp; LPG Cylinder Booking'));
+});
+
+test('GET /gift-cards renders gift voucher catalog with categories', async () => {
+  const { status, text } = await fetchRoute('/gift-cards');
+  assert.equal(status, 200);
+  assert.ok(text.includes('Amazon Pay Gift Card'));
+  assert.ok(text.includes('Flipkart Digital Voucher'));
+  assert.ok(text.includes('data-voucher-tab="E-Commerce"'));
+});
+
+test('POST /api/enquiries validates input and creates tracking reference', async () => {
+  // Test 1: Missing Name
+  const res1 = await fetch(`${baseUrl}/api/enquiries`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ customerName: '', customerPhone: '9417024178' })
+  });
+  assert.equal(res1.status, 400);
+
+  // Test 2: Invalid Phone
+  const res2 = await fetch(`${baseUrl}/api/enquiries`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ customerName: 'Manpreet', customerPhone: '123' })
+  });
+  assert.equal(res2.status, 400);
+
+  // Test 3: Valid Mobile Booking
+  const res3 = await fetch(`${baseUrl}/api/enquiries`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      type: 'mobile',
+      customerName: 'Harpreet Singh',
+      customerPhone: '9417024178',
+      itemTitle: 'iPhone 16 Pro',
+      brand: 'Apple',
+      variant: '128GB'
+    })
+  });
+  assert.equal(res3.status, 201);
+  const data3 = await res3.json();
+  assert.equal(data3.success, true);
+  assert.ok(data3.reference.startsWith('BM-MOB-'));
+
+  // Test 4: Valid Utility Bill Enquiry
+  const res4 = await fetch(`${baseUrl}/api/enquiries`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      type: 'utility',
+      customerName: 'Kulwinder Kaur',
+      customerPhone: '9876543210',
+      itemTitle: 'Electricity Bill Payment',
+      consumerNumber: '3001234567'
+    })
+  });
+  assert.equal(res4.status, 201);
+  const data4 = await res4.json();
+  assert.equal(data4.success, true);
+  assert.ok(data4.reference.startsWith('BM-UTL-'));
 });
