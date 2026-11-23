@@ -10,9 +10,9 @@
   </div>
 
   <div class="container" style="position: relative; z-index: 1;">
-    <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-12); align-items: center;" class="hero-layout-grid">
-      <!-- Left Column: Copy & CTAs -->
-      <div>
+    <div class="hero-layout-grid">
+      <!-- Left Partition: Headline, Copy & CTAs -->
+      <div class="hero-text-partition">
         <!-- Eyebrow Chip with Glow Pulse -->
         <div class="hero-eyebrow">
           <span style="color: var(--color-crimson-bright); font-size: 10px;">●</span>
@@ -70,11 +70,41 @@
         </div>
       </div>
 
-      <!-- Right Column: Pointer-Reactive 3D Showcase Phone -->
-      <div class="hero-phone-stage">
-        <div class="hero-phone-wrapper">
-          <div class="hero-phone-glow" aria-hidden="true"></div>
-          <img src="/images/illustrations/hero-phone.svg" alt="Balaji Mobile flagship smartphone showcase" width="420" height="640" style="width: 100%; height: auto; display: block; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));">
+      <!-- Right Partition: Animated Mobile UI & 3D Interactive Stage -->
+      <div class="hero-ui-partition">
+        <div class="hero-phone-stage" style="width: 100%; position: relative;">
+          <!-- Floating Animated Chip 1: Instant Bill Clearance -->
+          <div class="hero-float-chip hero-float-chip--top-right" aria-hidden="true">
+            <span style="display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(22, 163, 74, 0.2); color: #16A34A; font-size: 13px;">✓</span>
+            <div>
+              <span style="display: block; font-size: 11px; color: #FFF8EC;">Bill Cleared &bull; ₹1,420</span>
+              <span style="font-size: 9px; color: #16A34A; font-weight: 700; text-transform: uppercase;">Instant Receipt</span>
+            </div>
+          </div>
+
+          <!-- Floating Animated Chip 2: 5G Smartphone -->
+          <div class="hero-float-chip hero-float-chip--mid-left" aria-hidden="true">
+            <span style="font-size: 16px;">📱</span>
+            <div>
+              <span style="display: block; font-size: 11px; color: #FFF8EC;">5G Handsets In Stock</span>
+              <span style="font-size: 9px; color: var(--color-gold); font-weight: 700; text-transform: uppercase;">Official Warranty</span>
+            </div>
+          </div>
+
+          <!-- Floating Animated Chip 3: Digital Vouchers -->
+          <div class="hero-float-chip hero-float-chip--bottom-right" aria-hidden="true">
+            <span style="font-size: 16px;">🎁</span>
+            <div>
+              <span style="display: block; font-size: 11px; color: #FFF8EC;">Amazon &bull; Flipkart &bull; Zomato</span>
+              <span style="font-size: 9px; color: var(--color-crimson-bright); font-weight: 700; text-transform: uppercase;">Instant Delivery</span>
+            </div>
+          </div>
+
+          <!-- Pointer-Reactive 3D Phone Body with Ambient Crimson-Gold Glow -->
+          <div class="hero-phone-wrapper">
+            <div class="hero-phone-glow" aria-hidden="true"></div>
+            <img src="/images/illustrations/hero-phone.svg" alt="Balaji Mobile flagship smartphone showcase" width="420" height="640" style="width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 24px 48px rgba(0,0,0,0.7));">
+          </div>
         </div>
       </div>
     </div>
