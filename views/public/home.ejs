@@ -1,8 +1,8 @@
-<!-- Balaji Mobile: Home Page (Crimson Obsidian & Gold Cinematic Redesign) -->
+<!-- Balaji Mobile: Home Page (Warm Light Editorial Theme & Viewport-Fitted Architecture) -->
 
-<!-- 1. Hero Section (Cinematic Obsidian with Radial Crimson/Gold Mesh - Viewport Fit) -->
-<section class="section--dark hero-section-fit">
-  <!-- Ambient Radial Glow Mesh & Grain -->
+<!-- 1. Hero Section (Warm Light Background - Fits Viewport on Desktop) -->
+<section class="section--bg hero-section-fit section-viewport-fit">
+  <!-- Subtle Ambient Glow Mesh & Film Grain -->
   <div class="hero-ambient" aria-hidden="true">
     <div class="hero-ambient__blob-crimson"></div>
     <div class="hero-ambient__blob-gold"></div>
@@ -13,14 +13,14 @@
     <div class="hero-layout-grid">
       <!-- Left Partition: Headline, Copy & CTAs -->
       <div class="hero-text-partition">
-        <!-- Eyebrow Chip with Glow Pulse -->
-        <div class="hero-eyebrow" style="margin-bottom: var(--space-3);">
-          <span style="color: var(--color-crimson-bright); font-size: 10px;">●</span>
+        <!-- Eyebrow Chip -->
+        <div class="hero-eyebrow">
+          <span style="color: var(--color-crimson); font-size: 10px;">●</span>
           <span>Mobile &middot; Utilities &middot; Gift Cards</span>
         </div>
 
-        <!-- Headline: Balanced Viewport Fit with Gold Underline -->
-        <h1 style="font-size: var(--text-hero); line-height: 1.15; margin-bottom: var(--space-4); color: #FFFFFF;">
+        <!-- Headline: Balanced Viewport Fit with Fraunces Display -->
+        <h1 style="font-size: var(--text-hero); line-height: var(--leading-display); margin-bottom: clamp(10px, 1.5vh, 18px); color: var(--color-ink);">
           <span class="hero-word-mask"><span class="hero-word"><%= business.brandName %>:</span></span>
           <span class="hero-word-mask"><span class="hero-word">Smart</span></span>
           <span class="hero-word-mask"><span class="hero-word">Devices,</span></span>
@@ -32,12 +32,12 @@
             <span class="hero-word hero-gold-underline">
               Vouchers
               <svg viewBox="0 0 240 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M4 10 Q120 2, 236 10" stroke="url(#heroGoldUnderlineGrad)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M4 10 Q120 2, 236 10" stroke="url(#heroGoldUnderlineGrad)" stroke-width="3.5" stroke-linecap="round"/>
                 <defs>
                   <linearGradient id="heroGoldUnderlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#FF3B4E" />
-                    <stop offset="50%" stop-color="#F5C542" />
-                    <stop offset="100%" stop-color="#FBE7A1" />
+                    <stop offset="0%" stop-color="#B8122A" />
+                    <stop offset="60%" stop-color="#E0A526" />
+                    <stop offset="100%" stop-color="#FDF3D6" />
                   </linearGradient>
                 </defs>
               </svg>
@@ -46,25 +46,25 @@
         </h1>
 
         <!-- Subline from dealsIn -->
-        <p class="hero-subline" style="font-size: var(--text-base); color: var(--color-gold-soft); line-height: var(--leading-normal); margin-bottom: var(--space-6); max-width: 520px; opacity: 0.95;">
+        <p class="hero-subline" style="font-size: var(--text-base); color: var(--color-ink-soft); line-height: var(--leading-normal); margin-bottom: clamp(16px, 2.5vh, 28px); max-width: 520px;">
           Your authorized retail destination in Maur Mandi for <%= business.dealsIn.join(', ').toLowerCase() %>, official utility bill clearance, and digital brand gift cards.
         </p>
 
         <!-- Hero CTAs with Spring Scale Animation -->
         <div class="hero-actions">
-          <a href="/mobile" class="btn btn--gold btn--magnetic">
+          <a href="/mobile" class="btn btn--primary btn--magnetic">
             <span>Explore Phones</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
 
           <% if (hasValue(business.phone.tel)) { %>
-            <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--secondary btn--magnetic" style="color: #FFFFFF; border-color: rgba(245, 197, 66, 0.4);">
+            <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--secondary btn--magnetic">
               <span aria-hidden="true">📞</span>
               <span>Call <%= business.phone.display %></span>
             </a>
           <% } %>
 
-          <a href="/utilities" class="btn btn--ghost" style="color: var(--color-ivory);">
+          <a href="/utilities" class="btn btn--ghost">
             <span>Pay Bills</span>
           </a>
         </div>
@@ -73,37 +73,36 @@
       <!-- Right Partition: Animated Mobile UI & 3D Interactive Stage -->
       <div class="hero-ui-partition">
         <div class="hero-phone-stage" style="width: 100%; position: relative;">
-          <!-- Floating Animated Chip 1: Instant Bill Clearance -->
+          <!-- Floating Animated Chip 1: Instant Bill Clearance (Positioned Inside Stage Bounds) -->
           <div class="hero-float-chip hero-float-chip--top-right" aria-hidden="true">
-            <span style="display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(22, 163, 74, 0.2); color: #16A34A; font-size: 13px;">✓</span>
+            <span style="display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--color-success-bg); color: var(--color-success); font-size: 12px; font-weight: 700;">✓</span>
             <div>
-              <span style="display: block; font-size: 11px; color: #FFF8EC;">Bill Cleared &bull; ₹1,420</span>
-              <span style="font-size: 9px; color: #16A34A; font-weight: 700; text-transform: uppercase;">Instant Receipt</span>
+              <span style="display: block; font-size: 11px; color: var(--color-ink);">Bill Cleared &bull; ₹1,420</span>
+              <span style="font-size: 9px; color: var(--color-success); font-weight: 700; text-transform: uppercase;">Instant Receipt</span>
             </div>
           </div>
 
-          <!-- Floating Animated Chip 2: 5G Smartphone -->
+          <!-- Floating Animated Chip 2: 5G Smartphone (Positioned Inside Stage Bounds) -->
           <div class="hero-float-chip hero-float-chip--mid-left" aria-hidden="true">
-            <span style="font-size: 16px;">📱</span>
+            <span style="font-size: 15px;">📱</span>
             <div>
-              <span style="display: block; font-size: 11px; color: #FFF8EC;">5G Handsets In Stock</span>
-              <span style="font-size: 9px; color: var(--color-gold); font-weight: 700; text-transform: uppercase;">Official Warranty</span>
+              <span style="display: block; font-size: 11px; color: var(--color-ink);">5G Handsets In Stock</span>
+              <span style="font-size: 9px; color: var(--color-crimson); font-weight: 700; text-transform: uppercase;">Official Warranty</span>
             </div>
           </div>
 
-          <!-- Floating Animated Chip 3: Digital Vouchers -->
+          <!-- Floating Animated Chip 3: Digital Vouchers (Positioned Inside Stage Bounds) -->
           <div class="hero-float-chip hero-float-chip--bottom-right" aria-hidden="true">
-            <span style="font-size: 16px;">🎁</span>
+            <span style="font-size: 15px;">🎁</span>
             <div>
-              <span style="display: block; font-size: 11px; color: #FFF8EC;">Amazon &bull; Flipkart &bull; Zomato</span>
-              <span style="font-size: 9px; color: var(--color-crimson-bright); font-weight: 700; text-transform: uppercase;">Instant Delivery</span>
+              <span style="display: block; font-size: 11px; color: var(--color-ink);">Amazon &bull; Flipkart &bull; Zomato</span>
+              <span style="font-size: 9px; color: var(--color-mute); font-weight: 700; text-transform: uppercase;">Instant Delivery</span>
             </div>
           </div>
 
-          <!-- Pointer-Reactive 3D Phone Body with Ambient Crimson-Gold Glow -->
+          <!-- Scaled Phone Mockup (max-width min(340px, 42vh)) -->
           <div class="hero-phone-wrapper">
-            <div class="hero-phone-glow" aria-hidden="true"></div>
-            <img src="/images/illustrations/hero-phone.svg" alt="Balaji Mobile flagship smartphone showcase" width="420" height="640" style="width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 24px 48px rgba(0,0,0,0.7));">
+            <img src="/images/illustrations/hero-phone.svg" alt="Balaji Mobile flagship smartphone showcase" width="420" height="640" style="width: 100%; height: auto; display: block; margin: 0 auto;">
           </div>
         </div>
       </div>
@@ -111,7 +110,7 @@
   </div>
 </section>
 
-<!-- 2. Logo & Brand Deal Categories Marquee Ticker -->
+<!-- 2. Logo & Brand Deal Categories Marquee Ticker (Compact 72px Band on --color-bg-alt) -->
 <div class="brand-ticker" role="region" aria-label="Store deal categories ticker">
   <div class="marquee-track">
     <!-- Duplicate track 4 times for seamless continuous marquee loop -->
@@ -148,8 +147,8 @@
   </div>
 </div>
 
-<!-- 3. Three Primary Pillar Cards (Dark Spotlight with Gradient Border) -->
-<section class="section--dark" style="padding: var(--space-20) 0 var(--space-16) 0;">
+<!-- 3. Three Primary Service Pillars (One Viewport on Desktop - Light Cards) -->
+<section class="section--bg section-viewport-fit">
   <div class="container">
     <div class="section-header reveal">
       <span class="section-eyebrow">Our Core Services</span>
@@ -157,72 +156,72 @@
       <p class="section-lead">Explore our three dedicated service pillars designed for retail customers and business partners across Punjab.</p>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-8);" class="pillar-cards-grid">
+    <div class="pillar-cards-grid">
       <!-- Pillar 1: Mobile Handsets -->
-      <a href="/mobile" class="card--spotlight card--dark reveal reveal--delay-1" style="text-decoration: none; padding: var(--space-8); display: flex; flex-direction: column;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-6);">
-          <div class="card__icon-wrapper" style="width: 72px; height: 72px; display: flex; align-items: center; justify-content: center;">
-            <img src="/images/illustrations/pillar-phone.svg" alt="" width="72" height="72" aria-hidden="true">
+      <a href="/mobile" class="card--spotlight reveal reveal--delay-1" style="text-decoration: none; padding: clamp(16px, 2.5vh, 28px); display: flex; flex-direction: column;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: clamp(10px, 1.5vh, 18px);">
+          <div class="card__icon-wrapper" style="width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;">
+            <img src="/images/illustrations/pillar-phone.svg" alt="" width="56" height="56" aria-hidden="true">
           </div>
           <span class="badge badge--gold">All Brands</span>
         </div>
-        <h3 style="font-size: var(--text-2xl); color: #FFFFFF; margin-bottom: var(--space-3); font-family: var(--font-display);">
+        <h3 style="font-size: var(--text-xl); color: var(--color-ink); margin-bottom: clamp(4px, 1vh, 8px); font-family: var(--font-display);">
           New 5G Mobile Handsets
         </h3>
-        <p style="color: var(--color-gold-soft); font-size: var(--text-base); line-height: var(--leading-relaxed); margin-bottom: var(--space-6); flex: 1; opacity: 0.85;">
-          Authorised retail models from Apple, Samsung, OnePlus, Vivo, Oppo, and Xiaomi. Complete with genuine manufacturer warranty and instant booking.
+        <p style="color: var(--color-ink-soft); font-size: var(--text-sm); line-height: var(--leading-normal); margin-bottom: clamp(12px, 2vh, 20px); flex: 1;">
+          Authorised retail models from Apple, Samsung, OnePlus, Vivo, Oppo, and Xiaomi. Genuine manufacturer warranty and store assistance.
         </p>
-        <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--color-graphite); padding-top: var(--space-4);">
-          <span style="color: var(--color-gold); font-weight: 700; font-size: var(--text-sm);">View Smartphone Catalog</span>
-          <span class="card__arrow" style="font-size: 20px; color: #FFFFFF;" aria-hidden="true">&rarr;</span>
+        <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--color-line); padding-top: clamp(8px, 1.2vh, 14px);">
+          <span style="color: var(--color-crimson); font-weight: 700; font-size: var(--text-sm);">View Smartphone Catalog</span>
+          <span class="card__arrow" style="font-size: 18px; color: var(--color-crimson);" aria-hidden="true">&rarr;</span>
         </div>
       </a>
 
       <!-- Pillar 2: Utility Bill Payments -->
-      <a href="/utilities" class="card--spotlight card--dark reveal reveal--delay-2" style="text-decoration: none; padding: var(--space-8); display: flex; flex-direction: column;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-6);">
-          <div class="card__icon-wrapper" style="width: 72px; height: 72px; display: flex; align-items: center; justify-content: center;">
-            <img src="/images/illustrations/pillar-utility.svg" alt="" width="72" height="72" aria-hidden="true">
+      <a href="/utilities" class="card--spotlight reveal reveal--delay-2" style="text-decoration: none; padding: clamp(16px, 2.5vh, 28px); display: flex; flex-direction: column;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: clamp(10px, 1.5vh, 18px);">
+          <div class="card__icon-wrapper" style="width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;">
+            <img src="/images/illustrations/pillar-utility.svg" alt="" width="56" height="56" aria-hidden="true">
           </div>
           <span class="badge badge--crimson">Instant Clearance</span>
         </div>
-        <h3 style="font-size: var(--text-2xl); color: #FFFFFF; margin-bottom: var(--space-3); font-family: var(--font-display);">
+        <h3 style="font-size: var(--text-xl); color: var(--color-ink); margin-bottom: clamp(4px, 1vh, 8px); font-family: var(--font-display);">
           Utility Bill Payments
         </h3>
-        <p style="color: var(--color-gold-soft); font-size: var(--text-base); line-height: var(--leading-relaxed); margin-bottom: var(--space-6); flex: 1; opacity: 0.85;">
-          Instant electricity, piped gas, water, insurance, mobile prepaid/postpaid, and DTH recharges. Official receipts and guaranteed status updates.
+        <p style="color: var(--color-ink-soft); font-size: var(--text-sm); line-height: var(--leading-normal); margin-bottom: clamp(12px, 2vh, 20px); flex: 1;">
+          Instant electricity, piped gas, water, insurance, mobile prepaid/postpaid, and DTH recharges with guaranteed instant receipts.
         </p>
-        <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--color-graphite); padding-top: var(--space-4);">
-          <span style="color: var(--color-gold); font-weight: 700; font-size: var(--text-sm);">Clear Utility Bills</span>
-          <span class="card__arrow" style="font-size: 20px; color: #FFFFFF;" aria-hidden="true">&rarr;</span>
+        <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--color-line); padding-top: clamp(8px, 1.2vh, 14px);">
+          <span style="color: var(--color-crimson); font-weight: 700; font-size: var(--text-sm);">Clear Utility Bills</span>
+          <span class="card__arrow" style="font-size: 18px; color: var(--color-crimson);" aria-hidden="true">&rarr;</span>
         </div>
       </a>
 
       <!-- Pillar 3: Gift Cards & Vouchers -->
-      <a href="/gift-cards" class="card--spotlight card--dark reveal reveal--delay-3" style="text-decoration: none; padding: var(--space-8); display: flex; flex-direction: column;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-6);">
-          <div class="card__icon-wrapper" style="width: 72px; height: 72px; display: flex; align-items: center; justify-content: center;">
-            <img src="/images/illustrations/pillar-giftcard.svg" alt="" width="72" height="72" aria-hidden="true">
+      <a href="/gift-cards" class="card--spotlight reveal reveal--delay-3" style="text-decoration: none; padding: clamp(16px, 2.5vh, 28px); display: flex; flex-direction: column;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: clamp(10px, 1.5vh, 18px);">
+          <div class="card__icon-wrapper" style="width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;">
+            <img src="/images/illustrations/pillar-giftcard.svg" alt="" width="56" height="56" aria-hidden="true">
           </div>
           <span class="badge badge--gold">Top Brands</span>
         </div>
-        <h3 style="font-size: var(--text-2xl); color: #FFFFFF; margin-bottom: var(--space-3); font-family: var(--font-display);">
+        <h3 style="font-size: var(--text-xl); color: var(--color-ink); margin-bottom: clamp(4px, 1vh, 8px); font-family: var(--font-display);">
           Digital Brand Vouchers
         </h3>
-        <p style="color: var(--color-gold-soft); font-size: var(--text-base); line-height: var(--leading-relaxed); margin-bottom: var(--space-6); flex: 1; opacity: 0.85;">
-          Official gift cards for Amazon, Flipkart, Swiggy, Zomato, Croma, and Myntra. Instant delivery with retail and bulk corporate discounts.
+        <p style="color: var(--color-ink-soft); font-size: var(--text-sm); line-height: var(--leading-normal); margin-bottom: clamp(12px, 2vh, 20px); flex: 1;">
+          Official gift cards for Amazon, Flipkart, Swiggy, Zomato, Croma, and Myntra. Instant delivery with retail and partner options.
         </p>
-        <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--color-graphite); padding-top: var(--space-4);">
-          <span style="color: var(--color-gold); font-weight: 700; font-size: var(--text-sm);">Browse Gift Cards</span>
-          <span class="card__arrow" style="font-size: 20px; color: #FFFFFF;" aria-hidden="true">&rarr;</span>
+        <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--color-line); padding-top: clamp(8px, 1.2vh, 14px);">
+          <span style="color: var(--color-crimson); font-weight: 700; font-size: var(--text-sm);">Browse Gift Cards</span>
+          <span class="card__arrow" style="font-size: 18px; color: var(--color-crimson);" aria-hidden="true">&rarr;</span>
         </div>
       </a>
     </div>
   </div>
 </section>
 
-<!-- 4. Mobile Handsets & Accessories Highlight (Four Dark Showcase Tiles from Business Card) -->
-<section class="section--dark" style="padding: var(--space-16) 0; background-color: var(--color-carbon); border-top: 1px solid var(--color-graphite); border-bottom: 1px solid var(--color-graphite);">
+<!-- 4. Mobile Handsets & Accessories Highlight (Four Tiles on --color-bg-alt) -->
+<section class="section--bg-alt section-viewport-fit">
   <div class="container">
     <div class="section-header reveal" style="text-align: center; max-width: 680px; margin-left: auto; margin-right: auto;">
       <span class="section-eyebrow" style="justify-content: center;">In-Store Specialties</span>
@@ -230,64 +229,64 @@
       <p class="section-lead" style="margin-left: auto; margin-right: auto;">Directly reflecting our confirmed in-store products from our Maur Mandi showroom.</p>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6);" class="tiles-grid">
+    <div class="tiles-grid">
       <!-- Tile 1 -->
-      <div class="card--spotlight card--dark reveal reveal--delay-1" style="padding: var(--space-6); text-align: center;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
-          <span style="font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); color: var(--color-gold); opacity: 0.7;">01</span>
+      <div class="card--spotlight reveal reveal--delay-1" style="padding: clamp(14px, 2vh, 22px); text-align: center;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(6px, 1vh, 12px);">
+          <span style="font-family: var(--font-display); font-weight: 700; font-size: var(--text-base); color: var(--color-crimson);">01</span>
           <span class="badge badge--gold">Smartphones</span>
         </div>
-        <div style="width: 80px; height: 80px; margin: 0 auto var(--space-4) auto;" class="card__icon-wrapper">
-          <img src="/images/illustrations/tile-handset.svg" alt="" width="80" height="80" aria-hidden="true">
+        <div style="width: 64px; height: 64px; margin: 0 auto clamp(6px, 1vh, 12px) auto;" class="card__icon-wrapper">
+          <img src="/images/illustrations/tile-handset.svg" alt="" width="64" height="64" aria-hidden="true">
         </div>
-        <h3 style="font-size: var(--text-xl); color: #FFFFFF; margin-bottom: var(--space-2); font-family: var(--font-display);">New Handsets</h3>
-        <p style="font-size: var(--text-sm); color: var(--color-gold-soft); opacity: 0.85; margin: 0;">Apple, Samsung, OnePlus, Vivo, Oppo &amp; Realme 5G editions.</p>
+        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 4px; font-family: var(--font-display);">New Handsets</h3>
+        <p style="font-size: var(--text-xs); color: var(--color-ink-soft); margin: 0;">Apple, Samsung, OnePlus, Vivo, Oppo &amp; Realme 5G editions.</p>
       </div>
 
       <!-- Tile 2 -->
-      <div class="card--spotlight card--dark reveal reveal--delay-2" style="padding: var(--space-6); text-align: center;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
-          <span style="font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); color: var(--color-gold); opacity: 0.7;">02</span>
+      <div class="card--spotlight reveal reveal--delay-2" style="padding: clamp(14px, 2vh, 22px); text-align: center;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(6px, 1vh, 12px);">
+          <span style="font-family: var(--font-display); font-weight: 700; font-size: var(--text-base); color: var(--color-crimson);">02</span>
           <span class="badge badge--crimson">Protection</span>
         </div>
-        <div style="width: 80px; height: 80px; margin: 0 auto var(--space-4) auto;" class="card__icon-wrapper">
-          <img src="/images/illustrations/tile-glass.svg" alt="" width="80" height="80" aria-hidden="true">
+        <div style="width: 64px; height: 64px; margin: 0 auto clamp(6px, 1vh, 12px) auto;" class="card__icon-wrapper">
+          <img src="/images/illustrations/tile-glass.svg" alt="" width="64" height="64" aria-hidden="true">
         </div>
-        <h3 style="font-size: var(--text-xl); color: #FFFFFF; margin-bottom: var(--space-2); font-family: var(--font-display);">Mobile Glass</h3>
-        <p style="font-size: var(--text-sm); color: var(--color-gold-soft); opacity: 0.85; margin: 0;">9H UV curved tempered glass &amp; precision display screen fitment.</p>
+        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 4px; font-family: var(--font-display);">Mobile Glass</h3>
+        <p style="font-size: var(--text-xs); color: var(--color-ink-soft); margin: 0;">9H UV curved tempered glass &amp; precision display screen fitment.</p>
       </div>
 
       <!-- Tile 3 -->
-      <div class="card--spotlight card--dark reveal reveal--delay-3" style="padding: var(--space-6); text-align: center;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
-          <span style="font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); color: var(--color-gold); opacity: 0.7;">03</span>
+      <div class="card--spotlight reveal reveal--delay-3" style="padding: clamp(14px, 2vh, 22px); text-align: center;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(6px, 1vh, 12px);">
+          <span style="font-family: var(--font-display); font-weight: 700; font-size: var(--text-base); color: var(--color-crimson);">03</span>
           <span class="badge badge--gold">Designer</span>
         </div>
-        <div style="width: 80px; height: 80px; margin: 0 auto var(--space-4) auto;" class="card__icon-wrapper">
-          <img src="/images/illustrations/tile-cover.svg" alt="" width="80" height="80" aria-hidden="true">
+        <div style="width: 64px; height: 64px; margin: 0 auto clamp(6px, 1vh, 12px) auto;" class="card__icon-wrapper">
+          <img src="/images/illustrations/tile-cover.svg" alt="" width="64" height="64" aria-hidden="true">
         </div>
-        <h3 style="font-size: var(--text-xl); color: #FFFFFF; margin-bottom: var(--space-2); font-family: var(--font-display);">Fancy Covers</h3>
-        <p style="font-size: var(--text-sm); color: var(--color-gold-soft); opacity: 0.85; margin: 0;">Military-grade armor cases, stylish silicone, and leather pouches.</p>
+        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 4px; font-family: var(--font-display);">Fancy Covers</h3>
+        <p style="font-size: var(--text-xs); color: var(--color-ink-soft); margin: 0;">Military-grade armor cases, stylish silicone, and protective pouches.</p>
       </div>
 
       <!-- Tile 4 -->
-      <div class="card--spotlight card--dark reveal reveal--delay-4" style="padding: var(--space-6); text-align: center;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
-          <span style="font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); color: var(--color-gold); opacity: 0.7;">04</span>
+      <div class="card--spotlight reveal reveal--delay-4" style="padding: clamp(14px, 2vh, 22px); text-align: center;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(6px, 1vh, 12px);">
+          <span style="font-family: var(--font-display); font-weight: 700; font-size: var(--text-base); color: var(--color-crimson);">04</span>
           <span class="badge badge--crimson">Power &amp; Audio</span>
         </div>
-        <div style="width: 80px; height: 80px; margin: 0 auto var(--space-4) auto;" class="card__icon-wrapper">
-          <img src="/images/illustrations/tile-accessories.svg" alt="" width="80" height="80" aria-hidden="true">
+        <div style="width: 64px; height: 64px; margin: 0 auto clamp(6px, 1vh, 12px) auto;" class="card__icon-wrapper">
+          <img src="/images/illustrations/tile-accessories.svg" alt="" width="64" height="64" aria-hidden="true">
         </div>
-        <h3 style="font-size: var(--text-xl); color: #FFFFFF; margin-bottom: var(--space-2); font-family: var(--font-display);">Accessories</h3>
-        <p style="font-size: var(--text-sm); color: var(--color-gold-soft); opacity: 0.85; margin: 0;">GaN ultra-fast chargers, braided cables, TWS earbuds &amp; neckbands.</p>
+        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 4px; font-family: var(--font-display);">Accessories</h3>
+        <p style="font-size: var(--text-xs); color: var(--color-ink-soft); margin: 0;">GaN ultra-fast chargers, braided cables, TWS earbuds &amp; neckbands.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 5. Why Visit / Trust Section (Warm Ivory Background to Balance Dark Theme) -->
-<section class="section--ivory" style="padding: var(--space-20) 0;">
+<!-- 5. Why Visit / Local Commitment Section (One Viewport on Desktop) -->
+<section class="section--bg section-viewport-fit">
   <div class="container">
     <div class="section-header reveal">
       <span class="section-eyebrow">Local Commitment</span>
@@ -295,27 +294,27 @@
       <p class="section-lead">A trusted physical store in Maur Mandi dedicated to honest pricing, genuine products, and personalized customer care.</p>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8);">
-      <div class="card reveal reveal--delay-1" style="background-color: #FFFFFF; border-color: var(--color-line-light);">
-        <div style="font-size: 32px; margin-bottom: var(--space-4); color: var(--color-crimson);" aria-hidden="true">🏪</div>
-        <h3 style="font-size: var(--text-xl); color: var(--color-ink); margin-bottom: var(--space-2); font-family: var(--font-display);">Authorised Local Shop</h3>
-        <p style="color: var(--color-mist); line-height: var(--leading-relaxed); margin: 0;">
+    <div class="why-cards-grid">
+      <div class="card reveal reveal--delay-1">
+        <div style="font-size: 28px; margin-bottom: clamp(8px, 1.2vh, 14px); color: var(--color-crimson);" aria-hidden="true">🏪</div>
+        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 6px; font-family: var(--font-display);">Authorised Local Shop</h3>
+        <p style="color: var(--color-ink-soft); font-size: var(--text-sm); line-height: var(--leading-normal); margin: 0;">
           Conveniently located on Bus Stand Road, Near Darshan Diary. Visit us in person for live device hands-on, bill payments, and friendly local assistance.
         </p>
       </div>
 
-      <div class="card reveal reveal--delay-2" style="background-color: #FFFFFF; border-color: var(--color-line-light);">
-        <div style="font-size: 32px; margin-bottom: var(--space-4); color: var(--color-crimson);" aria-hidden="true">🛡️</div>
-        <h3 style="font-size: var(--text-xl); color: var(--color-ink); margin-bottom: var(--space-2); font-family: var(--font-display);">100% Genuine Products</h3>
-        <p style="color: var(--color-mist); line-height: var(--leading-relaxed); margin: 0;">
+      <div class="card reveal reveal--delay-2">
+        <div style="font-size: 28px; margin-bottom: clamp(8px, 1.2vh, 14px); color: var(--color-crimson);" aria-hidden="true">🛡️</div>
+        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 6px; font-family: var(--font-display);">100% Genuine Products</h3>
+        <p style="color: var(--color-ink-soft); font-size: var(--text-sm); line-height: var(--leading-normal); margin: 0;">
           Every handset and accessory is backed by official manufacturer warranties, authentic packaging, and certified bill documentation.
         </p>
       </div>
 
-      <div class="card reveal reveal--delay-3" style="background-color: #FFFFFF; border-color: var(--color-line-light);">
-        <div style="font-size: 32px; margin-bottom: var(--space-4); color: var(--color-crimson);" aria-hidden="true">🤝</div>
-        <h3 style="font-size: var(--text-xl); color: var(--color-ink); margin-bottom: var(--space-2); font-family: var(--font-display);">Personalized Service</h3>
-        <p style="color: var(--color-mist); line-height: var(--leading-relaxed); margin: 0;">
+      <div class="card reveal reveal--delay-3">
+        <div style="font-size: 28px; margin-bottom: clamp(8px, 1.2vh, 14px); color: var(--color-crimson);" aria-hidden="true">🤝</div>
+        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 6px; font-family: var(--font-display);">Personalized Service</h3>
+        <p style="color: var(--color-ink-soft); font-size: var(--text-sm); line-height: var(--leading-normal); margin: 0;">
           From clean tempered screen glass application without bubbles to instant utility bill clearance, we prioritize quick and dependable service.
         </p>
       </div>
@@ -323,32 +322,32 @@
   </div>
 </section>
 
-<!-- 6. Contact CTA Band (Crimson Gradient with Gold Accents) -->
-<section style="background: var(--grad-ember); color: #FFFFFF; padding: var(--space-16) 0; position: relative; overflow: hidden;">
-  <div class="container" style="position: relative; z-index: 1;">
-    <div style="display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 760px; margin: 0 auto;" class="reveal">
-      <span class="badge badge--gold" style="margin-bottom: var(--space-4);">Visit Or Contact Us</span>
+<!-- 6. Contact CTA Band (Compact Soft Bordered Panel on --color-bg-alt) -->
+<section class="section--bg-alt section-viewport-fit" style="border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line);">
+  <div class="container">
+    <div style="background: var(--color-surface); border: 1.5px solid var(--color-line); border-radius: var(--radius-xl); padding: clamp(28px, 5vh, 52px) clamp(20px, 4vw, 48px); box-shadow: var(--shadow-md); text-align: center; max-width: 820px; margin: 0 auto;" class="reveal">
+      <span class="badge badge--crimson" style="margin-bottom: clamp(8px, 1.5vh, 16px);">Visit Or Contact Us</span>
       
-      <h2 style="font-size: var(--text-3xl); color: #FFFFFF; margin-bottom: var(--space-4); font-family: var(--font-display);">
+      <h2 style="font-size: var(--text-3xl); color: var(--color-ink); margin-bottom: clamp(8px, 1.2vh, 16px); font-family: var(--font-display); line-height: var(--leading-display);">
         Ready to Get Your New Phone or Clear Your Bills?
       </h2>
 
       <% const addressParts = getAddressParts(); %>
       <% if (addressParts.length > 0) { %>
-        <p style="font-size: var(--text-lg); color: #FFF8EC; opacity: 0.95; line-height: var(--leading-relaxed); margin-bottom: var(--space-6);">
+        <p style="font-size: var(--text-base); color: var(--color-ink-soft); line-height: var(--leading-normal); margin-bottom: clamp(16px, 2.5vh, 28px);">
           📍 <%= addressParts.join(', ') %>
         </p>
       <% } %>
 
       <div style="display: flex; gap: var(--space-4); align-items: center; justify-content: center; flex-wrap: wrap;">
         <% if (hasValue(business.phone.tel)) { %>
-          <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--gold btn--lg btn--magnetic" style="font-size: var(--text-lg); padding: 16px 36px;">
+          <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--primary btn--lg btn--magnetic">
             <span aria-hidden="true">📞</span>
             <span>Call <%= business.phone.display %></span>
           </a>
         <% } %>
 
-        <a href="/contact" class="btn btn--secondary btn--lg btn--magnetic" style="color: #FFFFFF; border-color: rgba(255, 255, 255, 0.4); background: rgba(0, 0, 0, 0.2);">
+        <a href="/contact" class="btn btn--secondary btn--lg btn--magnetic">
           <span>Store Timings &amp; Map &rarr;</span>
         </a>
       </div>

@@ -1,6 +1,6 @@
 /**
  * Balaji Mobile - Base Styles & Reset
- * Theme: Crimson Obsidian & Gold
+ * Theme: Warm Light Editorial (Fraunces & DM Sans)
  */
 
 *,
@@ -15,7 +15,16 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background-color: var(--color-obsidian);
+  background-color: var(--color-bg);
+  /* Viewport Proximity Scroll Snapping on standard viewports */
+  scroll-snap-type: y proximity;
+}
+
+/* On short viewports (< 700px height), disable snap and allow natural fluid flow */
+@media (max-height: 700px) {
+  html {
+    scroll-snap-type: none;
+  }
 }
 
 body {
@@ -23,7 +32,7 @@ body {
   font-size: var(--text-base);
   line-height: var(--leading-relaxed);
   color: var(--color-ink);
-  background-color: var(--color-ivory);
+  background-color: var(--color-bg);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -36,13 +45,13 @@ main {
   flex: 1 0 auto;
   position: relative;
   /* View Transition API fallback */
-  animation: mainFadeIn 350ms var(--ease-out);
+  animation: mainFadeIn 300ms var(--ease-out);
 }
 
 @keyframes mainFadeIn {
   from {
-    opacity: 0.85;
-    transform: translateY(6px);
+    opacity: 0.9;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -59,24 +68,26 @@ video {
   display: block;
 }
 
-/* Headings with Syne Display */
+/* Headings with Fraunces Display */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  color: var(--color-text-strong);
+  font-feature-settings: 'opsz' on;
+  color: var(--color-ink);
   line-height: var(--leading-display);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--tracking-display);
 }
 
-h1 { font-size: var(--text-4xl); font-weight: 800; letter-spacing: -0.035em; }
+h1 { font-size: var(--text-4xl); font-weight: 700; }
 h2 { font-size: var(--text-3xl); font-weight: 700; }
-h3 { font-size: var(--text-2xl); font-weight: 700; }
+h3 { font-size: var(--text-2xl); font-weight: 600; }
 h4 { font-size: var(--text-xl); font-weight: 600; }
 h5 { font-size: var(--text-lg); font-weight: 600; }
 h6 { font-size: var(--text-base); font-weight: 600; }
 
 p {
   margin-bottom: var(--space-4);
+  color: var(--color-ink-soft);
 }
 
 p:last-child {
@@ -90,7 +101,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-crimson-bright);
+  color: var(--color-crimson-hover);
 }
 
 ul, ol {
@@ -102,11 +113,11 @@ button, input, select, textarea {
   color: inherit;
 }
 
-/* Double-Ring Focus Visible for AA Accessibility (Crimson inner, Gold outer) */
+/* Accessible Focus Visible Ring (Crimson with White Inner Offset & Soft Tint Glow) */
 :focus-visible {
   outline: 2px solid var(--color-crimson) !important;
   outline-offset: 2px !important;
-  box-shadow: 0 0 0 5px rgba(245, 197, 66, 0.5) !important;
+  box-shadow: 0 0 0 4px var(--color-crimson-tint) !important;
 }
 
 /* Accessible Skip-to-Content Link */
@@ -114,15 +125,15 @@ button, input, select, textarea {
   position: absolute;
   top: -120px;
   left: var(--space-4);
-  background-color: var(--color-gold);
-  color: var(--color-obsidian);
-  font-weight: 800;
+  background-color: var(--color-crimson);
+  color: #FFFFFF;
+  font-weight: 700;
   font-size: var(--text-sm);
   padding: var(--space-3) var(--space-6);
   border-radius: var(--radius-sm);
   z-index: 9999;
   text-decoration: none;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
   transition: top var(--transition-micro);
 }
 
@@ -141,32 +152,70 @@ button, input, select, textarea {
   padding-right: var(--container-pad);
 }
 
+/* Viewport-Fitted Section Architecture (100svh with 100vh Fallback) */
+.section-viewport-fit {
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(24px, 4.5vh, 60px);
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* On short viewports (< 700px height), switch to natural height with reduced padding */
+@media (max-height: 700px) {
+  .section-viewport-fit {
+    min-height: auto;
+    scroll-snap-align: none;
+    padding-block: clamp(24px, 3vh, 40px);
+  }
+}
+
 /* Section Theming Classes */
+.section--bg {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.section--bg-alt {
+  background-color: var(--color-bg-alt);
+  color: var(--color-ink);
+}
+
+.section--surface {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+/* Backward Compatibility Mappings for Light Theme */
 .section--dark {
-  background-color: var(--color-obsidian);
-  color: var(--color-ivory);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
 }
 
 .section--dark h1,
 .section--dark h2,
 .section--dark h3,
 .section--dark h4 {
-  color: #FFFFFF;
+  color: var(--color-ink);
 }
 
 .section--dark p {
-  color: var(--color-gold-soft);
-  opacity: 0.9;
+  color: var(--color-ink-soft);
+  opacity: 1;
 }
 
 .section--ivory {
-  background-color: var(--color-ivory);
+  background-color: var(--color-bg-alt);
   color: var(--color-ink);
 }
 
 .section--carbon {
-  background-color: var(--color-carbon);
-  color: var(--color-ivory);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
 }
 
 /* Accessible Visually Hidden Helper */
@@ -186,6 +235,7 @@ button, input, select, textarea {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+    scroll-snap-type: none !important;
   }
 
   main {

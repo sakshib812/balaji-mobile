@@ -1,22 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" fill="none" aria-hidden="true">
-  <defs>
-    <linearGradient id="tAccGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FBE7A1" />
-      <stop offset="100%" stop-color="#F5C542" />
-    </linearGradient>
-  </defs>
-  <!-- Background Orb -->
-  <circle cx="40" cy="40" r="36" fill="#15151D" stroke="#23232E" stroke-width="2" />
+  <!-- Background Chip -->
+  <circle cx="40" cy="40" r="36" fill="#FDF3D6" stroke="#E7DED0" stroke-width="1.5" />
   <!-- Fast Power Adapter Brick -->
-  <rect x="18" y="22" width="22" height="26" rx="5" fill="#0B0B0F" stroke="url(#tAccGold)" stroke-width="2" />
+  <rect x="18" y="22" width="22" height="26" rx="5" fill="#FFFFFF" stroke="#B8122A" stroke-width="2" />
   <!-- Wall Prongs -->
-  <line x1="23" y1="16" x2="23" y2="22" stroke="url(#tAccGold)" stroke-width="2.5" stroke-linecap="round" />
-  <line x1="35" y1="16" x2="35" y2="22" stroke="url(#tAccGold)" stroke-width="2.5" stroke-linecap="round" />
-  <!-- Lightning Bolt Icon on Charger -->
-  <path d="M30 28 L26 35 L30 35 L28 42 L34 33 L30 33 Z" fill="#FF3B4E" />
-  <!-- Type-C Braided Cable Wave -->
-  <path d="M38 38 C46 38, 44 56, 52 56 C58 56, 60 50, 60 46" stroke="#E11D2E" stroke-width="2.5" stroke-linecap="round" fill="none" />
+  <line x1="23" y1="16" x2="23" y2="22" stroke="#E0A526" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="35" y1="16" x2="35" y2="22" stroke="#E0A526" stroke-width="2.5" stroke-linecap="round" />
+  <!-- Lightning Bolt Icon -->
+  <path d="M30 28 L26 35 L30 35 L28 42 L34 33 L30 33 Z" fill="#B8122A" />
+  <!-- Cable Wave -->
+  <path d="M38 38 C46 38, 44 56, 52 56 C58 56, 60 50, 60 46" stroke="#B8122A" stroke-width="2.5" stroke-linecap="round" fill="none" />
   <!-- Wireless Earbud Pod -->
-  <circle cx="56" cy="30" r="7" fill="#0B0B0F" stroke="url(#tAccGold)" stroke-width="2" />
-  <rect x="54" y="35" width="4" height="12" rx="2" fill="url(#tAccGold)" />
+  <circle cx="56" cy="30" r="7" fill="#FFFFFF" stroke="#1C1B1F" stroke-width="2" />
+  <rect x="54" y="35" width="4" height="12" rx="2" fill="#E0A526" />
 </svg>

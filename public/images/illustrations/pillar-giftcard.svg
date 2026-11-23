@@ -1,27 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none" aria-hidden="true">
   <defs>
-    <linearGradient id="pGiftGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FBE7A1" />
-      <stop offset="100%" stop-color="#F5C542" />
-    </linearGradient>
-    <linearGradient id="pGiftCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF3B4E" />
-      <stop offset="100%" stop-color="#E11D2E" />
+    <linearGradient id="pGiftCrimsonLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8122A" />
+      <stop offset="100%" stop-color="#9A0F22" />
     </linearGradient>
   </defs>
-  <!-- Card Backdrop Halo -->
-  <circle cx="60" cy="60" r="50" fill="#15151D" stroke="#23232E" stroke-width="2" />
+  <!-- Card Backdrop Halo (Light Neutral Tint) -->
+  <circle cx="60" cy="60" r="50" fill="#F3EEE6" stroke="#E7DED0" stroke-width="1.5" />
   <!-- Digital Voucher Card -->
-  <rect x="24" y="32" width="72" height="46" rx="9" fill="#0B0B0F" stroke="url(#pGiftGold)" stroke-width="2.5" />
-  <rect x="28" y="36" width="64" height="38" rx="6" fill="url(#pGiftCrimson)" opacity="0.85" />
+  <rect x="24" y="32" width="72" height="46" rx="9" fill="#FFFFFF" stroke="#E7DED0" stroke-width="2" />
+  <rect x="28" y="36" width="64" height="38" rx="6" fill="url(#pGiftCrimsonLight)" opacity="0.9" />
   <!-- Gold Gift Ribbon Cross -->
-  <line x1="50" y1="36" x2="50" y2="74" stroke="url(#pGiftGold)" stroke-width="4" />
-  <line x1="28" y1="52" x2="92" y2="52" stroke="url(#pGiftGold)" stroke-width="4" />
+  <line x1="50" y1="36" x2="50" y2="74" stroke="#E0A526" stroke-width="4" />
+  <line x1="28" y1="52" x2="92" y2="52" stroke="#E0A526" stroke-width="4" />
   <!-- Ribbon Bow Tie -->
-  <path d="M42 32 C38 24, 46 22, 50 32 C54 22, 62 24, 58 32 Z" fill="url(#pGiftGold)" stroke="#0B0B0F" stroke-width="1.5" />
+  <path d="M42 32 C38 24, 46 22, 50 32 C54 22, 62 24, 58 32 Z" fill="#E0A526" stroke="#C99018" stroke-width="1.2" />
   <!-- Micro Chip / Hologram -->
-  <rect x="33" y="41" width="10" height="8" rx="2" fill="#FBE7A1" />
+  <rect x="33" y="41" width="10" height="8" rx="2" fill="#FDF3D6" />
   <!-- Sparkles -->
-  <path d="M88 28 L90 32 L94 33 L90 34 L88 38 L86 34 L82 33 L86 32 Z" fill="#F5C542" />
-  <path d="M22 68 L23 71 L26 72 L23 73 L22 76 L21 73 L18 72 L21 71 Z" fill="#F5C542" />
+  <path d="M88 28 L90 32 L94 33 L90 34 L88 38 L86 34 L82 33 L86 32 Z" fill="#E0A526" />
+  <path d="M22 68 L23 71 L26 72 L23 73 L22 76 L21 73 L18 72 L21 71 Z" fill="#E0A526" />
 </svg>

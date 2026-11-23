@@ -1,6 +1,5 @@
 /**
- * Balaji Mobile - Motion & Animation System
- * Direction: Crimson Obsidian & Gold
+ * Balaji Mobile - Motion & Animation System (Warm Light Editorial Theme)
  * GPU-accelerated: transforms, opacity, and custom properties only.
  * Full prefers-reduced-motion support.
  */
@@ -14,15 +13,15 @@
   left: 0;
   height: 2.5px;
   width: 0%;
-  background: var(--grad-gold);
+  background: var(--color-crimson);
   z-index: 10000;
   pointer-events: none;
-  transition: width 80ms linear;
-  box-shadow: 0 0 10px rgba(245, 197, 66, 0.6);
+  transition: width 60ms linear;
+  box-shadow: 0 1px 4px rgba(184, 18, 42, 0.3);
 }
 
 /* ==========================================================================
-   2. Hero Section Animations & Ambient Mesh
+   2. Hero Section Subtle Ambient Mesh (Light & Soft)
    ========================================================================== */
 .hero-ambient {
   position: absolute;
@@ -32,90 +31,84 @@
   z-index: 0;
 }
 
-/* Ambient Radial Blobs with GPU-accelerated drift */
 .hero-ambient__blob-crimson {
   position: absolute;
-  top: -15%;
-  left: 10%;
-  width: 65vw;
-  height: 65vw;
-  max-width: 750px;
-  max-height: 750px;
-  background: radial-gradient(circle, rgba(225, 29, 46, 0.22) 0%, rgba(225, 29, 46, 0.05) 50%, transparent 75%);
+  top: -10%;
+  left: 15%;
+  width: 45vw;
+  height: 45vw;
+  max-width: 550px;
+  max-height: 550px;
+  background: radial-gradient(circle, rgba(184, 18, 42, 0.04) 0%, rgba(184, 18, 42, 0.01) 50%, transparent 70%);
   border-radius: 50%;
-  filter: blur(60px);
+  filter: blur(50px);
   transform: translate3d(0, 0, 0);
-  animation: blobDrift 18s ease-in-out infinite alternate;
+  animation: blobDrift 20s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 .hero-ambient__blob-gold {
   position: absolute;
-  bottom: -10%;
-  right: 5%;
-  width: 50vw;
-  height: 50vw;
-  max-width: 600px;
-  max-height: 600px;
-  background: radial-gradient(circle, rgba(245, 197, 66, 0.16) 0%, rgba(245, 197, 66, 0.04) 50%, transparent 75%);
+  bottom: -5%;
+  right: 10%;
+  width: 40vw;
+  height: 40vw;
+  max-width: 480px;
+  max-height: 480px;
+  background: radial-gradient(circle, rgba(224, 165, 38, 0.04) 0%, rgba(224, 165, 38, 0.01) 50%, transparent 70%);
   border-radius: 50%;
-  filter: blur(50px);
+  filter: blur(45px);
   transform: translate3d(0, 0, 0);
-  animation: blobDrift 22s ease-in-out infinite alternate-reverse;
+  animation: blobDrift 25s ease-in-out infinite alternate-reverse;
   will-change: transform;
 }
 
 @keyframes blobDrift {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(30px, -20px, 0) scale(1.08); }
-  100% { transform: translate3d(-20px, 30px, 0) scale(0.95); }
+  50% { transform: translate3d(20px, -15px, 0) scale(1.05); }
+  100% { transform: translate3d(-15px, 20px, 0) scale(0.96); }
 }
 
 /* Film Grain Overlay */
 .hero-ambient__grain {
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
   pointer-events: none;
-  opacity: 0.7;
-  mix-blend-mode: overlay;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
 }
 
 /* ==========================================================================
    3. Hero Intro Sequence Elements
    ========================================================================== */
 
-/* Eyebrow chip glow pulse */
+/* Eyebrow chip entrance */
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 6px var(--space-4);
-  background: rgba(225, 29, 46, 0.12);
-  border: 1px solid rgba(225, 29, 46, 0.35);
-  border-radius: var(--radius-full);
-  color: var(--color-gold-soft);
+  padding: 5px 14px;
+  background: var(--color-crimson-tint);
+  border: 1px solid rgba(184, 18, 42, 0.18);
+  border-radius: var(--radius-pill);
+  color: var(--color-crimson);
   font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-bottom: var(--space-5);
-  animation: eyebrowEntrance 800ms var(--ease-out) forwards;
+  margin-bottom: var(--space-3);
+  animation: eyebrowEntrance 500ms var(--ease-out) forwards;
 }
 
 @keyframes eyebrowEntrance {
   0% {
     opacity: 0;
-    transform: translateY(-12px);
-    box-shadow: 0 0 0 rgba(225, 29, 46, 0);
-  }
-  50% {
-    box-shadow: 0 0 20px rgba(225, 29, 46, 0.45);
+    transform: translateY(-8px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-    box-shadow: 0 0 10px rgba(225, 29, 46, 0.2);
   }
 }
 
@@ -124,23 +117,23 @@
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  margin-right: 0.22em;
+  margin-right: 0.2em;
 }
 
 .hero-word {
   display: inline-block;
-  transform: translateY(110%);
-  animation: wordRise 750ms var(--ease-out) forwards;
+  transform: translateY(105%);
+  animation: wordRise 550ms var(--ease-out) forwards;
 }
 
-.hero-word:nth-child(1) { animation-delay: 100ms; }
-.hero-word:nth-child(2) { animation-delay: 180ms; }
-.hero-word:nth-child(3) { animation-delay: 260ms; }
-.hero-word:nth-child(4) { animation-delay: 340ms; }
-.hero-word:nth-child(5) { animation-delay: 420ms; }
-.hero-word:nth-child(6) { animation-delay: 500ms; }
-.hero-word:nth-child(7) { animation-delay: 580ms; }
-.hero-word:nth-child(8) { animation-delay: 660ms; }
+.hero-word:nth-child(1) { animation-delay: 60ms; }
+.hero-word:nth-child(2) { animation-delay: 120ms; }
+.hero-word:nth-child(3) { animation-delay: 180ms; }
+.hero-word:nth-child(4) { animation-delay: 240ms; }
+.hero-word:nth-child(5) { animation-delay: 300ms; }
+.hero-word:nth-child(6) { animation-delay: 360ms; }
+.hero-word:nth-child(7) { animation-delay: 420ms; }
+.hero-word:nth-child(8) { animation-delay: 480ms; }
 
 @keyframes wordRise {
   to {
@@ -152,22 +145,22 @@
 .hero-gold-underline {
   position: relative;
   display: inline-block;
-  color: var(--color-gold);
+  color: var(--color-ink);
 }
 
 .hero-gold-underline svg {
   position: absolute;
   left: 0;
-  bottom: -8px;
+  bottom: -6px;
   width: 100%;
-  height: 12px;
+  height: 10px;
   pointer-events: none;
 }
 
 .hero-gold-underline path {
   stroke-dasharray: 240;
   stroke-dashoffset: 240;
-  animation: drawUnderline 900ms 650ms var(--ease-out) forwards;
+  animation: drawUnderline 600ms 450ms var(--ease-out) forwards;
 }
 
 @keyframes drawUnderline {
@@ -179,7 +172,7 @@
 /* Hero Subline Fade In */
 .hero-subline {
   opacity: 0;
-  animation: fadeInText 700ms 700ms var(--ease-out) forwards;
+  animation: fadeInText 500ms 500ms var(--ease-out) forwards;
 }
 
 @keyframes fadeInText {
@@ -192,12 +185,12 @@
 /* Hero CTAs Scale & Spring */
 .hero-actions {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-3);
   align-items: center;
   flex-wrap: wrap;
   opacity: 0;
-  transform: scale(0.92);
-  animation: ctaSpring 750ms 850ms var(--ease-spring) forwards;
+  transform: scale(0.96);
+  animation: ctaSpring 500ms 550ms var(--ease-spring) forwards;
 }
 
 @keyframes ctaSpring {
@@ -208,74 +201,56 @@
 }
 
 /* ==========================================================================
-   4. Pointer-Reactive Phone & Idle Float
+   4. Hero Phone Mockup Stage
    ========================================================================== */
 .hero-phone-stage {
-  perspective: 1200px;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
   z-index: 1;
+  width: 100%;
 }
 
 .hero-phone-wrapper {
   position: relative;
   width: 100%;
-  max-width: 380px;
-  transform-style: preserve-3d;
+  max-width: min(340px, 42vh);
   will-change: transform;
-  transform: rotateX(var(--rotate-x, 0deg)) rotateY(var(--rotate-y, 0deg));
-  transition: transform 120ms ease-out;
-  animation: phoneEntrance 1.1s 400ms var(--ease-spring) backwards;
+  filter: drop-shadow(0 16px 36px rgba(28, 27, 31, 0.12));
+  animation: phoneEntrance 700ms 300ms var(--ease-spring) backwards;
 }
 
 @keyframes phoneEntrance {
   from {
     opacity: 0;
-    transform: translateY(70px) rotate(4deg) scale(0.9);
+    transform: translateY(32px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0) rotate(0deg) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
-/* Reactive Crimson Light Glow behind Phone */
-.hero-phone-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(225, 29, 46, 0.45) 0%, rgba(245, 197, 66, 0.2) 40%, transparent 70%);
-  transform: translate(-50%, -50%) translate3d(var(--glow-x, 0px), var(--glow-y, 0px), 0);
-  filter: blur(40px);
-  pointer-events: none;
-  z-index: -1;
-  transition: transform 150ms ease-out;
-}
-
-/* Touch Idle Float */
+/* Subtle Idle Float on Touch / Viewport */
 @media (hover: none) or (pointer: coarse) {
   .hero-phone-wrapper {
     animation: phoneIdleFloat 6s ease-in-out infinite alternate !important;
   }
 
   @keyframes phoneIdleFloat {
-    0% { transform: translateY(0px) rotate(0deg); }
-    100% { transform: translateY(-8px) rotate(-1deg); }
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-6px); }
   }
 }
 
 /* ==========================================================================
-   5. Scroll Reveals (Intersection Observer)
+   5. Scroll Reveals (Intersection Observer - Toned Down for Fast Fluid Feel)
    ========================================================================== */
 .js .reveal {
   opacity: 0;
-  transform: translateY(32px);
-  transition: opacity var(--transition-reveal), transform var(--transition-reveal);
+  transform: translateY(16px);
+  transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out);
   will-change: transform, opacity;
 }
 
@@ -284,19 +259,21 @@
   transform: translateY(0);
 }
 
-.reveal--delay-1 { transition-delay: 80ms; }
-.reveal--delay-2 { transition-delay: 160ms; }
-.reveal--delay-3 { transition-delay: 240ms; }
-.reveal--delay-4 { transition-delay: 320ms; }
+.reveal--delay-1 { transition-delay: 60ms; }
+.reveal--delay-2 { transition-delay: 120ms; }
+.reveal--delay-3 { transition-delay: 180ms; }
+.reveal--delay-4 { transition-delay: 240ms; }
 
 /* ==========================================================================
-   6. Infinite Deal Categories Marquee Ticker
+   6. Deal Categories Marquee Ticker (Light Theme on --color-bg-alt)
    ========================================================================== */
 .brand-ticker {
-  background-color: var(--color-obsidian);
-  border-top: 1px solid var(--color-graphite);
-  border-bottom: 1px solid var(--color-graphite);
-  padding: var(--space-4) 0;
+  background-color: var(--color-bg-alt);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  height: clamp(64px, 8vh, 88px);
+  display: flex;
+  align-items: center;
   overflow: hidden;
   position: relative;
   white-space: nowrap;
@@ -315,19 +292,19 @@
 
 .brand-ticker::before {
   left: 0;
-  background: linear-gradient(90deg, var(--color-obsidian) 0%, transparent 100%);
+  background: linear-gradient(90deg, var(--color-bg-alt) 0%, transparent 100%);
 }
 
 .brand-ticker::after {
   right: 0;
-  background: linear-gradient(270deg, var(--color-obsidian) 0%, transparent 100%);
+  background: linear-gradient(270deg, var(--color-bg-alt) 0%, transparent 100%);
 }
 
 .marquee-track {
   display: inline-flex;
   gap: var(--space-8);
   align-items: center;
-  animation: marqueeScroll 24s linear infinite;
+  animation: marqueeScroll 26s linear infinite;
   will-change: transform;
 }
 
@@ -344,11 +321,11 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--color-gold);
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
@@ -360,47 +337,23 @@
 }
 
 /* ==========================================================================
-   7. Spotlight Cards (Pointer-driven hover)
+   7. Service Pillar & Interactive Cards (Light Theme Hover)
    ========================================================================== */
 .card--spotlight {
   position: relative;
-  background-color: var(--color-carbon);
-  border: 1px solid var(--color-graphite);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.card--spotlight::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: radial-gradient(
-    400px circle at var(--mouse-x, -200px) var(--mouse-y, -200px),
-    rgba(255, 59, 78, 0.6) 0%,
-    rgba(245, 197, 66, 0.4) 40%,
-    transparent 80%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--transition-base);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
 .card--spotlight:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.45), 0 0 25px rgba(225, 29, 46, 0.15);
-}
-
-.card--spotlight:hover::before {
-  opacity: 1;
+  transform: translateY(-4px);
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-md);
+  background-color: var(--color-surface-tint);
 }
 
 .card--spotlight .card__icon-wrapper {
@@ -408,16 +361,16 @@
 }
 
 .card--spotlight:hover .card__icon-wrapper {
-  transform: scale(1.08) rotate(-2deg);
+  transform: scale(1.06);
 }
 
 .card--spotlight .card__arrow {
-  transition: transform var(--transition-base);
+  transition: transform var(--transition-base), color var(--transition-base);
 }
 
 .card--spotlight:hover .card__arrow {
-  transform: translateX(6px);
-  color: var(--color-gold);
+  transform: translateX(4px);
+  color: var(--color-crimson);
 }
 
 /* ==========================================================================

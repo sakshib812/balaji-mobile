@@ -1,28 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" fill="none" aria-hidden="true">
-  <defs>
-    <linearGradient id="tCoverCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF3B4E" />
-      <stop offset="100%" stop-color="#E11D2E" />
-    </linearGradient>
-    <linearGradient id="tCoverGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FBE7A1" />
-      <stop offset="100%" stop-color="#F5C542" />
-    </linearGradient>
-  </defs>
-  <!-- Background Orb -->
-  <circle cx="40" cy="40" r="36" fill="#15151D" stroke="#23232E" stroke-width="2" />
-  <!-- Armor Phone Case Outer Contour -->
-  <rect x="23" y="15" width="34" height="50" rx="9" fill="#0B0B0F" stroke="url(#tCoverCrimson)" stroke-width="2.5" />
-  <!-- Rugged Corner Shock Bumpers -->
-  <circle cx="26" cy="18" r="3" fill="url(#tCoverGold)" />
-  <circle cx="54" cy="18" r="3" fill="url(#tCoverGold)" />
-  <circle cx="26" cy="62" r="3" fill="url(#tCoverGold)" />
-  <circle cx="54" cy="62" r="3" fill="url(#tCoverGold)" />
+  <!-- Background Chip -->
+  <circle cx="40" cy="40" r="36" fill="#FBE9EC" stroke="#E7DED0" stroke-width="1.5" />
+  <!-- Phone Case Outer Contour -->
+  <rect x="23" y="15" width="34" height="50" rx="9" fill="#FFFFFF" stroke="#B8122A" stroke-width="2.5" />
+  <!-- Corner Shock Bumpers -->
+  <circle cx="26" cy="18" r="3" fill="#E0A526" />
+  <circle cx="54" cy="18" r="3" fill="#E0A526" />
+  <circle cx="26" cy="62" r="3" fill="#E0A526" />
+  <circle cx="54" cy="62" r="3" fill="#E0A526" />
   <!-- Camera Island Cutout with Gold Rim -->
-  <rect x="28" y="20" width="13" height="15" rx="3.5" fill="#15151D" stroke="url(#tCoverGold)" stroke-width="1.5" />
-  <circle cx="34.5" cy="27.5" r="3.5" fill="#0B0B0F" stroke="#FF3B4E" stroke-width="1.5" />
+  <rect x="28" y="20" width="13" height="15" rx="3.5" fill="#FDF3D6" stroke="#E0A526" stroke-width="1.5" />
+  <circle cx="34.5" cy="27.5" r="3.5" fill="#FFFFFF" stroke="#B8122A" stroke-width="1.5" />
   <!-- Designer Ribbed Grip Textures -->
-  <line x1="28" y1="44" x2="52" y2="44" stroke="#23232E" stroke-width="2" stroke-linecap="round" />
-  <line x1="28" y1="50" x2="52" y2="50" stroke="#23232E" stroke-width="2" stroke-linecap="round" />
-  <line x1="28" y1="56" x2="52" y2="56" stroke="#23232E" stroke-width="2" stroke-linecap="round" />
+  <line x1="28" y1="44" x2="52" y2="44" stroke="#CFC4B2" stroke-width="2" stroke-linecap="round" />
+  <line x1="28" y1="50" x2="52" y2="50" stroke="#CFC4B2" stroke-width="2" stroke-linecap="round" />
+  <line x1="28" y1="56" x2="52" y2="56" stroke="#CFC4B2" stroke-width="2" stroke-linecap="round" />
 </svg>

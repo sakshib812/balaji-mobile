@@ -1,111 +1,111 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 640" width="420" height="640" fill="none" aria-hidden="true">
   <defs>
-    <!-- Screen Crimson to Obsidian Gradient -->
-    <linearGradient id="hpScreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF3B4E" stop-opacity="0.95" />
-      <stop offset="35%" stop-color="#E11D2E" stop-opacity="0.85" />
-      <stop offset="70%" stop-color="#9F0F1C" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#0B0B0F" />
+    <!-- Screen Crimson to White/Light Gradient -->
+    <linearGradient id="hpScreenGradLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9A0F22" />
+      <stop offset="35%" stop-color="#B8122A" />
+      <stop offset="70%" stop-color="#FAF7F2" />
+      <stop offset="100%" stop-color="#FFFFFF" />
     </linearGradient>
 
-    <!-- Bezel Edge Reflection -->
-    <linearGradient id="hpBezelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3A3A4A" />
-      <stop offset="50%" stop-color="#15151D" />
-      <stop offset="100%" stop-color="#0B0B0F" />
+    <!-- Silver / Titanium Frame Gradient -->
+    <linearGradient id="hpSilverFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F5F9" />
+      <stop offset="30%" stop-color="#E2E8F0" />
+      <stop offset="70%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#94A3B8" />
     </linearGradient>
 
-    <!-- Gold Accent Specular -->
-    <linearGradient id="hpGoldSpec" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FBE7A1" />
-      <stop offset="100%" stop-color="#F5C542" />
+    <!-- Thin Gold Accent Highlight -->
+    <linearGradient id="hpGoldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF3D6" />
+      <stop offset="100%" stop-color="#E0A526" />
     </linearGradient>
 
     <!-- Diagonal Glass Sheen Reflection -->
-    <linearGradient id="hpGlassSheen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35" />
-      <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.1" />
-      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05" />
+    <linearGradient id="hpGlassSheenLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.4" />
+      <stop offset="30%" stop-color="#FFFFFF" stop-opacity="0.15" />
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08" />
     </linearGradient>
 
-    <!-- Ambient Shadow Filter -->
-    <filter id="hpShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="24" stdDeviation="32" flood-color="#E11D2E" flood-opacity="0.3" />
-      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000000" flood-opacity="0.6" />
+    <!-- Soft Warm Ambient Shadow Filter -->
+    <filter id="hpShadowLight" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="28" flood-color="#1C1B1F" flood-opacity="0.12" />
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#1C1B1F" flood-opacity="0.06" />
     </filter>
   </defs>
 
-  <!-- Ambient Outer Glow -->
-  <ellipse cx="210" cy="560" rx="160" ry="32" fill="#E11D2E" opacity="0.25" filter="blur(24px)" />
+  <!-- Ambient Ground Shadow -->
+  <ellipse cx="210" cy="590" rx="150" ry="24" fill="#1C1B1F" opacity="0.08" filter="blur(16px)" />
 
-  <!-- Main Device Body Group with Perspective Shadow -->
-  <g filter="url(#hpShadow)">
-    <!-- Outer Titanium Chasis Frame -->
-    <rect x="30" y="20" width="360" height="580" rx="54" fill="url(#hpBezelGrad)" stroke="#3A3A48" stroke-width="3" />
+  <!-- Main Device Body Group -->
+  <g filter="url(#hpShadowLight)">
+    <!-- Outer Silver Chassis Frame -->
+    <rect x="30" y="20" width="360" height="580" rx="52" fill="url(#hpSilverFrame)" stroke="#CBD5E1" stroke-width="2" />
     
-    <!-- Outer Frame Gold Rim Bevel -->
-    <rect x="33" y="23" width="354" height="574" rx="51" fill="none" stroke="url(#hpGoldSpec)" stroke-width="1.5" opacity="0.4" />
+    <!-- Outer Frame Fine Bevel Line -->
+    <rect x="33" y="23" width="354" height="574" rx="49" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.8" />
 
     <!-- Screen Bezel -->
-    <rect x="42" y="32" width="336" height="556" rx="44" fill="#0B0B0F" />
+    <rect x="42" y="32" width="336" height="556" rx="42" fill="#1C1B1F" />
 
-    <!-- Active OLED Display Area -->
-    <rect x="46" y="36" width="328" height="548" rx="40" fill="url(#hpScreenGrad)" />
+    <!-- Active Display Area (Crimson to Light Gradient) -->
+    <rect x="46" y="36" width="328" height="548" rx="38" fill="url(#hpScreenGradLight)" />
 
-    <!-- UI Elements Inside Display -->
-    <!-- Wallpaper Cyber Waves / Energy Lines -->
-    <path d="M46 320 C120 280, 200 380, 374 300 L374 584 L46 584 Z" fill="#0B0B0F" opacity="0.75" />
-    <path d="M46 380 C150 340, 240 440, 374 370" stroke="url(#hpGoldSpec)" stroke-width="2.5" fill="none" opacity="0.8" />
-    <path d="M46 410 C160 370, 250 470, 374 400" stroke="#FF3B4E" stroke-width="2" fill="none" opacity="0.6" />
+    <!-- UI Decorative Graphic Lines on Display -->
+    <path d="M46 310 C130 270, 210 370, 374 290 L374 584 L46 584 Z" fill="#FFFFFF" opacity="0.9" />
+    <path d="M46 360 C140 330, 230 420, 374 350" stroke="url(#hpGoldAccent)" stroke-width="2.5" fill="none" opacity="0.85" />
+    <path d="M46 390 C150 360, 240 450, 374 380" stroke="#B8122A" stroke-width="2" fill="none" opacity="0.4" />
 
     <!-- Status Bar Area -->
-    <g transform="translate(70, 56)" fill="#FFF8EC" opacity="0.9">
-      <text font-family="'Manrope', sans-serif" font-weight="700" font-size="14">9:41</text>
+    <g transform="translate(70, 56)" fill="#FFFFFF" opacity="0.95">
+      <text font-family="'DM Sans', sans-serif" font-weight="700" font-size="14">9:41</text>
       <!-- 5G Badge -->
-      <rect x="235" y="-12" width="30" height="18" rx="4" fill="url(#hpGoldSpec)" />
-      <text x="240" y="1" font-family="'Manrope', sans-serif" font-weight="800" font-size="11" fill="#0B0B0F">5G</text>
+      <rect x="235" y="-12" width="30" height="18" rx="4" fill="url(#hpGoldAccent)" />
+      <text x="240" y="1" font-family="'DM Sans', sans-serif" font-weight="800" font-size="11" fill="#1C1B1F">5G</text>
       <!-- Battery Glyph -->
-      <rect x="272" y="-10" width="22" height="12" rx="3" stroke="#FFF8EC" stroke-width="1.5" fill="none" />
-      <rect x="274" y="-8" width="14" height="8" rx="1.5" fill="#FFF8EC" />
-      <line x1="295" y1="-6" x2="295" y2="-2" stroke="#FFF8EC" stroke-width="1.5" stroke-linecap="round" />
+      <rect x="272" y="-10" width="22" height="12" rx="3" stroke="#FFFFFF" stroke-width="1.5" fill="none" />
+      <rect x="274" y="-8" width="14" height="8" rx="1.5" fill="#FFFFFF" />
+      <line x1="295" y1="-6" x2="295" y2="-2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
     </g>
 
     <!-- Dynamic Island / Camera Pill -->
-    <rect x="160" y="44" width="100" height="26" rx="13" fill="#000000" />
-    <!-- Selfie Camera Lens & Sensor -->
-    <circle cx="238" cy="57" r="5" fill="#15151D" stroke="#23232E" stroke-width="1" />
-    <circle cx="238" cy="57" r="2" fill="#2563EB" opacity="0.7" />
-    <circle cx="185" cy="57" r="3.5" fill="#15151D" />
+    <rect x="160" y="44" width="100" height="26" rx="13" fill="#0F172A" />
+    <circle cx="238" cy="57" r="5" fill="#1E293B" stroke="#334155" stroke-width="1" />
+    <circle cx="238" cy="57" r="2" fill="#1D4ED8" opacity="0.8" />
+    <circle cx="185" cy="57" r="3.5" fill="#1E293B" />
 
     <!-- Center Brand Badge on Display -->
-    <g transform="translate(130, 200)">
-      <circle cx="80" cy="50" r="54" fill="#0B0B0F" opacity="0.45" stroke="url(#hpGoldSpec)" stroke-width="1.5" />
-      <text x="80" y="44" font-family="'Syne', sans-serif" font-weight="800" font-size="16" fill="#FFF8EC" text-anchor="middle" letter-spacing="-0.02em">BALAJI</text>
-      <text x="80" y="64" font-family="'Manrope', sans-serif" font-weight="700" font-size="12" fill="url(#hpGoldSpec)" text-anchor="middle" letter-spacing="0.1em">MOBILE</text>
+    <g transform="translate(130, 180)">
+      <circle cx="80" cy="50" r="52" fill="#FFFFFF" opacity="0.95" stroke="#E7DED0" stroke-width="1.5" filter="drop-shadow(0 4px 12px rgba(28,27,31,0.08))" />
+      <text x="80" y="44" font-family="'Fraunces', Georgia, serif" font-weight="700" font-size="17" fill="#1C1B1F" text-anchor="middle" letter-spacing="-0.02em">Balaji</text>
+      <text x="80" y="64" font-family="'DM Sans', sans-serif" font-weight="700" font-size="12" fill="#B8122A" text-anchor="middle" letter-spacing="0.08em">MOBILE</text>
+      <circle cx="118" cy="40" r="2.5" fill="#E0A526" />
     </g>
 
-    <!-- Widget Cards on Screen -->
-    <g transform="translate(74, 380)">
-      <!-- Card 1: Bill Pay Widget -->
-      <rect x="0" y="0" width="128" height="74" rx="16" fill="#15151D" fill-opacity="0.85" stroke="#23232E" stroke-width="1" />
-      <text x="14" y="26" font-family="'Manrope', sans-serif" font-weight="600" font-size="12" fill="#FBE7A1">Instant Bills</text>
-      <text x="14" y="48" font-family="'Syne', sans-serif" font-weight="800" font-size="17" fill="#FFF8EC">Clearance</text>
-      <circle cx="106" cy="24" r="8" fill="#16A34A" fill-opacity="0.2" />
-      <path d="M103 24 L105 26 L109 22" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Interactive Widget Cards on Screen -->
+    <g transform="translate(74, 385)">
+      <!-- Card 1: Bill Pay Clearance Widget -->
+      <rect x="0" y="0" width="128" height="74" rx="14" fill="#FFFFFF" stroke="#E7DED0" stroke-width="1" filter="drop-shadow(0 4px 12px rgba(28,27,31,0.06))" />
+      <text x="14" y="24" font-family="'DM Sans', sans-serif" font-weight="600" font-size="11" fill="#5F5B66">Instant Bills</text>
+      <text x="14" y="46" font-family="'Fraunces', serif" font-weight="700" font-size="16" fill="#1C1B1F">Clearance</text>
+      <circle cx="106" cy="22" r="8" fill="#E8F5E9" />
+      <path d="M103 22 L105 24 L109 20" stroke="#117A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 
-      <!-- Card 2: 5G Handsets Widget -->
-      <rect x="144" y="0" width="128" height="74" rx="16" fill="#15151D" fill-opacity="0.85" stroke="#23232E" stroke-width="1" />
-      <text x="158" y="26" font-family="'Manrope', sans-serif" font-weight="600" font-size="12" fill="#FF3B4E">All Brands</text>
-      <text x="158" y="48" font-family="'Syne', sans-serif" font-weight="800" font-size="17" fill="#FFF8EC">Best Deals</text>
-      <circle cx="250" cy="24" r="8" fill="#FF3B4E" fill-opacity="0.2" />
-      <circle cx="250" cy="24" r="3" fill="#FF3B4E" />
+      <!-- Card 2: Handsets & Accessories Widget -->
+      <rect x="144" y="0" width="128" height="74" rx="14" fill="#FFFFFF" stroke="#E7DED0" stroke-width="1" filter="drop-shadow(0 4px 12px rgba(28,27,31,0.06))" />
+      <text x="158" y="24" font-family="'DM Sans', sans-serif" font-weight="600" font-size="11" fill="#B8122A">All Brands</text>
+      <text x="158" y="46" font-family="'Fraunces', serif" font-weight="700" font-size="16" fill="#1C1B1F">Best Deals</text>
+      <circle cx="250" cy="22" r="8" fill="#FBE9EC" />
+      <circle cx="250" cy="22" r="3" fill="#B8122A" />
     </g>
 
     <!-- Bottom Home Gesture Bar -->
-    <rect x="145" y="562" width="130" height="5" rx="2.5" fill="#FFF8EC" opacity="0.8" />
+    <rect x="145" y="562" width="130" height="5" rx="2.5" fill="#1C1B1F" opacity="0.3" />
 
-    <!-- Curved Diagonal Glass Reflection Sheen (Clipped to Screen) -->
-    <path d="M46 36 L240 36 L120 584 L46 584 Z" fill="url(#hpGlassSheen)" style="mix-blend-mode: screen;" pointer-events="none" />
+    <!-- Curved Diagonal Glass Reflection Sheen -->
+    <path d="M46 36 L230 36 L120 584 L46 584 Z" fill="url(#hpGlassSheenLight)" pointer-events="none" />
   </g>
 </svg>
