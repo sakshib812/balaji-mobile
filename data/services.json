@@ -1,0 +1,163 @@
+[
+  {
+    "id": "electricity",
+    "title": "Electricity Bill Payment",
+    "category": "Power & Energy",
+    "icon": "⚡",
+    "badge": "Instant Receipt",
+    "description": "Clear your state electricity board and private discom bills seamlessly with instant digital receipt generation.",
+    "popularBillers": [
+      "Punjab State Power Corporation (PSPCL)",
+      "Tata Power",
+      "Adani Electricity Mumbai",
+      "BSES Rajdhani & Yamuna Delhi",
+      "Uttar Pradesh Power Corp (UPPCL)",
+      "Torrent Power"
+    ],
+    "requiredFields": [
+      { "label": "State / Board", "name": "biller", "type": "text", "placeholder": "e.g. PSPCL" },
+      { "label": "Consumer / Account Number", "name": "consumerNumber", "type": "text", "placeholder": "10-12 digit Consumer ID or K-Number" }
+    ],
+    "turnaround": "Instant settlement with authorized UTR reference."
+  },
+  {
+    "id": "mobile_recharge",
+    "title": "Mobile Recharge (Prepaid & Postpaid)",
+    "category": "Telecom",
+    "icon": "📶",
+    "badge": "All Operators",
+    "description": "Instant 5G/4G top-ups, unlimited talktime, and postpaid bill settlements across all Indian telecom operators.",
+    "popularBillers": [
+      "Reliance Jio Prepaid & Postpaid",
+      "Bharti Airtel",
+      "Vodafone Idea (Vi)",
+      "BSNL Mobile"
+    ],
+    "requiredFields": [
+      { "label": "10-Digit Mobile Number", "name": "consumerNumber", "type": "tel", "placeholder": "9876543210" },
+      { "label": "Telecom Operator", "name": "biller", "type": "select", "options": ["Jio", "Airtel", "Vodafone Idea (Vi)", "BSNL"] }
+    ],
+    "turnaround": "Credited in seconds with operator SMS confirmation."
+  },
+  {
+    "id": "dth",
+    "title": "DTH Digital TV Recharge",
+    "category": "Entertainment",
+    "icon": "📡",
+    "badge": "No Interruption",
+    "description": "Instant channel pack top-up and account refresh across all leading satellite television networks.",
+    "popularBillers": [
+      "Tata Play (formerly Tata Sky)",
+      "Airtel Digital TV",
+      "Dish TV",
+      "D2H",
+      "Sun Direct"
+    ],
+    "requiredFields": [
+      { "label": "DTH Provider", "name": "biller", "type": "select", "options": ["Tata Play", "Airtel Digital TV", "Dish TV", "D2H", "Sun Direct"] },
+      { "label": "Subscriber ID / Smart Card No.", "name": "consumerNumber", "type": "text", "placeholder": "10-11 digit Subscriber ID" }
+    ],
+    "turnaround": "Reactivates disconnected TV signals within 5 minutes."
+  },
+  {
+    "id": "gas",
+    "title": "Piped Gas & LPG Cylinder Booking",
+    "category": "Fuel & Gas",
+    "icon": "🔥",
+    "badge": "Official Booking",
+    "description": "Pay piped natural gas (PNG) bills or book domestic LPG cooking gas cylinder refills effortlessly.",
+    "popularBillers": [
+      "Indane Gas (Indian Oil)",
+      "Bharat Gas (BPCL)",
+      "HP Gas (HPCL)",
+      "Indraprastha Gas (IGL)",
+      "Mahanagar Gas (MGL)",
+      "Gujarat Gas"
+    ],
+    "requiredFields": [
+      { "label": "Gas Provider", "name": "biller", "type": "text", "placeholder": "e.g. Indane Gas / IGL" },
+      { "label": "Customer ID / 17-digit LPG ID", "name": "consumerNumber", "type": "text", "placeholder": "Enter registered Customer Number" }
+    ],
+    "turnaround": "Receipt generated instantly with supplier booking ID."
+  },
+  {
+    "id": "water",
+    "title": "Water Board Utility Bill",
+    "category": "Municipal",
+    "icon": "💧",
+    "badge": "Zero Penalty",
+    "description": "Timely clearance of domestic and commercial water consumption charges across municipal corporations.",
+    "popularBillers": [
+      "Municipal Corporation of Bathinda / Punjab",
+      "Delhi Jal Board (DJB)",
+      "Bangalore Water Supply (BWSSB)",
+      "Hyderabad Metropolitan Water (HMWSSB)",
+      "Chennai Metro Water"
+    ],
+    "requiredFields": [
+      { "label": "Water Authority / City", "name": "biller", "type": "text", "placeholder": "e.g. Punjab Municipal Water" },
+      { "label": "Consumer / Connection No.", "name": "consumerNumber", "type": "text", "placeholder": "Connection or Meter ID" }
+    ],
+    "turnaround": "Instant municipal payment confirmation acknowledgment."
+  },
+  {
+    "id": "insurance",
+    "title": "Life & Health Insurance Premiums",
+    "category": "Financial Services",
+    "icon": "🛡️",
+    "badge": "Secure Settlement",
+    "description": "Never miss a renewal date. Pay your annual or monthly life and general insurance policy installments securely.",
+    "popularBillers": [
+      "Life Insurance Corporation of India (LIC)",
+      "HDFC Life Insurance",
+      "SBI Life Insurance",
+      "ICICI Prudential Life",
+      "Max Life Insurance",
+      "Star Health Allied Insurance"
+    ],
+    "requiredFields": [
+      { "label": "Insurance Company", "name": "biller", "type": "text", "placeholder": "e.g. LIC of India" },
+      { "label": "Policy Number", "name": "consumerNumber", "type": "text", "placeholder": "9-digit policy number" }
+    ],
+    "turnaround": "Official premium receipt with insurer authorization."
+  },
+  {
+    "id": "fastag",
+    "title": "FASTag National Toll Recharge",
+    "category": "Mobility",
+    "icon": "🚗",
+    "badge": "NETC Verified",
+    "description": "Recharge NETC FASTag wallet instantly for smooth highway toll plaza drive-through without stopping.",
+    "popularBillers": [
+      "SBI FASTag",
+      "ICICI Bank FASTag",
+      "HDFC Bank FASTag",
+      "IDFC First Bank FASTag",
+      "Airtel Payments Bank FASTag"
+    ],
+    "requiredFields": [
+      { "label": "FASTag Issuing Bank", "name": "biller", "type": "text", "placeholder": "e.g. ICICI Bank" },
+      { "label": "Vehicle Registration Number", "name": "consumerNumber", "type": "text", "placeholder": "e.g. PB03AB1234" }
+    ],
+    "turnaround": "Toll tag balance updated within 2 minutes."
+  },
+  {
+    "id": "municipal",
+    "title": "Municipal Property Tax & Challans",
+    "category": "Civic Services",
+    "icon": "🏛️",
+    "badge": "Government Portal",
+    "description": "Pay local municipal taxes, property assessments, and civic fees with verifiable municipal tax challans.",
+    "popularBillers": [
+      "Maur Mandi Municipal Council",
+      "Bathinda Municipal Corporation",
+      "Ludhiana Municipal Corporation",
+      "Municipal Corporation of Delhi (MCD)"
+    ],
+    "requiredFields": [
+      { "label": "Municipality", "name": "biller", "type": "text", "placeholder": "Maur Mandi / Bathinda MC" },
+      { "label": "Property Assessment / Receipt ID", "name": "consumerNumber", "type": "text", "placeholder": "Property UID or Challan ID" }
+    ],
+    "turnaround": "Receipt issued with government stamp & transaction token."
+  }
+]
