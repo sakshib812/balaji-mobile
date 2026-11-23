@@ -941,22 +941,23 @@ dialog.modal::backdrop {
 
 
 /* ==========================================================================
-   11. Unified Enquiry Modal Card & Form Controls
+   11. Unified Enquiry Modal Card & Form Controls (Light Theme & Zero Scrollbar)
    ========================================================================== */
 
 dialog.modal-dialog {
-  border: 1px solid var(--color-graphite);
+  border: 1px solid #E2E8F0;
   border-radius: var(--radius-xl);
-  background-color: var(--color-carbon);
-  color: var(--color-ivory);
+  background-color: #FFFFFF;
+  color: #0F172A;
   padding: 0;
-  max-width: 580px;
-  width: calc(100% - 32px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 45px rgba(225, 29, 46, 0.22);
+  max-width: 520px;
+  width: calc(100% - 24px);
+  max-height: min(94vh, 580px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 4px 20px rgba(225, 29, 46, 0.12);
   margin: auto;
   overflow: hidden;
   opacity: 0;
-  transform: scale(0.95);
+  transform: scale(0.96);
   transition: opacity var(--transition-base), transform var(--transition-base);
 }
 
@@ -966,43 +967,52 @@ dialog.modal-dialog[open] {
 }
 
 dialog.modal-dialog::backdrop {
-  background: rgba(11, 11, 15, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(11, 11, 15, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .modal-content {
-  padding: var(--space-8);
-  max-height: 88vh;
+  padding: 20px 26px;
+  max-height: min(94vh, 580px);
   overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  box-sizing: border-box;
+}
+
+.modal-content::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0;
+  height: 0;
 }
 
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--color-graphite);
-  margin-bottom: var(--space-6);
+  padding-bottom: 10px;
+  border-bottom: 1px solid #F1F5F9;
+  margin-bottom: 12px;
 }
 
 .modal-title {
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  color: #FFFFFF;
-  margin-top: var(--space-1);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin-top: 2px;
   letter-spacing: -0.02em;
 }
 
 .modal-close-btn {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background-color: var(--color-graphite);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--color-ivory);
-  font-size: 22px;
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  color: #475569;
+  font-size: 18px;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -1015,50 +1025,52 @@ dialog.modal-dialog::backdrop {
 .modal-close-btn:hover {
   background-color: var(--color-crimson);
   color: #FFFFFF;
+  border-color: var(--color-crimson);
   transform: rotate(90deg);
 }
 
-/* Modal Selected Item Banner */
+/* Modal Selected Item Banner (Light Theme) */
 #modal-item-banner {
-  background: rgba(245, 197, 66, 0.08);
-  border: 1px solid rgba(245, 197, 66, 0.3);
+  background: #FFF8EC;
+  border: 1px solid #FDE68A;
   border-radius: var(--radius-md);
-  padding: var(--space-4) var(--space-5);
-  color: var(--color-ivory);
+  padding: 8px 12px;
+  color: #0F172A;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-6);
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 #modal-item-banner .alert__icon {
-  font-size: 24px;
+  font-size: 22px;
+  line-height: 1;
 }
 
 #modal-banner-title {
-  color: var(--color-gold);
-  font-size: var(--text-base);
+  color: #0F172A;
+  font-size: 13px;
   font-weight: 700;
 }
 
 #modal-banner-subtitle {
-  color: var(--color-gold-soft);
-  font-size: var(--text-xs);
-  opacity: 0.9;
+  color: #64748B;
+  font-size: 11.5px;
+  margin-top: 1px;
 }
 
-/* Form Controls & Labels */
+/* Form Controls & Labels (Light Theme) */
 .label {
   display: block;
   font-family: var(--font-body);
-  font-size: var(--text-sm);
+  font-size: 12.5px;
   font-weight: 600;
-  color: var(--color-gold-soft);
-  margin-bottom: 8px;
+  color: #1E293B;
+  margin-bottom: 4px;
 }
 
 .label__required {
-  color: var(--color-crimson-bright);
+  color: var(--color-crimson);
   font-weight: 700;
 }
 
@@ -1067,44 +1079,57 @@ dialog.modal-dialog::backdrop {
 .textarea {
   display: block;
   width: 100%;
-  padding: 12px 16px;
-  background-color: #0B0B0F;
-  border: 1.5px solid var(--color-graphite);
+  padding: 8px 12px;
+  background-color: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
   border-radius: var(--radius-md);
-  color: #FFFFFF;
+  color: #0F172A;
   font-family: var(--font-body);
-  font-size: var(--text-sm);
-  transition: border-color var(--transition-micro), box-shadow var(--transition-micro);
+  font-size: 13px;
+  line-height: 1.4;
+  transition: border-color var(--transition-micro), background-color var(--transition-micro), box-shadow var(--transition-micro);
   box-sizing: border-box;
+}
+
+.input,
+.select {
+  height: 38px;
+}
+
+.textarea {
+  min-height: 48px;
+  height: 48px;
+  resize: none;
 }
 
 .input:focus,
 .select:focus,
 .textarea:focus {
   border-color: var(--color-crimson);
-  box-shadow: 0 0 0 3px rgba(225, 29, 46, 0.25);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(225, 29, 46, 0.12);
   outline: none;
 }
 
 .input::placeholder,
 .textarea::placeholder {
-  color: var(--color-mist);
-  opacity: 0.7;
+  color: #94A3B8;
+  opacity: 0.8;
 }
 
 .help-text {
   display: block;
-  font-size: var(--text-xs);
-  color: var(--color-mist);
-  margin-top: 6px;
-  line-height: 1.4;
+  font-size: 11px;
+  color: #64748B;
+  margin-top: 3px;
+  line-height: 1.35;
 }
 
 .error-text {
   display: block;
-  font-size: var(--text-xs);
-  color: var(--color-crimson-bright);
-  margin-top: 6px;
+  font-size: 11px;
+  color: var(--color-crimson);
+  margin-top: 3px;
   font-weight: 600;
 }
 
@@ -1112,8 +1137,8 @@ dialog.modal-dialog::backdrop {
 .modal-dialog input[type="radio"],
 .modal-dialog input[type="checkbox"] {
   accent-color: var(--color-crimson);
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   cursor: pointer;
 }
 
@@ -1121,8 +1146,9 @@ dialog.modal-dialog::backdrop {
 .modal-footer {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   gap: var(--space-3);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-graphite);
-  margin-top: var(--space-4);
+  padding-top: 10px;
+  border-top: 1px solid #F1F5F9;
+  margin-top: 4px;
 }

@@ -1,14 +1,14 @@
-<!-- Unified Accessible Enquiry & Booking Modal (<dialog>) -->
-<dialog id="enquiry-modal" class="modal-dialog" aria-labelledby="enquiry-modal-title">
+<!-- Unified Accessible Enquiry & Booking Modal (<dialog>) - Light Theme -->
+<dialog id="enquiry-modal" class="modal-dialog modal-dialog--light" aria-labelledby="enquiry-modal-title">
   <div class="modal-content">
     <!-- Header -->
     <div class="modal-header">
       <div>
-        <span id="modal-eyebrow" class="badge badge--gold" style="margin-bottom: var(--space-1);">
-          Handset Booking
+        <span id="modal-eyebrow" class="badge badge--crimson" style="margin-bottom: 4px; font-size: 11px; padding: 3px 8px;">
+          Utility Bill Settlement
         </span>
         <h3 id="enquiry-modal-title" class="modal-title">
-          Book Mobile Handset
+          Bill Payment Enquiry
         </h3>
       </div>
       <button type="button" class="modal-close-btn" data-modal-close aria-label="Close dialog">&times;</button>
@@ -23,20 +23,20 @@
         <input type="hidden" id="enquiry-item-title" name="itemTitle" value="">
         <input type="hidden" id="enquiry-brand" name="brand" value="">
 
-        <!-- Selected Item Banner -->
+        <!-- Selected Item Banner (Light Theme) -->
         <div id="modal-item-banner">
-          <div class="alert__icon" aria-hidden="true" style="font-size: 26px;">📱</div>
+          <div class="alert__icon" aria-hidden="true" style="font-size: 22px;">⚡</div>
           <div class="alert__content" style="flex: 1;">
-            <strong id="modal-banner-title" style="display: block; font-size: var(--text-base); color: var(--color-gold);">Selected Model</strong>
-            <div id="modal-banner-subtitle" style="font-size: var(--text-xs); color: var(--color-gold-soft); opacity: 0.9; margin-top: 3px;">
-              Ready to book at Maur Mandi store
+            <strong id="modal-banner-title" style="display: block; font-size: 13.5px; color: #0F172A;">Electricity Bill Payment</strong>
+            <div id="modal-banner-subtitle" style="font-size: 11.5px; color: #64748B; margin-top: 1px;">
+              Provider: Punjab State Power Corporation (PSPCL) · Instant Receipt
             </div>
           </div>
         </div>
 
         <!-- Dynamic Context-Specific Fields -->
         <div id="mobile-specific-fields">
-          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-4);">
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
             <div>
               <label for="modal-variant-select" class="label">Storage / RAM</label>
               <select id="modal-variant-select" name="variant" class="select">
@@ -51,14 +51,14 @@
             </div>
           </div>
 
-          <div class="form-group" style="margin-bottom: var(--space-5);">
+          <div class="form-group" style="margin-bottom: 10px;">
             <label class="label">Handset Delivery Preference</label>
-            <div style="display: flex; gap: var(--space-5); margin-top: var(--space-2);">
-              <label style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-ivory); cursor: pointer;">
+            <div style="display: flex; gap: var(--space-4); margin-top: 4px;">
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #1E293B; cursor: pointer;">
                 <input type="radio" name="deliveryPreference" value="store_pickup" checked>
                 <span>Store Pickup (Maur Mandi)</span>
               </label>
-              <label style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-ivory); cursor: pointer;">
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #1E293B; cursor: pointer;">
                 <input type="radio" name="deliveryPreference" value="home_delivery">
                 <span>Home Delivery</span>
               </label>
@@ -67,7 +67,7 @@
         </div>
 
         <div id="utility-specific-fields" style="display: none;">
-          <div class="form-group" style="margin-bottom: var(--space-5);">
+          <div class="form-group" style="margin-bottom: 10px;">
             <label for="modal-consumer-number" class="label">
               Consumer / Account ID <span class="label__required">*</span>
             </label>
@@ -77,7 +77,7 @@
         </div>
 
         <div id="voucher-specific-fields" style="display: none;">
-          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-5);">
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
             <div>
               <label for="modal-denomination-select" class="label">Card Value (₹)</label>
               <select id="modal-denomination-select" name="denomination" class="select">
@@ -95,7 +95,7 @@
         </div>
 
         <!-- Customer Identity & Contact Fields -->
-        <div class="form-group" style="margin-bottom: var(--space-4);">
+        <div class="form-group" style="margin-bottom: 10px;">
           <label for="modal-customer-name" class="label">
             Your Full Name <span class="label__required">*</span>
           </label>
@@ -103,7 +103,7 @@
           <span id="name-error" class="error-text" style="display: none;">Please provide your full name.</span>
         </div>
 
-        <div class="form-group" style="margin-bottom: var(--space-4);">
+        <div class="form-group" style="margin-bottom: 10px;">
           <label for="modal-customer-phone" class="label">
             10-Digit Mobile Number <span class="label__required">*</span>
           </label>
@@ -111,34 +111,34 @@
           <span id="phone-error" class="error-text" style="display: none;">Please enter a valid 10-digit mobile number.</span>
         </div>
 
-        <div class="form-group" style="margin-bottom: var(--space-5);">
+        <div class="form-group" style="margin-bottom: 10px;">
           <label for="modal-customer-notes" class="label">Notes or Enquiries (Optional)</label>
-          <textarea id="modal-customer-notes" name="message" class="textarea" style="min-height: 80px;" placeholder="Screen protector glass fitment, fancy cover request, or expected pickup time..."></textarea>
+          <textarea id="modal-customer-notes" name="message" class="textarea" placeholder="Screen protector glass fitment, fancy cover request, or expected pickup time..."></textarea>
         </div>
 
         <!-- Consent Checkbox -->
-        <div style="margin-bottom: var(--space-6);">
-          <label style="display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--text-xs); color: var(--color-gold-soft); opacity: 0.9; cursor: pointer;">
-            <input type="checkbox" id="modal-consent" name="consent" checked required style="margin-top: 3px;">
+        <div style="margin-bottom: 12px;">
+          <label style="display: flex; align-items: flex-start; gap: 6px; font-size: 12px; color: #4B5563; cursor: pointer;">
+            <input type="checkbox" id="modal-consent" name="consent" checked required style="margin-top: 2px;">
             <span>I agree to receive booking confirmation and callback from Balaji Mobile team.</span>
           </label>
           <span id="consent-error" class="error-text" style="display: none;">Please check the consent box to proceed.</span>
         </div>
 
         <!-- Form Error Notice -->
-        <div id="modal-submit-error" class="alert alert--error" style="display: none; margin-bottom: var(--space-4);">
+        <div id="modal-submit-error" class="alert alert--error" style="display: none; margin-bottom: 10px; padding: 8px 12px;">
           <div class="alert__icon" aria-hidden="true">⚠️</div>
-          <div id="modal-submit-error-msg" class="alert__content">
+          <div id="modal-submit-error-msg" class="alert__content" style="font-size: 12px;">
             Submission failed. Please check your inputs.
           </div>
         </div>
 
         <!-- Footer Actions -->
         <div class="modal-footer">
-          <button type="button" class="btn btn--secondary" data-modal-close>
+          <button type="button" class="btn btn--secondary" data-modal-close style="padding: 9px 20px; font-size: 13px;">
             Cancel
           </button>
-          <button type="submit" id="enquiry-submit-btn" class="btn btn--primary" style="font-weight: 700; padding: 12px 24px;">
+          <button type="submit" id="enquiry-submit-btn" class="btn btn--primary" style="font-weight: 700; padding: 9px 22px; font-size: 13px;">
             Confirm &amp; Request Callback
           </button>
         </div>
@@ -146,24 +146,24 @@
     </div>
 
     <!-- Success Confirmation State (Displayed upon submission) -->
-    <div id="modal-success-view" style="display: none; text-align: center; padding: var(--space-6) var(--space-4);">
-      <div style="width: 64px; height: 64px; border-radius: var(--radius-full); background: rgba(22, 163, 74, 0.2); color: #16A34A; font-size: 32px; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-4) auto; border: 1.5px solid rgba(22, 163, 74, 0.4);" aria-hidden="true">
+    <div id="modal-success-view" style="display: none; text-align: center; padding: var(--space-4) 0;">
+      <div style="width: 56px; height: 56px; border-radius: var(--radius-full); background: #DCFCE7; color: #16A34A; font-size: 28px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto; border: 1.5px solid #86EFAC;" aria-hidden="true">
         ✓
       </div>
-      <h3 style="font-family: var(--font-display); font-size: var(--text-2xl); margin-bottom: var(--space-2); color: #FFFFFF;">Enquiry Received!</h3>
-      <p style="color: var(--color-gold-soft); font-size: var(--text-sm); margin-bottom: var(--space-6); opacity: 0.9;">
+      <h3 style="font-family: var(--font-display); font-size: var(--text-xl); margin-bottom: 4px; color: #0F172A;">Enquiry Received!</h3>
+      <p style="color: #64748B; font-size: 13px; margin-bottom: 14px;">
         Thank you. Our Maur Mandi team has logged your request and will contact you shortly.
       </p>
 
-      <div style="background: #0B0B0F; border: 1px dashed var(--color-gold); border-radius: var(--radius-md); padding: var(--space-4) var(--space-6); display: inline-block; margin-bottom: var(--space-8);">
-        <span style="font-size: var(--text-xs); color: var(--color-mist); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Tracking Reference</span>
-        <div id="modal-success-ref" style="font-family: var(--font-mono); font-size: var(--text-xl); font-weight: 700; color: var(--color-gold); margin-top: 4px;">
+      <div style="background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: var(--radius-md); padding: 10px 18px; display: inline-block; margin-bottom: 16px;">
+        <span style="font-size: 11px; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Tracking Reference</span>
+        <div id="modal-success-ref" style="font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: #E11D2E; margin-top: 2px;">
           BM-MOB-1001
         </div>
       </div>
 
       <div>
-        <button type="button" class="btn btn--gold btn--lg btn--magnetic" data-modal-close style="min-width: 160px;">
+        <button type="button" class="btn btn--primary" data-modal-close style="min-width: 140px; padding: 9px 20px; font-size: 13px;">
           Done
         </button>
       </div>
