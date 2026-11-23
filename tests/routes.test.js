@@ -80,6 +80,14 @@ test('Every footer policy & quick link returns 200 OK (no 404s)', async () => {
   }
 });
 
+test('Non-existent route renders branded 404 page with status 404', async () => {
+  const { status, text } = await fetchRoute('/non-existent-page-test');
+  assert.equal(status, 404);
+  assert.ok(text.includes('404'));
+  assert.ok(text.includes('Page Not Found'));
+  assert.ok(text.includes('Balaji Mobile'));
+});
+
 test('GET /mobile renders mobile handsets catalog with brand filters', async () => {
   const { status, text } = await fetchRoute('/mobile');
   assert.equal(status, 200);

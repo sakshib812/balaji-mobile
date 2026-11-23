@@ -219,43 +219,35 @@ app.use('/', giftcardRoutes);
 // Redirect /retailer/login to /portal/login
 app.get('/retailer/login', (req, res) => res.redirect('/portal/login'));
 
-// Placeholder Pages (Policy & Legal)
-const placeholderPages = {
-  '/privacy-policy': {
-    title: 'Privacy Policy',
-    description: 'Our customer data protection and privacy terms are being finalized.'
-  },
-  '/refund-policy': {
-    title: 'Refund & Cancellation Policy',
-    description: 'Customer and retailer settlement guidelines are being updated.'
-  },
-  '/terms': {
-    title: 'Terms & Conditions',
-    description: 'Service terms for customers, merchants, and retail partners are being drafted.'
-  }
-};
+// Policy & Legal Pages
+app.get('/privacy-policy', (req, res) => {
+  res.render('public/privacy-policy', {
+    pageTitle: `Privacy Policy | ${businessConfig.brandName}`,
+    metaDescription: `Privacy Policy and data protection terms for ${businessConfig.legalName} (${businessConfig.brandName}), Maur Mandi.`
+  });
+});
 
-Object.entries(placeholderPages).forEach(([routePath, info]) => {
-  app.get(routePath, (req, res) => {
-    res.render('public/coming-soon', {
-      pageTitle: `${info.title} | ${businessConfig.brandName}`,
-      metaDescription: info.description,
-      title: info.title,
-      description: info.description,
-      routePath
-    });
+app.get('/refund-policy', (req, res) => {
+  res.render('public/refund-policy', {
+    pageTitle: `Refund & Cancellation Policy | ${businessConfig.brandName}`,
+    metaDescription: `Refund, cancellation, and settlement guidelines for mobile handsets, utility bill payments, and gift vouchers at ${businessConfig.brandName}.`
+  });
+});
+
+app.get('/terms', (req, res) => {
+  res.render('public/terms', {
+    pageTitle: `Terms & Conditions | ${businessConfig.brandName}`,
+    metaDescription: `Terms and Conditions for retail purchases, utility services, and merchant operations at ${businessConfig.brandName}.`
   });
 });
 
 // Styleguide (Available in non-production environments only)
 app.get('/dev/styleguide', (req, res) => {
   if (process.env.NODE_ENV === 'production') {
-    return res.status(404).render('public/coming-soon', {
+    return res.status(404).render('public/404', {
       pageTitle: `404 Not Found | ${businessConfig.brandName}`,
       metaDescription: 'Page not found.',
-      title: '404 - Page Not Found',
-      description: 'The requested page does not exist or has been moved.',
-      routePath: '/404'
+      routePath: '/dev/styleguide'
     });
   }
   res.render('dev/styleguide', {
@@ -266,11 +258,9 @@ app.get('/dev/styleguide', (req, res) => {
 
 // 404 Handler
 app.use((req, res) => {
-  res.status(404).render('public/coming-soon', {
+  res.status(404).render('public/404', {
     pageTitle: `404 Not Found | ${businessConfig.brandName}`,
-    metaDescription: 'Page not found.',
-    title: '404 - Page Not Found',
-    description: 'The requested resource could not be found.',
+    metaDescription: 'The requested page could not be found.',
     routePath: req.path
   });
 });
@@ -278,11 +268,9 @@ app.use((req, res) => {
 // Error Handler
 app.use((err, req, res, next) => {
   console.error('[Error]', err);
-  res.status(500).render('public/coming-soon', {
+  res.status(500).render('public/500', {
     pageTitle: `500 Server Error | ${businessConfig.brandName}`,
-    metaDescription: 'Internal Server Error.',
-    title: '500 - Server Error',
-    description: 'An unexpected error occurred. Please try again later.',
+    metaDescription: 'Internal server error occurred.',
     routePath: req.path
   });
 });
