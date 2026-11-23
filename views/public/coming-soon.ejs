@@ -1,37 +1,46 @@
-<!-- Balaji Mobile: Placeholder & Coming Soon Page -->
-<section style="padding: var(--space-16) 0 var(--space-20) 0; min-height: 55vh; display: flex; align-items: center;">
-  <div class="container">
-    <div class="card reveal" style="max-width: 640px; margin: 0 auto; text-align: center; padding: var(--space-10) var(--space-8);">
-      <div style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: var(--radius-full); background: rgba(37, 99, 235, 0.08); color: var(--color-accent); font-size: 32px; margin: 0 auto var(--space-4) auto;" aria-hidden="true">
-        🚀
+<!-- Balaji Mobile: Designed Placeholder Layout (Crimson Obsidian & Gold) -->
+<section class="section--dark" style="padding: var(--space-16) 0 var(--space-20) 0; min-height: 65vh; display: flex; align-items: center; position: relative; overflow: hidden;">
+  <!-- Ambient Glow -->
+  <div class="hero-ambient" aria-hidden="true">
+    <div class="hero-ambient__blob-crimson" style="top: 10%; left: 25%;"></div>
+    <div class="hero-ambient__grain"></div>
+  </div>
+
+  <div class="container" style="position: relative; z-index: 1;">
+    <div class="card--spotlight card--dark reveal" style="max-width: 680px; margin: 0 auto; text-align: center; padding: var(--space-12) var(--space-8);">
+      <!-- Themed Illustration -->
+      <div style="width: 96px; height: 96px; margin: 0 auto var(--space-6) auto;" class="card__icon-wrapper">
+        <img src="/images/illustrations/pillar-utility.svg" alt="" width="96" height="96" aria-hidden="true">
       </div>
 
-      <span class="badge badge--accent" style="margin-bottom: var(--space-3); align-self: center;">
-        Phase 2 Preparation
-      </span>
+      <div class="hero-eyebrow" style="margin-bottom: var(--space-3); align-self: center;">
+        <span>●</span>
+        <span>Service Portal</span>
+      </div>
 
-      <h1 style="font-size: var(--text-3xl); margin-bottom: var(--space-3);">
-        <%= title %>
+      <h1 style="font-family: var(--font-display); font-size: var(--text-3xl); color: #FFFFFF; margin-bottom: var(--space-4);">
+        <%= typeof title !== 'undefined' ? title : 'Dedicated Service Desk' %>
       </h1>
 
-      <p style="font-size: var(--text-lg); color: var(--color-text-muted); line-height: var(--leading-relaxed); margin-bottom: var(--space-6);">
-        <%= description %>
+      <p style="font-size: var(--text-base); color: var(--color-gold-soft); line-height: var(--leading-relaxed); margin-bottom: var(--space-8); opacity: 0.9;">
+        <%= typeof description !== 'undefined' ? description : 'This service is active at our Maur Mandi retail store and portal desk.' %>
       </p>
 
-      <div class="alert alert--info" style="text-align: left; margin-bottom: var(--space-8);">
-        <div class="alert__icon" aria-hidden="true">ℹ️</div>
-        <div class="alert__content">
-          <strong>Notice:</strong> This section is currently being prepared for <strong><%= business.brandName %></strong>. Our customer desk and phone support remain fully operational at <strong><%= business.phone.display %></strong>.
+      <div class="alert alert--info" style="text-align: left; margin-bottom: var(--space-8); background-color: rgba(37, 99, 235, 0.12); border-color: var(--color-gold);">
+        <div style="font-size: 20px; line-height: 1;" aria-hidden="true">ℹ️</div>
+        <div style="color: var(--color-ivory);">
+          <strong>Direct Store Support:</strong> Our customer desk at Bus Stand Road, Near Darshan Diary is open for inquiries and transactions.
         </div>
       </div>
 
       <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
-        <a href="/" class="btn btn--primary">
-          &larr; Back to Home
+        <a href="/" class="btn btn--gold btn--lg btn--magnetic">
+          <span>&larr; Back to Home</span>
         </a>
         <% if (hasValue(business.phone.tel)) { %>
-          <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--secondary">
-            Call <%= business.phone.display %>
+          <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--secondary btn--lg btn--magnetic" style="color: #FFFFFF; border-color: rgba(245, 197, 66, 0.4);">
+            <span aria-hidden="true">📞</span>
+            <span>Call <%= business.phone.display %></span>
           </a>
         <% } %>
       </div>
