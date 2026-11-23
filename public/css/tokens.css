@@ -33,7 +33,7 @@
    ========================================================================== */
 :root {
   /* Layout Dimensions */
-  --header-h: 68px;
+  --header-h: 74px;
 
   /* Base Surfaces (Light Theme) */
   --color-bg: #FAF7F2;              /* Warm off-white page background */

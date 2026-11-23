@@ -20,8 +20,8 @@
       <div style="display: flex; flex-direction: column; gap: var(--space-6);">
         <div class="card reveal">
           <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4);">
-            <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(37, 99, 235, 0.1); color: var(--color-accent); display: flex; align-items: center; justify-content: center; font-size: 24px;" aria-hidden="true">
-              📍
+            <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(37, 99, 235, 0.1); color: var(--color-accent); display: flex; align-items: center; justify-content: center;" aria-hidden="true">
+              <svg class="ui-icon" style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
             <div>
               <h2 style="font-size: var(--text-xl); margin-bottom: 2px;"><%= business.brandName %></h2>
@@ -43,8 +43,9 @@
             <strong style="font-size: var(--text-sm); display: block; margin-bottom: var(--space-1);">Direct Telephone:</strong>
             <p style="font-size: var(--text-lg); font-weight: 700; color: var(--color-accent); margin: 0;">
               <% if (hasValue(business.phone.tel)) { %>
-                <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" style="color: var(--color-accent); text-decoration: none;">
-                  📞 <%= business.phone.display %>
+                <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" style="color: var(--color-accent); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span><%= business.phone.display %></span>
                 </a>
               <% } else { %>
                 <%= business.phone.display %>

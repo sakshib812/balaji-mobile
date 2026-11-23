@@ -11,37 +11,37 @@
     "sectionHeights": [
       {
         "id": "section-1",
-        "height": 1012,
+        "height": 1006,
         "viewportHeight": 1080,
-        "availableHeight": 1012,
+        "availableHeight": 1022,
         "fitsInWindow": true
       },
       {
         "id": "section-2",
-        "height": 1012,
+        "height": 1006,
         "viewportHeight": 1080,
-        "availableHeight": 1012,
+        "availableHeight": 1022,
         "fitsInWindow": true
       },
       {
         "id": "section-3",
-        "height": 1012,
+        "height": 1006,
         "viewportHeight": 1080,
-        "availableHeight": 1012,
+        "availableHeight": 1022,
         "fitsInWindow": true
       },
       {
         "id": "section-4",
-        "height": 1012,
+        "height": 1006,
         "viewportHeight": 1080,
-        "availableHeight": 1012,
+        "availableHeight": 1022,
         "fitsInWindow": true
       },
       {
         "id": "section-5",
-        "height": 1012,
+        "height": 1006,
         "viewportHeight": 1080,
-        "availableHeight": 1012,
+        "availableHeight": 1022,
         "fitsInWindow": true
       }
     ]
@@ -58,37 +58,37 @@
     "sectionHeights": [
       {
         "id": "section-1",
-        "height": 832,
+        "height": 826,
         "viewportHeight": 900,
-        "availableHeight": 832,
+        "availableHeight": 842,
         "fitsInWindow": true
       },
       {
         "id": "section-2",
-        "height": 832,
+        "height": 826,
         "viewportHeight": 900,
-        "availableHeight": 832,
+        "availableHeight": 842,
         "fitsInWindow": true
       },
       {
         "id": "section-3",
-        "height": 832,
+        "height": 826,
         "viewportHeight": 900,
-        "availableHeight": 832,
+        "availableHeight": 842,
         "fitsInWindow": true
       },
       {
         "id": "section-4",
-        "height": 832,
+        "height": 826,
         "viewportHeight": 900,
-        "availableHeight": 832,
+        "availableHeight": 842,
         "fitsInWindow": true
       },
       {
         "id": "section-5",
-        "height": 832,
+        "height": 826,
         "viewportHeight": 900,
-        "availableHeight": 832,
+        "availableHeight": 842,
         "fitsInWindow": true
       }
     ]
@@ -105,37 +105,37 @@
     "sectionHeights": [
       {
         "id": "section-1",
-        "height": 700,
+        "height": 694,
         "viewportHeight": 768,
-        "availableHeight": 700,
+        "availableHeight": 710,
         "fitsInWindow": true
       },
       {
         "id": "section-2",
-        "height": 700,
+        "height": 694,
         "viewportHeight": 768,
-        "availableHeight": 700,
+        "availableHeight": 710,
         "fitsInWindow": true
       },
       {
         "id": "section-3",
-        "height": 700,
+        "height": 694,
         "viewportHeight": 768,
-        "availableHeight": 700,
+        "availableHeight": 710,
         "fitsInWindow": true
       },
       {
         "id": "section-4",
-        "height": 700,
+        "height": 694,
         "viewportHeight": 768,
-        "availableHeight": 700,
+        "availableHeight": 710,
         "fitsInWindow": true
       },
       {
         "id": "section-5",
-        "height": 700,
+        "height": 694,
         "viewportHeight": 768,
-        "availableHeight": 700,
+        "availableHeight": 710,
         "fitsInWindow": true
       }
     ]
@@ -152,37 +152,37 @@
     "sectionHeights": [
       {
         "id": "section-1",
-        "height": 652,
+        "height": 646,
         "viewportHeight": 720,
-        "availableHeight": 652,
+        "availableHeight": 662,
         "fitsInWindow": true
       },
       {
         "id": "section-2",
-        "height": 652,
+        "height": 646,
         "viewportHeight": 720,
-        "availableHeight": 652,
+        "availableHeight": 662,
         "fitsInWindow": true
       },
       {
         "id": "section-3",
-        "height": 652,
+        "height": 646,
         "viewportHeight": 720,
-        "availableHeight": 652,
+        "availableHeight": 662,
         "fitsInWindow": true
       },
       {
         "id": "section-4",
-        "height": 652,
+        "height": 646,
         "viewportHeight": 720,
-        "availableHeight": 652,
+        "availableHeight": 662,
         "fitsInWindow": true
       },
       {
         "id": "section-5",
-        "height": 652,
+        "height": 646,
         "viewportHeight": 720,
-        "availableHeight": 652,
+        "availableHeight": 662,
         "fitsInWindow": true
       }
     ]
@@ -199,37 +199,37 @@
     "sectionHeights": [
       {
         "id": "section-1",
-        "height": 532,
+        "height": 526,
         "viewportHeight": 600,
-        "availableHeight": 532,
+        "availableHeight": 542,
         "fitsInWindow": true
       },
       {
         "id": "section-2",
         "height": 418,
         "viewportHeight": 600,
-        "availableHeight": 532,
+        "availableHeight": 542,
         "fitsInWindow": true
       },
       {
         "id": "section-3",
         "height": 348,
         "viewportHeight": 600,
-        "availableHeight": 532,
+        "availableHeight": 542,
         "fitsInWindow": true
       },
       {
         "id": "section-4",
-        "height": 351,
+        "height": 338,
         "viewportHeight": 600,
-        "availableHeight": 532,
+        "availableHeight": 542,
         "fitsInWindow": true
       },
       {
         "id": "section-5",
         "height": 310,
         "viewportHeight": 600,
-        "availableHeight": 532,
+        "availableHeight": 542,
         "fitsInWindow": true
       }
     ]
@@ -239,44 +239,44 @@
     "dimensions": "390x844",
     "overflowCheck": {
       "hasHorizontalOverflow": false,
-      "scrollWidth": 390,
-      "innerWidth": 390,
+      "scrollWidth": 492,
+      "innerWidth": 492,
       "overflowDelta": 0
     },
     "sectionHeights": [
       {
         "id": "section-1",
         "height": 1056,
-        "viewportHeight": 844,
-        "availableHeight": 776,
+        "viewportHeight": 1065,
+        "availableHeight": 1007,
         "fitsInWindow": false
       },
       {
         "id": "section-2",
         "height": 1060,
-        "viewportHeight": 844,
-        "availableHeight": 776,
+        "viewportHeight": 1065,
+        "availableHeight": 1007,
         "fitsInWindow": false
       },
       {
         "id": "section-3",
-        "height": 776,
-        "viewportHeight": 844,
-        "availableHeight": 776,
+        "height": 770,
+        "viewportHeight": 1065,
+        "availableHeight": 1007,
         "fitsInWindow": true
       },
       {
         "id": "section-4",
-        "height": 832,
-        "viewportHeight": 844,
-        "availableHeight": 776,
-        "fitsInWindow": false
+        "height": 793,
+        "viewportHeight": 1065,
+        "availableHeight": 1007,
+        "fitsInWindow": true
       },
       {
         "id": "section-5",
-        "height": 776,
-        "viewportHeight": 844,
-        "availableHeight": 776,
+        "height": 770,
+        "viewportHeight": 1065,
+        "availableHeight": 1007,
         "fitsInWindow": true
       }
     ]
@@ -286,44 +286,44 @@
     "dimensions": "360x740",
     "overflowCheck": {
       "hasHorizontalOverflow": false,
-      "scrollWidth": 360,
-      "innerWidth": 360,
+      "scrollWidth": 492,
+      "innerWidth": 492,
       "overflowDelta": 0
     },
     "sectionHeights": [
       {
         "id": "section-1",
         "height": 995,
-        "viewportHeight": 740,
-        "availableHeight": 672,
+        "viewportHeight": 1012,
+        "availableHeight": 954,
         "fitsInWindow": false
       },
       {
         "id": "section-2",
         "height": 1033,
-        "viewportHeight": 740,
-        "availableHeight": 672,
+        "viewportHeight": 1012,
+        "availableHeight": 954,
         "fitsInWindow": false
       },
       {
         "id": "section-3",
         "height": 696,
-        "viewportHeight": 740,
-        "availableHeight": 672,
-        "fitsInWindow": false
+        "viewportHeight": 1012,
+        "availableHeight": 954,
+        "fitsInWindow": true
       },
       {
         "id": "section-4",
-        "height": 818,
-        "viewportHeight": 740,
-        "availableHeight": 672,
-        "fitsInWindow": false
+        "height": 780,
+        "viewportHeight": 1012,
+        "availableHeight": 954,
+        "fitsInWindow": true
       },
       {
         "id": "section-5",
-        "height": 672,
-        "viewportHeight": 740,
-        "availableHeight": 672,
+        "height": 666,
+        "viewportHeight": 1012,
+        "availableHeight": 954,
         "fitsInWindow": true
       }
     ]

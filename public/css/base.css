@@ -53,6 +53,7 @@ main {
     opacity: 0.9;
     transform: translateY(4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -69,7 +70,12 @@ video {
 }
 
 /* Headings with Fraunces Display */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
   font-feature-settings: 'opsz' on;
   color: var(--color-ink);
@@ -84,6 +90,31 @@ h3 { font-size: var(--text-2xl); font-weight: 600; }
 h4 { font-size: var(--text-xl); font-weight: 600; }
 h5 { font-size: var(--text-lg); font-weight: 600; }
 h6 { font-size: var(--text-base); font-weight: 600; }
+
+h2 {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+h4 {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+h5 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+h6 {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
 
 p {
   margin-bottom: var(--space-4);
@@ -104,11 +135,15 @@ a:hover {
   color: var(--color-crimson-hover);
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -137,9 +172,8 @@ button, input, select, textarea {
   transition: top var(--transition-micro);
 }
 
-.skip-link:focus,
-.skip-link:focus-visible {
-  top: 16px !important;
+.skip-link:focus {
+  top: var(--space-4);
 }
 
 /* Layout Utilities */

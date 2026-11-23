@@ -46,7 +46,9 @@
               class="input"
               style="padding-left: 36px;"
               placeholder="Search by phone name, brand, or feature...">
-            <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none;" aria-hidden="true">🔍</span>
+            <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; display: inline-flex; align-items: center;" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
           </div>
 
           <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
@@ -146,7 +148,9 @@
 
     <!-- Empty State -->
     <div id="catalog-empty-state" class="card" style="display: none; text-align: center; max-width: 500px; margin: var(--space-10) auto; padding: var(--space-10) var(--space-6);">
-      <div style="font-size: 40px; margin-bottom: var(--space-3);" aria-hidden="true">🔍</div>
+      <div style="display: flex; justify-content: center; margin-bottom: var(--space-3); color: var(--color-text-muted);" aria-hidden="true">
+        <svg class="ui-icon" style="width: 44px; height: 44px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
       <h3 style="margin-bottom: var(--space-2);">No Handsets Found</h3>
       <p style="color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: var(--space-6);">
         We couldn't find any phone matching your current search or filter combination.

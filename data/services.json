@@ -3,7 +3,7 @@
     "id": "electricity",
     "title": "Electricity Bill Payment",
     "category": "Power & Energy",
-    "icon": "⚡",
+    "icon": "zap",
     "badge": "Instant Receipt",
     "description": "Clear your state electricity board and private discom bills seamlessly with instant digital receipt generation.",
     "popularBillers": [
@@ -24,7 +24,7 @@
     "id": "mobile_recharge",
     "title": "Mobile Recharge (Prepaid & Postpaid)",
     "category": "Telecom",
-    "icon": "📶",
+    "icon": "phone",
     "badge": "All Operators",
     "description": "Instant 5G/4G top-ups, unlimited talktime, and postpaid bill settlements across all Indian telecom operators.",
     "popularBillers": [
@@ -43,7 +43,7 @@
     "id": "dth",
     "title": "DTH Digital TV Recharge",
     "category": "Entertainment",
-    "icon": "📡",
+    "icon": "tv",
     "badge": "No Interruption",
     "description": "Instant channel pack top-up and account refresh across all leading satellite television networks.",
     "popularBillers": [
@@ -63,7 +63,7 @@
     "id": "gas",
     "title": "Piped Gas & LPG Cylinder Booking",
     "category": "Fuel & Gas",
-    "icon": "🔥",
+    "icon": "flame",
     "badge": "Official Booking",
     "description": "Pay piped natural gas (PNG) bills or book domestic LPG cooking gas cylinder refills effortlessly.",
     "popularBillers": [
@@ -84,7 +84,7 @@
     "id": "water",
     "title": "Water Board Utility Bill",
     "category": "Municipal",
-    "icon": "💧",
+    "icon": "droplet",
     "badge": "Zero Penalty",
     "description": "Timely clearance of domestic and commercial water consumption charges across municipal corporations.",
     "popularBillers": [
@@ -104,7 +104,7 @@
     "id": "insurance",
     "title": "Life & Health Insurance Premiums",
     "category": "Financial Services",
-    "icon": "🛡️",
+    "icon": "shield",
     "badge": "Secure Settlement",
     "description": "Never miss a renewal date. Pay your annual or monthly life and general insurance policy installments securely.",
     "popularBillers": [
@@ -125,7 +125,7 @@
     "id": "fastag",
     "title": "FASTag National Toll Recharge",
     "category": "Mobility",
-    "icon": "🚗",
+    "icon": "car",
     "badge": "NETC Verified",
     "description": "Recharge NETC FASTag wallet instantly for smooth highway toll plaza drive-through without stopping.",
     "popularBillers": [
@@ -145,7 +145,7 @@
     "id": "municipal",
     "title": "Municipal Property Tax & Challans",
     "category": "Civic Services",
-    "icon": "🏛️",
+    "icon": "landmark",
     "badge": "Government Portal",
     "description": "Pay local municipal taxes, property assessments, and civic fees with verifiable municipal tax challans.",
     "popularBillers": [
