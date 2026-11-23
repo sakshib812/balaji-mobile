@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="tGlassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBE7A1" />
+      <stop offset="100%" stop-color="#F5C542" />
+    </linearGradient>
+  </defs>
+  <!-- Background Orb -->
+  <circle cx="40" cy="40" r="36" fill="#15151D" stroke="#23232E" stroke-width="2" />
+  <!-- Curved Tempered Glass Shield -->
+  <path d="M40 14 L58 22 C58 42, 48 56, 40 64 C32 56, 22 42, 22 22 Z" fill="#0B0B0F" stroke="url(#tGlassGrad)" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Impact Resistance 9H Core Diamond -->
+  <path d="M40 26 L49 35 L40 46 L31 35 Z" fill="#FF3B4E" opacity="0.25" stroke="#FF3B4E" stroke-width="1.8" stroke-linejoin="round" />
+  <!-- Specular Reflection Sheen -->
+  <line x1="33" y1="24" x2="47" y2="24" stroke="#FFF8EC" stroke-width="2" stroke-linecap="round" opacity="0.9" />
+  <!-- Sparkle Starburst -->
+  <path d="M49 46 L51 49 L54 50 L51 51 L49 54 L47 51 L44 50 L47 49 Z" fill="#F5C542" />
+</svg>
