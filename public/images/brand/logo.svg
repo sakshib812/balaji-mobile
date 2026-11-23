@@ -1,34 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" width="240" height="48" role="img" aria-labelledby="logoTitle logoDesc">
   <title id="logoTitle">Balaji Mobile</title>
-  <desc id="logoDesc">Balaji Mobile wordmark with stylized modern smartphone glyph</desc>
+  <desc id="logoDesc">Balaji Mobile premium crimson and gold wordmark with phone glyph</desc>
   <defs>
-    <linearGradient id="sapphireGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#2563EB" />
+    <linearGradient id="logoCrimsonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3B4E" />
+      <stop offset="100%" stop-color="#E11D2E" />
+    </linearGradient>
+    <linearGradient id="logoGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBE7A1" />
+      <stop offset="100%" stop-color="#F5C542" />
     </linearGradient>
   </defs>
 
-  <!-- Smartphone Icon Glyph -->
+  <!-- Smartphone Icon Glyph in Obsidian & Crimson -->
   <g transform="translate(6, 4)">
-    <!-- Phone Outer Body -->
-    <rect x="0" y="0" width="26" height="40" rx="6" fill="#0F172A" />
+    <!-- Outer phone frame -->
+    <rect x="0" y="0" width="28" height="40" rx="7" fill="#15151D" stroke="#23232E" stroke-width="1.5" />
     <!-- Screen -->
-    <rect x="2.5" y="3" width="21" height="34" rx="3.5" fill="#1E293B" />
-    <!-- Screen Display Accent Graphic -->
-    <rect x="4" y="5" width="18" height="23" rx="2" fill="url(#sapphireGlow)" opacity="0.9" />
-    <!-- Home Bar / Indicator -->
-    <rect x="9" y="31.5" width="8" height="2" rx="1" fill="#94A3B8" />
-    <!-- Dynamic Island / Speaker Notch -->
-    <rect x="10" y="1" width="6" height="1.5" rx="0.75" fill="#334155" />
-    <!-- Signal Pulse Dot -->
-    <circle cx="13" cy="16" r="2.5" fill="#FFFFFF" />
+    <rect x="2.5" y="2.5" width="23" height="35" rx="5" fill="#0B0B0F" />
+    <!-- Crimson screen glow graphic -->
+    <rect x="4.5" y="5.5" width="19" height="24" rx="3" fill="url(#logoCrimsonGrad)" opacity="0.9" />
+    <!-- Gold energy wave bar -->
+    <line x1="7" y1="17" x2="21" y2="17" stroke="url(#logoGoldGrad)" stroke-width="2" stroke-linecap="round" />
+    <!-- Dynamic speaker slit -->
+    <rect x="10.5" y="1" width="7" height="1.5" rx="0.75" fill="#23232E" />
+    <!-- Home swipe indicator -->
+    <rect x="10" y="34.5" width="8" height="1.5" rx="0.75" fill="#F5C542" opacity="0.8" />
   </g>
 
-  <!-- Brand Wordmark -->
-  <g transform="translate(42, 31)">
-    <!-- "Balaji" -->
-    <text font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-weight="800" font-size="20" fill="#0F172A" letter-spacing="-0.03em">Balaji</text>
-    <!-- "Mobile" in Electric Sapphire -->
-    <text x="63" y="0" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-weight="700" font-size="20" fill="#2563EB" letter-spacing="-0.01em">Mobile</text>
+  <!-- Brand Wordmark in Syne / Display style -->
+  <g transform="translate(44, 31)">
+    <!-- "Balaji" in Ivory/White -->
+    <text font-family="'Syne', 'Manrope', system-ui, sans-serif" font-weight="800" font-size="21" fill="#FFF8EC" letter-spacing="-0.03em">Balaji</text>
+    <!-- "Mobile" in Warm Gold -->
+    <text x="66" y="0" font-family="'Syne', 'Manrope', system-ui, sans-serif" font-weight="700" font-size="21" fill="url(#logoGoldGrad)" letter-spacing="-0.01em">Mobile</text>
+    <!-- Crimson sparkle accent dot -->
+    <circle cx="140" cy="-6" r="3" fill="#FF3B4E" />
   </g>
 </svg>
