@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <link rel="icon" href="/images/brand/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <style>
+    body {
+      background-color: #F1F5F9;
+      min-height: 100vh;
+    }
+    .admin-navbar {
+      background: var(--color-brand);
+      color: #FFFFFF;
+      padding: var(--space-3) 0;
+      border-bottom: 2px solid var(--color-accent);
+    }
+    .admin-nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stats-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+    }
+    .enquiries-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      text-align: left;
+    }
+    .enquiries-table th {
+      background-color: #F8FAFC;
+      color: var(--color-text-muted);
+      font-weight: 700;
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-3) var(--space-4);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+    .enquiries-table td {
+      padding: var(--space-3) var(--space-4);
+      border-bottom: 1px solid var(--color-border-subtle);
+      vertical-align: middle;
+    }
+    .enquiries-table tr:hover td {
+      background-color: var(--color-surface-hover);
+    }
+    .status-select-sm {
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Admin Bar Header -->
+  <header class="admin-navbar">
+    <div class="container admin-nav-inner">
+      <div style="display: flex; align-items: center; gap: var(--space-4);">
+        <a href="/" style="display: flex; align-items: center;">
+          <img src="/images/brand/logo.svg" alt="Balaji Mobile" width="160" height="32" style="filter: brightness(0) invert(1);">
+        </a>
+        <span class="badge badge--accent" style="background: rgba(37, 99, 235, 0.3); color: #93C5FD;">Operations Console</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: var(--space-4);">
+        <span style="font-size: var(--text-xs); color: #CBD5E1;">
+          Logged in as <strong><%= adminUser.fullName %></strong> (<%= adminUser.username %>)
+        </span>
+        <a href="/" target="_blank" class="btn btn--sm btn--ghost" style="color: #CBD5E1; border: 1px solid rgba(255,255,255,0.2);">
+          View Public Site &nearr;
+        </a>
+        <a href="/admin/logout" class="btn btn--sm btn--secondary" style="background: #334155; color: #FFFFFF; border: none;">
+          Logout
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Dashboard -->
+  <main style="padding: var(--space-8) 0 var(--space-16) 0;">
+    <div class="container">
+      
+      <!-- Top Overview Metrics -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6);">
+        <div class="stats-card">
+          <span style="font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 600; text-transform: uppercase;">Total Leads</span>
+          <div style="font-size: 32px; font-weight: 800; color: var(--color-brand); margin-top: 2px;"><%= stats.total %></div>
+        </div>
+
+        <div class="stats-card" style="border-left: 4px solid var(--color-accent);">
+          <span style="font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 600; text-transform: uppercase;">New Enquiries</span>
+          <div style="font-size: 32px; font-weight: 800; color: var(--color-accent); margin-top: 2px;"><%= stats.newCount %></div>
+        </div>
+
+        <div class="stats-card" style="border-left: 4px solid var(--color-warning);">
+          <span style="font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 600; text-transform: uppercase;">In Discussion</span>
+          <div style="font-size: 32px; font-weight: 800; color: var(--color-warning-text); margin-top: 2px;"><%= stats.discussion %></div>
+        </div>
+
+        <div class="stats-card" style="border-left: 4px solid var(--color-success);">
+          <span style="font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 600; text-transform: uppercase;">Converted Sales</span>
+          <div style="font-size: 32px; font-weight: 800; color: var(--color-success); margin-top: 2px;"><%= stats.converted %></div>
+        </div>
+      </div>
+
+      <!-- Search & Filters Toolbar -->
+      <div class="card" style="padding: var(--space-4); margin-bottom: var(--space-6);">
+        <form method="GET" action="/admin/enquiries" style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; justify-content: space-between;">
+          <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; flex: 1 1 500px;">
+            <!-- Search -->
+            <input
+              type="search"
+              name="search"
+              value="<%= filters.search %>"
+              class="input"
+              style="max-width: 280px; font-size: var(--text-sm);"
+              placeholder="Search reference, name, phone...">
+
+            <!-- Type Filter -->
+            <select name="type" class="select" style="width: auto; font-size: var(--text-sm);">
+              <option value="all" <%= filters.type === 'all' ? 'selected' : '' %>>All Types</option>
+              <option value="mobile" <%= filters.type === 'mobile' ? 'selected' : '' %>>Mobile Phones</option>
+              <option value="utility" <%= filters.type === 'utility' ? 'selected' : '' %>>Utility Bills</option>
+              <option value="voucher" <%= filters.type === 'voucher' ? 'selected' : '' %>>Gift Vouchers</option>
+              <option value="general" <%= filters.type === 'general' ? 'selected' : '' %>>General</option>
+            </select>
+
+            <!-- Status Filter -->
+            <select name="status" class="select" style="width: auto; font-size: var(--text-sm);">
+              <option value="all" <%= filters.status === 'all' ? 'selected' : '' %>>All Statuses</option>
+              <option value="new" <%= filters.status === 'new' ? 'selected' : '' %>>New</option>
+              <option value="contacted" <%= filters.status === 'contacted' ? 'selected' : '' %>>Contacted</option>
+              <option value="in_discussion" <%= filters.status === 'in_discussion' ? 'selected' : '' %>>In Discussion</option>
+              <option value="converted" <%= filters.status === 'converted' ? 'selected' : '' %>>Converted</option>
+              <option value="lost" <%= filters.status === 'lost' ? 'selected' : '' %>>Lost</option>
+            </select>
+
+            <button type="submit" class="btn btn--sm btn--primary">
+              Filter Leads
+            </button>
+            
+            <% if (filters.type !== 'all' || filters.status !== 'all' || filters.search) { %>
+              <a href="/admin/enquiries" class="btn btn--sm btn--ghost">Reset</a>
+            <% } %>
+          </div>
+
+          <span style="font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 600;">
+            Showing <%= enquiries.length %> records
+          </span>
+        </form>
+      </div>
+
+      <!-- Enquiries Data Table -->
+      <div class="card" style="padding: 0; overflow-x: auto; box-shadow: var(--shadow-md);">
+        <table class="enquiries-table">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Customer</th>
+              <th>Service / Item</th>
+              <th>Type</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (enquiries.length === 0) { %>
+              <tr>
+                <td colspan="7" style="text-align: center; padding: var(--space-8); color: var(--color-text-muted);">
+                  No enquiries found matching your filter criteria.
+                </td>
+              </tr>
+            <% } %>
+
+            <% enquiries.forEach(function(item) { %>
+              <tr id="row-<%= item.reference %>">
+                <td>
+                  <strong style="font-family: var(--font-mono); color: var(--color-accent); font-size: 13px;">
+                    <%= item.reference %>
+                  </strong>
+                </td>
+                <td>
+                  <strong><%= item.customer_name %></strong><br>
+                  <a href="tel:+91<%= item.customer_phone %>" style="color: var(--color-text-muted); text-decoration: none; font-size: 12px;">
+                    📞 <%= item.customer_phone %>
+                  </a>
+                </td>
+                <td>
+                  <div><%= item.mobile_model || item.utility_consumer_number || item.gift_card_brand || 'General Enquiry' %></div>
+                  <% if (item.mobile_variant) { %>
+                    <span style="font-size: 11px; color: var(--color-text-muted);"><%= item.mobile_variant %></span>
+                  <% } %>
+                </td>
+                <td>
+                  <span class="badge <%= item.type === 'mobile' ? 'badge--accent' : item.type === 'utility' ? 'badge--success' : 'badge--neutral' %>">
+                    <%= item.type %>
+                  </span>
+                </td>
+                <td style="font-size: 12px; color: var(--color-text-muted); white-space: nowrap;">
+                  <%= new Date(item.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) %>
+                </td>
+                <td>
+                  <select
+                    class="status-select-sm"
+                    data-status-changer="<%= item.reference %>">
+                    <option value="new" <%= item.status === 'new' ? 'selected' : '' %>>New</option>
+                    <option value="contacted" <%= item.status === 'contacted' ? 'selected' : '' %>>Contacted</option>
+                    <option value="in_discussion" <%= item.status === 'in_discussion' ? 'selected' : '' %>>In Discussion</option>
+                    <option value="converted" <%= item.status === 'converted' ? 'selected' : '' %>>Converted</option>
+                    <option value="lost" <%= item.status === 'lost' ? 'selected' : '' %>>Lost</option>
+                  </select>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn--sm btn--secondary"
+                    data-view-lead="<%= item.reference %>">
+                    View &rarr;
+                  </button>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Lead Details & Audit Modal -->
+  <dialog id="lead-modal" class="modal-dialog" style="max-width: 620px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span id="lead-modal-type" class="badge badge--accent">LEAD DETAILS</span>
+          <h3 id="lead-modal-ref" class="modal-title" style="margin-top: 4px;">BM-MOB-1001</h3>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-lead-modal>&times;</button>
+      </div>
+
+      <div id="lead-modal-body" style="font-size: var(--text-sm);">
+        Loading details...
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn--secondary" data-close-lead-modal>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Admin Interactive Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // 1. Status Changer
+      document.addEventListener('change', async function (e) {
+        const select = e.target.closest('[data-status-changer]');
+        if (!select) return;
+        const reference = select.getAttribute('data-status-changer');
+        const newStatus = select.value;
+
+        try {
+          const res = await fetch('/admin/api/enquiries/' + reference + '/status', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: newStatus, notes: 'Status changed in table view' })
+          });
+          const data = await res.json();
+          if (data.success) {
+            const row = document.getElementById('row-' + reference);
+            if (row) {
+              row.style.backgroundColor = '#ECFDF5';
+              setTimeout(() => { row.style.backgroundColor = ''; }, 1000);
+            }
+          } else {
+            alert('Failed to update status: ' + data.message);
+          }
+        } catch (err) {
+          alert('Server connection error.');
+        }
+      });
+
+      // 2. View Details Modal Open
+      document.addEventListener('click', async function (e) {
+        const btn = e.target.closest('[data-view-lead]');
+        if (!btn) return;
+        const reference = btn.getAttribute('data-view-lead');
+        openLeadDetails(reference);
+      });
+
+      // 3. Close Modal
+      document.addEventListener('click', function (e) {
+        const closeBtn = e.target.closest('[data-close-lead-modal]');
+        if (!closeBtn) return;
+        const modal = document.getElementById('lead-modal');
+        if (modal) modal.close();
+      });
+    });
+
+    async function openLeadDetails(reference) {
+      const modal = document.getElementById('lead-modal');
+      const body = document.getElementById('lead-modal-body');
+      const refTitle = document.getElementById('lead-modal-ref');
+      const typeBadge = document.getElementById('lead-modal-type');
+
+      refTitle.innerText = reference;
+      body.innerHTML = '<p style="color: var(--color-text-muted);">Fetching details from database...</p>';
+      if (typeof modal.showModal === 'function') {
+        modal.showModal();
+      }
+
+      try {
+        const res = await fetch('/admin/api/enquiries/' + reference);
+        const data = await res.json();
+
+        if (data.success && data.enquiry) {
+          const e = data.enquiry;
+          typeBadge.innerText = (e.type || 'GENERAL').toUpperCase();
+
+          let html = `
+            <table width="100%" cellpadding="6" style="border-collapse: collapse; margin-bottom: var(--space-4);">
+              <tr style="border-bottom: 1px solid var(--color-border-subtle);"><td style="color: var(--color-text-muted); width: 35%;">Customer Name</td><td><strong>${e.customer_name}</strong></td></tr>
+              <tr style="border-bottom: 1px solid var(--color-border-subtle);"><td style="color: var(--color-text-muted);">Mobile Phone</td><td><a href="tel:+91${e.customer_phone}" style="color: var(--color-accent); font-weight: 700;">+91 ${e.customer_phone}</a></td></tr>
+              <tr style="border-bottom: 1px solid var(--color-border-subtle);"><td style="color: var(--color-text-muted);">Current Status</td><td><span class="badge badge--accent">${e.status.toUpperCase()}</span></td></tr>
+              ${e.mobile_model ? `<tr style="border-bottom: 1px solid var(--color-border-subtle);"><td style="color: var(--color-text-muted);">Handset Model</td><td><strong>${e.mobile_model}</strong> (${e.mobile_brand || ''})</td></tr>` : ''}
+              ${e.mobile_variant ? `<tr style="border-bottom: 1px solid var(--color-border-subtle);"><td style="color: var(--color-text-muted);">Variant / Color</td><td>${e.mobile_variant} / ${e.mobile_color || 'Any'}</td></tr>` : ''}
+              ${e.utility_consumer_number ? `<tr style="border-bottom: 1px solid var(--color-border-subtle);"><td style="color: var(--color-text-muted);">Consumer ID</td><td><strong>${e.utility_consumer_number}</strong></td></tr>` : ''}
+              ${e.gift_card_brand ? `<tr style="border-bottom: 1px solid var(--color-border-subtle);"><td style="color: var(--color-text-muted);">Voucher Brand</td><td><strong>${e.gift_card_brand}</strong> (Qty: ${e.gift_card_quantity || 1})</td></tr>` : ''}
+              ${e.message ? `<tr><td style="color: var(--color-text-muted); vertical-align: top;">Notes</td><td style="background: var(--color-bg); padding: 8px; border-radius: 6px;">${e.message}</td></tr>` : ''}
+            </table>
+          `;
+
+          if (data.activity && data.activity.length > 0) {
+            html += `<h4 style="margin: var(--space-4) 0 var(--space-2) 0;">Activity Log</h4><ul style="font-size: 12px; color: var(--color-text-muted); display: flex; flex-direction: column; gap: 4px;">`;
+            data.activity.forEach(a => {
+              html += `<li>• <strong>${a.action}</strong>: ${a.notes || ''} (${a.by_user} at ${new Date(a.created_at).toLocaleTimeString()})</li>`;
+            });
+            html += `</ul>`;
+          }
+
+          body.innerHTML = html;
+        } else {
+          body.innerHTML = '<p style="color: var(--color-error);">Could not load enquiry.</p>';
+        }
+      } catch (err) {
+        body.innerHTML = '<p style="color: var(--color-error);">Error communicating with server.</p>';
+      }
+    }
+  </script>
+</body>
+</html>
