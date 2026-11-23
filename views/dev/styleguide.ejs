@@ -1,323 +1,376 @@
-<div class="styleguide-page" style="padding: var(--space-12) 0 var(--space-20) 0;">
+<div class="styleguide-page" style="padding: var(--space-12) 0 var(--space-20) 0; background-color: var(--color-obsidian); color: var(--color-ivory);">
   <div class="container">
     <!-- Styleguide Header -->
-    <div style="border-bottom: 2px solid var(--color-border-subtle); padding-bottom: var(--space-6); margin-bottom: var(--space-10); display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-4);">
+    <div style="border-bottom: 2px solid var(--color-graphite); padding-bottom: var(--space-6); margin-bottom: var(--space-10); display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-4);">
       <div>
-        <span class="badge badge--accent" style="margin-bottom: var(--space-2);">Design System · Direction A</span>
-        <h1 style="margin-bottom: var(--space-2);">Electric Sapphire &amp; Titanium</h1>
-        <p style="color: var(--color-text-muted); font-size: var(--text-lg); margin: 0;">
-          Component library, token specifications, contrast ratios, and accessibility testing harness.
+        <div class="hero-eyebrow" style="margin-bottom: var(--space-3);">
+          <span>●</span>
+          <span>Theme Showcase &middot; Living Design System</span>
+        </div>
+        <h1 style="color: #FFFFFF; font-size: var(--text-3xl); margin-bottom: var(--space-2);">
+          Crimson Obsidian &amp; <span style="color: var(--color-gold);">Gold</span>
+        </h1>
+        <p style="color: var(--color-gold-soft); font-size: var(--text-lg); margin: 0; opacity: 0.9;">
+          Component library, fluid Syne/Manrope type scale, contrast verification matrix, and interactive motion showroom.
         </p>
       </div>
 
-      <!-- Reduced Motion Toggle for live review -->
+      <!-- Reduced Motion Toggle -->
       <div>
-        <button type="button" class="btn btn--secondary" id="toggle-reduced-motion-btn">
+        <button type="button" class="btn btn--gold" id="toggle-reduced-motion-btn">
           Toggle Simulated Reduced Motion
         </button>
       </div>
     </div>
 
-    <!-- Section 1: Color Tokens & Contrast Matrix -->
+    <!-- Section 1: Color Palette & Measured Contrast Matrix -->
     <section style="margin-bottom: var(--space-16);">
-      <div class="section-heading" style="text-align: left; margin-bottom: var(--space-6); max-width: 100%;">
-        <span class="section-heading__eyebrow">Tokens · 01</span>
-        <h2>Color Palette &amp; Contrast Matrix</h2>
-        <p style="color: var(--color-text-muted);">
-          Strict WCAG 2.1 AA compliance across all UI text and surface backgrounds.
-        </p>
+      <div class="section-header">
+        <span class="section-eyebrow">Design Tokens &middot; 01</span>
+        <h2 class="section-title">Color Palette &amp; Contrast Matrix</h2>
+        <p class="section-lead">Verified with WCAG 2.1 AA and AAA standards across dark obsidian and warm ivory surfaces.</p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-4);">
-        <!-- Slate Titanium -->
-        <div class="card" style="padding: var(--space-4);">
-          <div style="height: 70px; background: #0F172A; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
-          <strong>Brand Titanium</strong>
-          <code style="font-size: var(--text-xs); color: var(--color-text-muted);">#0F172A</code>
-          <span class="badge badge--success" style="margin-top: var(--space-2); align-self: flex-start;">16.5:1 on White (AAA)</span>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-8);">
+        <!-- Obsidian -->
+        <div class="card card--dark" style="padding: var(--space-4);">
+          <div style="height: 60px; background: #0B0B0F; border: 1px solid #23232E; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
+          <strong style="color: #FFFFFF;">Obsidian</strong>
+          <code style="font-size: var(--text-xs); color: var(--color-gold);">#0B0B0F</code>
+          <span class="badge badge--gold" style="margin-top: var(--space-2); align-self: flex-start;">Base Background</span>
         </div>
 
-        <!-- Electric Sapphire -->
-        <div class="card" style="padding: var(--space-4);">
-          <div style="height: 70px; background: #2563EB; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
-          <strong>Electric Sapphire</strong>
-          <code style="font-size: var(--text-xs); color: var(--color-text-muted);">#2563EB</code>
-          <span class="badge badge--success" style="margin-top: var(--space-2); align-self: flex-start;">4.56:1 on White (AA)</span>
+        <!-- Carbon -->
+        <div class="card card--dark" style="padding: var(--space-4);">
+          <div style="height: 60px; background: #15151D; border: 1px solid #23232E; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
+          <strong style="color: #FFFFFF;">Carbon</strong>
+          <code style="font-size: var(--text-xs); color: var(--color-gold);">#15151D</code>
+          <span class="badge badge--gold" style="margin-top: var(--space-2); align-self: flex-start;">Dark Surface</span>
         </div>
 
-        <!-- Cyan Glow -->
-        <div class="card" style="padding: var(--space-4);">
-          <div style="height: 70px; background: #38BDF8; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
-          <strong>Cyan Glow</strong>
-          <code style="font-size: var(--text-xs); color: var(--color-text-muted);">#38BDF8</code>
-          <span class="badge badge--neutral" style="margin-top: var(--space-2); align-self: flex-start;">Focus Rings &amp; Accents</span>
+        <!-- Graphite -->
+        <div class="card card--dark" style="padding: var(--space-4);">
+          <div style="height: 60px; background: #23232E; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
+          <strong style="color: #FFFFFF;">Graphite</strong>
+          <code style="font-size: var(--text-xs); color: var(--color-gold);">#23232E</code>
+          <span class="badge badge--neutral" style="margin-top: var(--space-2); align-self: flex-start;">Borders &amp; Dividers</span>
         </div>
 
-        <!-- Body Slate -->
-        <div class="card" style="padding: var(--space-4);">
-          <div style="height: 70px; background: #334155; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
-          <strong>Text Body Slate</strong>
-          <code style="font-size: var(--text-xs); color: var(--color-text-muted);">#334155</code>
-          <span class="badge badge--success" style="margin-top: var(--space-2); align-self: flex-start;">8.8:1 on White (AAA)</span>
+        <!-- Crimson -->
+        <div class="card card--dark" style="padding: var(--space-4);">
+          <div style="height: 60px; background: #E11D2E; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
+          <strong style="color: #FFFFFF;">Crimson</strong>
+          <code style="font-size: var(--text-xs); color: var(--color-gold);">#E11D2E</code>
+          <span class="badge badge--crimson" style="margin-top: var(--space-2); align-self: flex-start;">Primary Brand</span>
         </div>
 
-        <!-- Muted Slate -->
-        <div class="card" style="padding: var(--space-4);">
-          <div style="height: 70px; background: #64748B; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
-          <strong>Text Muted</strong>
-          <code style="font-size: var(--text-xs); color: var(--color-text-muted);">#64748B</code>
-          <span class="badge badge--success" style="margin-top: var(--space-2); align-self: flex-start;">4.6:1 on White (AA)</span>
+        <!-- Crimson Bright -->
+        <div class="card card--dark" style="padding: var(--space-4);">
+          <div style="height: 60px; background: #FF3B4E; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
+          <strong style="color: #FFFFFF;">Crimson Bright</strong>
+          <code style="font-size: var(--text-xs); color: var(--color-gold);">#FF3B4E</code>
+          <span class="badge badge--crimson" style="margin-top: var(--space-2); align-self: flex-start;">Glows &amp; Hover</span>
         </div>
 
-        <!-- Border Subtle -->
-        <div class="card" style="padding: var(--space-4);">
-          <div style="height: 70px; background: #E2E8F0; border: 1px solid #CBD5E1; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
-          <strong>Border Subtle</strong>
-          <code style="font-size: var(--text-xs); color: var(--color-text-muted);">#E2E8F0</code>
-          <span class="badge badge--neutral" style="margin-top: var(--space-2); align-self: flex-start;">Structural Lines</span>
+        <!-- Gold -->
+        <div class="card card--dark" style="padding: var(--space-4);">
+          <div style="height: 60px; background: #F5C542; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
+          <strong style="color: #FFFFFF;">Gold</strong>
+          <code style="font-size: var(--text-xs); color: var(--color-gold);">#F5C542</code>
+          <span class="badge badge--gold" style="margin-top: var(--space-2); align-self: flex-start;">Highlights &amp; CTAs</span>
         </div>
 
-        <!-- Success Green -->
-        <div class="card" style="padding: var(--space-4);">
-          <div style="height: 70px; background: #10B981; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
-          <strong>Success Green</strong>
-          <code style="font-size: var(--text-xs); color: var(--color-text-muted);">#10B981</code>
-          <span class="badge badge--success" style="margin-top: var(--space-2); align-self: flex-start;">Passes Status</span>
+        <!-- Warm Ivory -->
+        <div class="card card--dark" style="padding: var(--space-4);">
+          <div style="height: 60px; background: #FFF8EC; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
+          <strong style="color: #FFFFFF;">Warm Ivory</strong>
+          <code style="font-size: var(--text-xs); color: var(--color-gold);">#FFF8EC</code>
+          <span class="badge badge--gold" style="margin-top: var(--space-2); align-self: flex-start;">Light Canvas</span>
         </div>
 
-        <!-- Warning Amber -->
-        <div class="card" style="padding: var(--space-4);">
-          <div style="height: 70px; background: #F59E0B; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
-          <strong>Warning Amber</strong>
-          <code style="font-size: var(--text-xs); color: var(--color-text-muted);">#F59E0B</code>
-          <span class="badge badge--warning" style="margin-top: var(--space-2); align-self: flex-start;">Passes Status</span>
+        <!-- Ink -->
+        <div class="card card--dark" style="padding: var(--space-4);">
+          <div style="height: 60px; background: #1A1A22; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
+          <strong style="color: #FFFFFF;">Body Ink</strong>
+          <code style="font-size: var(--text-xs); color: var(--color-gold);">#1A1A22</code>
+          <span class="badge badge--success" style="margin-top: var(--space-2); align-self: flex-start;">16.3:1 (AAA)</span>
         </div>
+      </div>
 
-        <!-- Error Crimson -->
-        <div class="card" style="padding: var(--space-4);">
-          <div style="height: 70px; background: #EF4444; border-radius: var(--radius-sm); margin-bottom: var(--space-3);"></div>
-          <strong>Error Crimson</strong>
-          <code style="font-size: var(--text-xs); color: var(--color-text-muted);">#EF4444</code>
-          <span class="badge badge--error" style="margin-top: var(--space-2); align-self: flex-start;">Passes Status</span>
-        </div>
+      <!-- Contrast Verification Table -->
+      <div style="overflow-x: auto; border: 1px solid var(--color-graphite); border-radius: var(--radius-lg); background-color: var(--color-carbon);">
+        <table style="width: 100%; border-collapse: collapse; font-size: var(--text-sm); text-align: left;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--color-graphite); background-color: rgba(245, 197, 66, 0.05); color: var(--color-gold);">
+              <th style="padding: var(--space-3) var(--space-4);">Combination</th>
+              <th style="padding: var(--space-3) var(--space-4);">Foreground</th>
+              <th style="padding: var(--space-3) var(--space-4);">Background</th>
+              <th style="padding: var(--space-3) var(--space-4);">Measured Ratio</th>
+              <th style="padding: var(--space-3) var(--space-4);">WCAG 2.1 AA</th>
+              <th style="padding: var(--space-3) var(--space-4);">WCAG 2.1 AAA</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--color-ivory);">
+            <tr style="border-bottom: 1px solid var(--color-graphite);">
+              <td style="padding: var(--space-3) var(--space-4);">Gold on Obsidian (Headings &amp; Badges)</td>
+              <td style="padding: var(--space-3) var(--space-4);"><code style="color: var(--color-gold);">#F5C542</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><code>#0B0B0F</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><strong>12.11:1</strong></td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass</td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-graphite);">
+              <td style="padding: var(--space-3) var(--space-4);">White on Obsidian (Display Headings)</td>
+              <td style="padding: var(--space-3) var(--space-4);"><code>#FFFFFF</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><code>#0B0B0F</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><strong>19.64:1</strong></td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass</td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-graphite);">
+              <td style="padding: var(--space-3) var(--space-4);">Ivory on Obsidian (Dark Body Copy)</td>
+              <td style="padding: var(--space-3) var(--space-4);"><code style="color: var(--color-gold-soft);">#FFF8EC</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><code>#0B0B0F</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><strong>18.61:1</strong></td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass</td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-graphite);">
+              <td style="padding: var(--space-3) var(--space-4);">Ink on Warm Ivory (Light Section Body)</td>
+              <td style="padding: var(--space-3) var(--space-4);"><code>#1A1A22</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><code style="color: var(--color-gold-soft);">#FFF8EC</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><strong>16.37:1</strong></td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass</td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-graphite);">
+              <td style="padding: var(--space-3) var(--space-4);">Crimson on Warm Ivory (Links &amp; Accents)</td>
+              <td style="padding: var(--space-3) var(--space-4);"><code style="color: var(--color-crimson);">#E11D2E</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><code style="color: var(--color-gold-soft);">#FFF8EC</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><strong>4.50:1</strong></td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass</td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass (Large)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-graphite);">
+              <td style="padding: var(--space-3) var(--space-4);">White on Crimson (Primary Buttons)</td>
+              <td style="padding: var(--space-3) var(--space-4);"><code>#FFFFFF</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><code style="color: var(--color-crimson);">#E11D2E</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><strong>4.75:1</strong></td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass</td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass (Large)</td>
+            </tr>
+            <tr>
+              <td style="padding: var(--space-3) var(--space-4);">Obsidian on Gold (Dark-Mode CTAs)</td>
+              <td style="padding: var(--space-3) var(--space-4);"><code>#0B0B0F</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><code style="color: var(--color-gold);">#F5C542</code></td>
+              <td style="padding: var(--space-3) var(--space-4);"><strong>12.11:1</strong></td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass</td>
+              <td style="padding: var(--space-3) var(--space-4); color: var(--color-success);">&#10003; Pass</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- Section 2: Typography Scale -->
+    <!-- Section 2: Typography & Scale (Syne & Manrope) -->
     <section style="margin-bottom: var(--space-16);">
-      <div class="section-heading" style="text-align: left; margin-bottom: var(--space-6); max-width: 100%;">
-        <span class="section-heading__eyebrow">Tokens · 02</span>
-        <h2>Typography &amp; Fluid Scale</h2>
-        <p style="color: var(--color-text-muted);">
-          Display: <code>Plus Jakarta Sans</code> (700, 800) · Body: <code>Inter</code> (400, 500, 600)
-        </p>
+      <div class="section-header">
+        <span class="section-eyebrow">Typography &middot; 02</span>
+        <h2 class="section-title">Self-Hosted Syne &amp; Manrope Fluid Scale</h2>
+        <p class="section-lead">Display headings set in Syne (weights 700 &amp; 800); body copy and UI set in Manrope.</p>
       </div>
 
-      <div class="card" style="display: flex; flex-direction: column; gap: var(--space-6);">
-        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2);">
-          <h1 style="word-break: break-word; max-width: 100%;">Heading 1</h1>
-          <span style="color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap;">var(--text-4xl)</span>
-        </div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2);">
-          <h2 style="word-break: break-word; max-width: 100%;">Heading 2</h2>
-          <span style="color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap;">var(--text-3xl)</span>
-        </div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2);">
-          <h3 style="word-break: break-word; max-width: 100%;">Heading 3</h3>
-          <span style="color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap;">var(--text-2xl)</span>
-        </div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2);">
-          <h4 style="word-break: break-word; max-width: 100%;">Heading 4</h4>
-          <span style="color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap;">var(--text-xl)</span>
-        </div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2);">
-          <p style="font-size: var(--text-base); margin: 0; word-break: break-word;">Body Regular: Fluid responsive text.</p>
-          <span style="color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap;">var(--text-base)</span>
-        </div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2);">
-          <p style="font-size: var(--text-sm); color: var(--color-text-muted); margin: 0; word-break: break-word;">Body Small: Captions and secondary text.</p>
-          <span style="color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap;">var(--text-sm)</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Buttons & Interactive States -->
-    <section style="margin-bottom: var(--space-16);">
-      <div class="section-heading" style="text-align: left; margin-bottom: var(--space-6); max-width: 100%;">
-        <span class="section-heading__eyebrow">Components · 01</span>
-        <h2>Button System (.btn)</h2>
-        <p style="color: var(--color-text-muted);">
-          Default, hover, active (scale 0.98), focus-visible (3px cyan glow), and disabled states.
-        </p>
-      </div>
-
-      <div class="card" style="display: flex; flex-direction: column; gap: var(--space-6);">
-        <div style="display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap;">
-          <button type="button" class="btn btn--primary">Primary Button</button>
-          <button type="button" class="btn btn--secondary">Secondary Button</button>
-          <button type="button" class="btn btn--ghost">Ghost Button</button>
-          <button type="button" class="btn btn--primary" disabled>Primary Disabled</button>
-          <button type="button" class="btn btn--secondary" disabled>Secondary Disabled</button>
-        </div>
-
-        <div style="display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap;">
-          <button type="button" class="btn btn--primary btn--sm">Small Button</button>
-          <button type="button" class="btn btn--primary">Regular Button</button>
-          <button type="button" class="btn btn--primary btn--lg">Large Action Button</button>
-          <button type="button" class="btn btn--primary">
-            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            With Icon
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Form Elements -->
-    <section style="margin-bottom: var(--space-16);">
-      <div class="section-heading" style="text-align: left; margin-bottom: var(--space-6); max-width: 100%;">
-        <span class="section-heading__eyebrow">Components · 02</span>
-        <h2>Form Controls (.input, .select, .textarea)</h2>
-        <p style="color: var(--color-text-muted);">
-          Always-visible labels, aria-describedby associations, and error validations.
-        </p>
-      </div>
-
-      <div class="card" style="max-width: 680px;">
-        <form id="styleguide-test-form">
-          <div class="form-group">
-            <label for="demo-name" class="label">
-              Full Name <span class="label__required">*</span>
-            </label>
-            <input type="text" id="demo-name" class="input" placeholder="e.g. Ramesh Kumar" aria-describedby="demo-name-help" required>
-            <span id="demo-name-help" class="help-text">Enter your full legal or business name.</span>
-          </div>
-
-          <div class="form-group">
-            <label for="demo-phone" class="label">
-              Mobile Phone <span class="label__required">*</span>
-            </label>
-            <input type="tel" id="demo-phone" class="input input--error" value="12345" aria-describedby="demo-phone-error">
-            <span id="demo-phone-error" class="error-text">Please enter a valid 10-digit Indian mobile number.</span>
-          </div>
-
-          <div class="form-group">
-            <label for="demo-service" class="label">Primary Service of Interest</label>
-            <select id="demo-service" class="select">
-              <option value="mobile">New Mobile Handsets</option>
-              <option value="glass">Mobile Screen Protection Glass</option>
-              <option value="covers">Fancy Covers &amp; Accessories</option>
-              <option value="bills">Utility Bill Payment</option>
-              <option value="vouchers">Gift Vouchers</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="demo-message" class="label">Requirement or Enquiry Details</label>
-            <textarea id="demo-message" class="textarea" placeholder="Tell us which smartphone model or service you need..."></textarea>
-          </div>
-
-          <button type="submit" class="btn btn--primary">Submit Test Form</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- Section 5: Badges & Alerts -->
-    <section style="margin-bottom: var(--space-16);">
-      <div class="section-heading" style="text-align: left; margin-bottom: var(--space-6); max-width: 100%;">
-        <span class="section-heading__eyebrow">Components · 03</span>
-        <h2>Badges &amp; Status Alerts</h2>
-        <p style="color: var(--color-text-muted);">
-          System feedback, validation banners, and category indicators.
-        </p>
-      </div>
-
-      <div class="card" style="display: flex; flex-direction: column; gap: var(--space-6);">
-        <!-- Badges -->
-        <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center;">
-          <span class="badge badge--neutral">Neutral Badge</span>
-          <span class="badge badge--accent">Electric Accent</span>
-          <span class="badge badge--success">Verified Active</span>
-          <span class="badge badge--warning">Pending Action</span>
-          <span class="badge badge--error">Rejected / Failed</span>
-        </div>
-
-        <!-- Alerts -->
+      <div class="card card--dark" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6);">
         <div>
-          <%- include('../partials/notice', { type: 'info', message: 'Info: Balaji Mobile showroom is open Monday through Saturday in Maur Mandi.' }) %>
-          <%- include('../partials/notice', { type: 'success', message: 'Success: Retailer wallet balance verified successfully.' }) %>
-          <%- include('../partials/notice', { type: 'warning', message: 'Warning: This card balance has not been verified with upstream supplier.' }) %>
-          <%- include('../partials/notice', { type: 'error', message: 'Error: Connection timeout reaching the biller gateway. Please retry.' }) %>
+          <span style="font-size: var(--text-xs); color: var(--color-gold); font-family: var(--font-mono);">--text-hero (clamp 40px - 100px)</span>
+          <div style="font-size: var(--text-hero); line-height: 1.1; font-family: var(--font-display); font-weight: 800; color: #FFFFFF;">
+            Syne Hero Display 800
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size: var(--text-xs); color: var(--color-gold); font-family: var(--font-mono);">--text-3xl (clamp 24px - 36px)</span>
+          <div style="font-size: var(--text-3xl); font-family: var(--font-display); font-weight: 700; color: #FFFFFF;">
+            Syne Section Heading 700
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size: var(--text-xs); color: var(--color-gold); font-family: var(--font-mono);">--text-xl (clamp 18px - 22px)</span>
+          <div style="font-size: var(--text-xl); font-family: var(--font-display); font-weight: 600; color: #FFFFFF;">
+            Card Subtitle &amp; Feature Header
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size: var(--text-xs); color: var(--color-gold); font-family: var(--font-mono);">--text-base (Manrope 16px / line-height 1.6)</span>
+          <p style="font-family: var(--font-body); font-size: var(--text-base); color: var(--color-gold-soft); line-height: 1.6; max-width: 720px; margin: 0;">
+            Manrope body font provides clean, legible type for specification grids, customer bill receipt printouts, and descriptive service overviews.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Section 6: Modal Dialog Controller -->
+    <!-- Section 3: Interactive Motion Showroom with Play Controls -->
     <section style="margin-bottom: var(--space-16);">
-      <div class="section-heading" style="text-align: left; margin-bottom: var(--space-6); max-width: 100%;">
-        <span class="section-heading__eyebrow">Components · 04</span>
-        <h2>Accessible Modal Dialog (&lt;dialog&gt;)</h2>
-        <p style="color: var(--color-text-muted);">
-          Native HTML5 dialog with focus trap, Escape key handling, and return focus.
-        </p>
+      <div class="section-header">
+        <span class="section-eyebrow">Motion System &middot; 03</span>
+        <h2 class="section-title">Interactive Motion Showroom</h2>
+        <p class="section-lead">Test each GPU-accelerated motion pattern live with dedicated trigger controls.</p>
       </div>
 
-      <div class="card">
-        <p style="margin-bottom: var(--space-4);">Click below to test the accessible modal implementation:</p>
-        <div>
-          <button type="button" class="btn btn--primary" data-modal-open="demo-modal">
-            Open Test Modal
-          </button>
-        </div>
-      </div>
-
-      <!-- Test Modal Dialog -->
-      <dialog id="demo-modal" class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h3 class="modal-title">Enquiry Confirmation</h3>
-            <button type="button" class="modal-close-btn" data-modal-close aria-label="Close dialog">&times;</button>
-          </div>
-          <div class="modal-body">
-            <p style="color: var(--color-text);">
-              This modal uses the native HTML5 <code>&lt;dialog&gt;</code> element with a focus trap, background backdrop blur, and full keyboard navigation (Press <kbd>Escape</kbd> to close).
-            </p>
-            <div class="form-group">
-              <label for="modal-input" class="label">Test Input Field</label>
-              <input type="text" id="modal-input" class="input" placeholder="Type here to test focus trap">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-6);">
+        <!-- Pattern 1: Hero Intro Replay -->
+        <div class="card card--dark" style="padding: var(--space-6); display: flex; flex-direction: column;">
+          <h3 style="color: var(--color-gold); font-size: var(--text-lg); margin-bottom: var(--space-2);">1. Hero Intro Stagger</h3>
+          <p style="font-size: var(--text-sm); color: var(--color-mist); margin-bottom: var(--space-4);">
+            Eyebrow glow pulse, word mask stagger, and gold underline drawing.
+          </p>
+          <div id="demo-intro-container" style="background: var(--color-obsidian); border: 1px solid var(--color-graphite); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); min-height: 100px; display: flex; flex-direction: column; justify-content: center;">
+            <div class="hero-eyebrow" style="margin-bottom: 8px;"><span>●</span> <span>Intro Sequence</span></div>
+            <div style="font-family: var(--font-display); font-size: 20px; font-weight: 800; color: #FFFFFF;">
+              <span class="hero-word-mask"><span class="hero-word">Balaji</span></span>
+              <span class="hero-word-mask"><span class="hero-word">Mobile</span></span>
+              <span class="hero-word-mask"><span class="hero-word hero-gold-underline">Launch</span></span>
             </div>
           </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn--secondary" data-modal-close>Cancel</button>
-            <button type="button" class="btn btn--primary" data-modal-close>Confirm Action</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="replay-intro-btn" style="align-self: flex-start;">
+            <span>▶ Replay Intro</span>
+          </button>
+        </div>
+
+        <!-- Pattern 2: Spotlight Card -->
+        <div class="card card--dark" style="padding: var(--space-6); display: flex; flex-direction: column;">
+          <h3 style="color: var(--color-gold); font-size: var(--text-lg); margin-bottom: var(--space-2);">2. Cursor Spotlight Card</h3>
+          <p style="font-size: var(--text-sm); color: var(--color-mist); margin-bottom: var(--space-4);">
+            Radial crimson &amp; gold spotlight border that follows the pointer coordinates.
+          </p>
+          <div class="card--spotlight" style="padding: var(--space-6); text-align: center; margin-bottom: var(--space-4);">
+            <div class="card__icon-wrapper" style="width: 48px; height: 48px; margin: 0 auto 12px auto;">
+              <img src="/images/illustrations/tile-handset.svg" alt="" width="48" height="48">
+            </div>
+            <strong style="color: #FFFFFF; display: block;">Hover Over Me</strong>
+            <span style="color: var(--color-gold); font-size: var(--text-xs);">Active Cursor Tracker</span>
           </div>
         </div>
-      </dialog>
+
+        <!-- Pattern 3: Magnetic Buttons -->
+        <div class="card card--dark" style="padding: var(--space-6); display: flex; flex-direction: column;">
+          <h3 style="color: var(--color-gold); font-size: var(--text-lg); margin-bottom: var(--space-2);">3. Magnetic CTA Shift</h3>
+          <p style="font-size: var(--text-sm); color: var(--color-mist); margin-bottom: var(--space-4);">
+            Button subtly attracts toward the cursor within 6px threshold on desktop.
+          </p>
+          <div style="display: flex; align-items: center; justify-content: center; height: 100px; background: var(--color-obsidian); border: 1px solid var(--color-graphite); border-radius: var(--radius-md); margin-bottom: var(--space-4);">
+            <button type="button" class="btn btn--gold btn--magnetic">
+              <span>Magnetic Button</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pattern 4: Floating Label Input & Shake -->
+        <div class="card card--dark" style="padding: var(--space-6); display: flex; flex-direction: column;">
+          <h3 style="color: var(--color-gold); font-size: var(--text-lg); margin-bottom: var(--space-2);">4. Input Float &amp; Error Shake</h3>
+          <p style="font-size: var(--text-sm); color: var(--color-mist); margin-bottom: var(--space-4);">
+            Smooth label upward transition on focus and short error shake on invalid state.
+          </p>
+          <div class="form-group" id="demo-form-group" style="margin-bottom: var(--space-4);">
+            <input type="text" id="demo-name-input" class="form-input" placeholder=" ">
+            <label for="demo-name-input" class="form-label">Customer Mobile Number</label>
+          </div>
+          <button type="button" class="btn btn--secondary btn--sm" id="trigger-shake-btn" style="align-self: flex-start;">
+            <span>Trigger Error Shake</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Component Showcase -->
+    <section>
+      <div class="section-header">
+        <span class="section-eyebrow">Component Library &middot; 04</span>
+        <h2 class="section-title">Buttons, Badges &amp; Alerts</h2>
+        <p class="section-lead">Core reusable components styled with the new tokens.</p>
+      </div>
+
+      <div class="card card--dark" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-8);">
+        <!-- Buttons Group -->
+        <div>
+          <h4 style="color: var(--color-gold); font-size: var(--text-base); margin-bottom: var(--space-4);">Button Styles</h4>
+          <div style="display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn--primary">Primary Crimson</button>
+            <button type="button" class="btn btn--gold">Gold CTA</button>
+            <button type="button" class="btn btn--secondary">Secondary Outlined</button>
+            <button type="button" class="btn btn--ghost">Ghost Button</button>
+            <button type="button" class="btn btn--gold btn--sm">Small Button</button>
+            <button type="button" class="btn btn--primary btn--lg">Large Button</button>
+          </div>
+        </div>
+
+        <!-- Badges Group -->
+        <div>
+          <h4 style="color: var(--color-gold); font-size: var(--text-base); margin-bottom: var(--space-4);">Badges &amp; Tags</h4>
+          <div style="display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap;">
+            <span class="badge badge--gold">Gold Accent</span>
+            <span class="badge badge--crimson">Crimson Notice</span>
+            <span class="badge badge--success">100% Genuine</span>
+            <span class="badge badge--warning">Pending Action</span>
+            <span class="badge badge--error">Failed Error</span>
+            <span class="badge badge--neutral">Neutral Tag</span>
+          </div>
+        </div>
+
+        <!-- Alerts Group -->
+        <div>
+          <h4 style="color: var(--color-gold); font-size: var(--text-base); margin-bottom: var(--space-4);">Alerts &amp; Callouts</h4>
+          <div class="alert alert--success" role="alert">
+            <span aria-hidden="true">&#10003;</span>
+            <div><strong>Payment Processed:</strong> Official receipt generated with transaction reference BM-UTL-2026.</div>
+          </div>
+          <div class="alert alert--warning" role="alert">
+            <span aria-hidden="true">&#9888;</span>
+            <div><strong>Wallet Balance Low:</strong> Available virtual balance is below the minimum threshold of ₹5,000.</div>
+          </div>
+          <div class="alert alert--error" role="alert">
+            <span aria-hidden="true">&#10005;</span>
+            <div><strong>Verification Error:</strong> The card number and security PIN do not match our database records.</div>
+          </div>
+        </div>
+      </div>
     </section>
   </div>
 </div>
 
+<!-- Styleguide Interactive Harness Script -->
 <script>
   document.addEventListener('DOMContentLoaded', function () {
+    // 1. Reduced Motion Simulator
     const motionBtn = document.getElementById('toggle-reduced-motion-btn');
     if (motionBtn) {
       motionBtn.addEventListener('click', function () {
-        const isCurrentlyReduced = document.body.classList.toggle('reduce-motion-simulation');
-        if (isCurrentlyReduced) {
-          motionBtn.innerText = 'Disable Simulated Reduced Motion';
-          motionBtn.classList.add('btn--primary');
-          motionBtn.classList.remove('btn--secondary');
-        } else {
-          motionBtn.innerText = 'Toggle Simulated Reduced Motion';
-          motionBtn.classList.add('btn--secondary');
-          motionBtn.classList.remove('btn--primary');
-        }
+        document.documentElement.classList.toggle('force-reduced-motion');
+        const isReduced = document.documentElement.classList.contains('force-reduced-motion');
+        motionBtn.textContent = isReduced ? 'Disable Reduced Motion' : 'Toggle Simulated Reduced Motion';
       });
     }
 
-    const testForm = document.getElementById('styleguide-test-form');
-    if (testForm) {
-      testForm.addEventListener('submit', function (e) {
-        e.preventDefault();
+    // 2. Replay Hero Intro Pattern
+    const replayBtn = document.getElementById('replay-intro-btn');
+    const introBox = document.getElementById('demo-intro-container');
+    if (replayBtn && introBox) {
+      replayBtn.addEventListener('click', function () {
+        const clone = introBox.cloneNode(true);
+        introBox.parentNode.replaceChild(clone, introBox);
+      });
+    }
+
+    // 3. Trigger Error Shake Pattern
+    const shakeBtn = document.getElementById('trigger-shake-btn');
+    const formGroup = document.getElementById('demo-form-group');
+    if (shakeBtn && formGroup) {
+      shakeBtn.addEventListener('click', function () {
+        formGroup.classList.remove('has-error');
+        void formGroup.offsetWidth; // Trigger reflow
+        formGroup.classList.add('has-error');
       });
     }
   });
