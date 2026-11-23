@@ -26,7 +26,7 @@
         <% if (addressLines.length > 0) { %>
           <address class="site-footer__address">
             <% addressLines.forEach(function(line, idx) { %>
-              <span><%= line %></span><%= idx < addressLines.length - 1 ? '<br>' : '' %>
+              <span><%= line %></span><%- idx < addressLines.length - 1 ? '<br>' : '' %>
             <% }); %>
           </address>
         <% } %>

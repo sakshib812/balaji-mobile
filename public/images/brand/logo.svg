@@ -7,34 +7,34 @@
       <stop offset="100%" stop-color="#E11D2E" />
     </linearGradient>
     <linearGradient id="logoGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FBE7A1" />
-      <stop offset="100%" stop-color="#F5C542" />
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#B45309" />
     </linearGradient>
   </defs>
 
-  <!-- Smartphone Icon Glyph in Obsidian & Crimson -->
+  <!-- Smartphone Icon Glyph in Slate & Crimson -->
   <g transform="translate(6, 4)">
     <!-- Outer phone frame -->
-    <rect x="0" y="0" width="28" height="40" rx="7" fill="#15151D" stroke="#23232E" stroke-width="1.5" />
+    <rect x="0" y="0" width="28" height="40" rx="7" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5" />
     <!-- Screen -->
-    <rect x="2.5" y="2.5" width="23" height="35" rx="5" fill="#0B0B0F" />
+    <rect x="2.5" y="2.5" width="23" height="35" rx="5" fill="#1E293B" />
     <!-- Crimson screen glow graphic -->
-    <rect x="4.5" y="5.5" width="19" height="24" rx="3" fill="url(#logoCrimsonGrad)" opacity="0.9" />
+    <rect x="4.5" y="5.5" width="19" height="24" rx="3" fill="url(#logoCrimsonGrad)" opacity="0.95" />
     <!-- Gold energy wave bar -->
-    <line x1="7" y1="17" x2="21" y2="17" stroke="url(#logoGoldGrad)" stroke-width="2" stroke-linecap="round" />
+    <line x1="7" y1="17" x2="21" y2="17" stroke="#F5C542" stroke-width="2" stroke-linecap="round" />
     <!-- Dynamic speaker slit -->
-    <rect x="10.5" y="1" width="7" height="1.5" rx="0.75" fill="#23232E" />
+    <rect x="10.5" y="1" width="7" height="1.5" rx="0.75" fill="#64748B" />
     <!-- Home swipe indicator -->
-    <rect x="10" y="34.5" width="8" height="1.5" rx="0.75" fill="#F5C542" opacity="0.8" />
+    <rect x="10" y="34.5" width="8" height="1.5" rx="0.75" fill="#F5C542" opacity="0.9" />
   </g>
 
-  <!-- Brand Wordmark in Syne / Display style -->
+  <!-- Brand Wordmark in Syne / Display style (High Contrast for Light Theme) -->
   <g transform="translate(44, 31)">
-    <!-- "Balaji" in Ivory/White -->
-    <text font-family="'Syne', 'Manrope', system-ui, sans-serif" font-weight="800" font-size="21" fill="#FFF8EC" letter-spacing="-0.03em">Balaji</text>
-    <!-- "Mobile" in Warm Gold -->
+    <!-- "Balaji" in Deep Ink Slate -->
+    <text font-family="'Syne', 'Manrope', system-ui, sans-serif" font-weight="800" font-size="21" fill="#0F172A" letter-spacing="-0.03em">Balaji</text>
+    <!-- "Mobile" in Warm Rich Amber/Gold -->
     <text x="66" y="0" font-family="'Syne', 'Manrope', system-ui, sans-serif" font-weight="700" font-size="21" fill="url(#logoGoldGrad)" letter-spacing="-0.01em">Mobile</text>
     <!-- Crimson sparkle accent dot -->
-    <circle cx="140" cy="-6" r="3" fill="#FF3B4E" />
+    <circle cx="140" cy="-6" r="3" fill="#E11D2E" />
   </g>
 </svg>

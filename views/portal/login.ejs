@@ -1,103 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= pageTitle %></title>
-  <link rel="icon" href="/images/brand/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <style>
-    body {
-      background: linear-gradient(135deg, #0A1128 0%, #101E42 50%, #1A2E63 100%);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-4);
-      color: var(--color-surface);
-    }
-    .portal-login-card {
-      background: var(--color-surface);
-      color: var(--color-text);
-      border-radius: var(--radius-lg);
-      padding: var(--space-8);
-      max-width: 440px;
-      width: 100%;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .brand-header {
-      text-align: center;
-      margin-bottom: var(--space-6);
-    }
-    .brand-badge {
-      display: inline-block;
-      background: rgba(0, 102, 255, 0.1);
-      color: var(--color-brand);
-      font-size: var(--text-xs);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: var(--space-1) var(--space-3);
-      border-radius: var(--radius-full);
-      margin-top: var(--space-2);
-    }
-    .demo-creds {
-      background: #F8FAFC;
-      border: 1px dashed var(--color-border);
-      border-radius: var(--radius-sm);
-      padding: var(--space-3);
-      font-size: var(--text-xs);
-      color: var(--color-text-muted);
-      margin-top: var(--space-5);
-      line-height: 1.5;
-    }
-    .back-link {
-      margin-top: var(--space-6);
-      color: rgba(255, 255, 255, 0.7);
-      font-size: var(--text-sm);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-      transition: color var(--transition-fast);
-    }
-    .back-link:hover {
-      color: #FFFFFF;
-    }
-  </style>
-</head>
-<body>
-
+<!-- Balaji Mobile: Retailer & Merchant B2B Portal Login (Light Theme Refactor) -->
+<div class="portal-login-page">
   <main class="portal-login-card">
     <header class="brand-header">
-      <img src="/images/brand/logo.svg" alt="Balaji Mobile" style="height: 38px; width: auto; margin-bottom: var(--space-2);">
-      <h1 style="font-size: var(--text-xl); font-weight: 800; margin-bottom: 2px;">Retailer & Merchant Portal</h1>
-      <span class="brand-badge">B2B Bill Payment & Wallet Suite</span>
+      <img src="/images/brand/logo.svg" alt="Balaji Mobile" class="portal-login-logo">
+      <h1 class="portal-login-title">Retailer &amp; Merchant Portal</h1>
+      <span class="portal-badge">B2B Bill Payment &amp; Wallet Suite</span>
     </header>
 
     <% if (error) { %>
-      <div style="background-color: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B; padding: var(--space-3); border-radius: var(--radius-sm); margin-bottom: var(--space-4); font-size: var(--text-sm);">
-        <%= error %>
+      <div class="alert alert--error" role="alert" style="margin-bottom: 16px; padding: 10px 14px;">
+        <span class="alert__icon" aria-hidden="true">⚠️</span>
+        <div class="alert__content" style="font-size: 13px; font-weight: 600;"><%= error %></div>
       </div>
     <% } %>
 
-    <form method="POST" action="/portal/login">
-      <div class="form-group" style="margin-bottom: var(--space-4);">
-        <label for="portal-user" class="form-label" style="font-weight: 600;">Retailer Username</label>
+    <form method="POST" action="/portal/login" class="portal-form">
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label for="portal-user" class="form-label">
+          Retailer Username <span style="color: var(--color-crimson);">*</span>
+        </label>
         <input type="text" id="portal-user" name="username" class="form-input" required placeholder="e.g. retailer1" autofocus>
       </div>
 
-      <div class="form-group" style="margin-bottom: var(--space-6);">
-        <label for="portal-pass" class="form-label" style="font-weight: 600;">Account Password</label>
+      <div class="form-group" style="margin-bottom: 18px;">
+        <label for="portal-pass" class="form-label">
+          Account Password <span style="color: var(--color-crimson);">*</span>
+        </label>
         <input type="password" id="portal-pass" name="password" class="form-input" required placeholder="••••••••">
       </div>
 
-      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: var(--space-3) var(--space-4); font-size: var(--text-base);">
-        Sign In to Portal →
+      <button type="submit" class="btn btn--primary" style="width: 100%; justify-content: center; padding: 12px 20px; font-size: 15px; font-weight: 700; border-radius: var(--radius-full);">
+        Sign In to Portal &rarr;
       </button>
     </form>
 
@@ -107,11 +40,11 @@
       Default Password: <code>Retailer@Balaji2026</code><br>
       Pre-loaded Virtual Wallet: <strong>₹15,000.00</strong>
     </aside>
+
+    <div style="text-align: center; margin-top: 18px;">
+      <a href="/" class="portal-back-link">
+        &larr; Back to Balaji Mobile Customer Website
+      </a>
+    </div>
   </main>
-
-  <a href="/" class="back-link">
-    ← Back to Balaji Mobile Customer Website
-  </a>
-
-</body>
-</html>
+</div>

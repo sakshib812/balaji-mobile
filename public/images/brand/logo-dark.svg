@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" width="240" height="48" role="img" aria-labelledby="logoTitleDark logoDescDark">
+  <title id="logoTitleDark">Balaji Mobile</title>
+  <desc id="logoDescDark">Balaji Mobile premium crimson and gold wordmark with phone glyph for dark surfaces</desc>
+  <defs>
+    <linearGradient id="logoCrimsonGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3B4E" />
+      <stop offset="100%" stop-color="#E11D2E" />
+    </linearGradient>
+    <linearGradient id="logoGoldGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBE7A1" />
+      <stop offset="100%" stop-color="#F5C542" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(6, 4)">
+    <rect x="0" y="0" width="28" height="40" rx="7" fill="#15151D" stroke="#23232E" stroke-width="1.5" />
+    <rect x="2.5" y="2.5" width="23" height="35" rx="5" fill="#0B0B0F" />
+    <rect x="4.5" y="5.5" width="19" height="24" rx="3" fill="url(#logoCrimsonGradDark)" opacity="0.9" />
+    <line x1="7" y1="17" x2="21" y2="17" stroke="url(#logoGoldGradDark)" stroke-width="2" stroke-linecap="round" />
+    <rect x="10.5" y="1" width="7" height="1.5" rx="0.75" fill="#23232E" />
+    <rect x="10" y="34.5" width="8" height="1.5" rx="0.75" fill="#F5C542" opacity="0.8" />
+  </g>
+
+  <g transform="translate(44, 31)">
+    <text font-family="'Syne', 'Manrope', system-ui, sans-serif" font-weight="800" font-size="21" fill="#FFF8EC" letter-spacing="-0.03em">Balaji</text>
+    <text x="66" y="0" font-family="'Syne', 'Manrope', system-ui, sans-serif" font-weight="700" font-size="21" fill="url(#logoGoldGradDark)" letter-spacing="-0.01em">Mobile</text>
+    <circle cx="140" cy="-6" r="3" fill="#FF3B4E" />
+  </g>
+</svg>

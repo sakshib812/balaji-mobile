@@ -179,20 +179,20 @@
 }
 
 /* ==========================================================================
-   3. Cards (.card)
+   3. Cards (.card) (Light Theme & Elevation)
    ========================================================================== */
 
 .card {
   background-color: var(--color-paper);
-  border: 1px solid var(--color-line-light);
+  border: 1px solid #E2E8F0;
   border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
   transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
 .card--dark {
@@ -207,52 +207,72 @@
 }
 
 /* ==========================================================================
-   4. Floating Label Inputs (.form-group)
+   4. Form Controls & Floating Labels (.form-group) (Light Theme)
    ========================================================================== */
 
 .form-group {
   position: relative;
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 
 .form-input {
   width: 100%;
-  padding: 22px 16px 8px 16px;
-  background-color: var(--color-carbon);
-  color: #FFFFFF;
-  border: 1.5px solid var(--color-graphite);
+  padding: 12px 14px;
+  background-color: #F8FAFC;
+  color: #0F172A;
+  border: 1.5px solid #CBD5E1;
   border-radius: var(--radius-md);
   font-size: var(--text-base);
   font-family: var(--font-body);
-  transition: border-color var(--transition-micro), box-shadow var(--transition-micro);
+  transition: border-color var(--transition-micro), box-shadow var(--transition-micro), background-color var(--transition-micro);
+  box-sizing: border-box;
 }
 
 .form-input::placeholder {
-  color: transparent;
+  color: #94A3B8;
+}
+
+.form-input:focus {
+  background-color: #FFFFFF;
+  border-color: var(--color-crimson);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(225, 29, 46, 0.15);
 }
 
 .form-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 6px;
+}
+
+/* Floating Label Variant */
+.form-group--floating .form-input {
+  padding: 22px 16px 8px 16px;
+}
+
+.form-group--floating .form-input::placeholder {
+  color: transparent;
+}
+
+.form-group--floating .form-label {
   position: absolute;
   top: 16px;
   left: 16px;
   font-size: var(--text-base);
-  color: var(--color-mist);
+  color: #64748B;
   pointer-events: none;
   transform-origin: left top;
   transition: transform var(--transition-micro), color var(--transition-micro);
+  margin-bottom: 0;
 }
 
-.form-input:focus ~ .form-label,
-.form-input:not(:placeholder-shown) ~ .form-label {
+.form-group--floating .form-input:focus ~ .form-label,
+.form-group--floating .form-input:not(:placeholder-shown) ~ .form-label {
   transform: translateY(-9px) scale(0.75);
-  color: var(--color-gold);
+  color: var(--color-crimson);
   font-weight: 600;
-}
-
-.form-input:focus {
-  border-color: var(--color-crimson);
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(225, 29, 46, 0.25);
 }
 
 /* Shake on Invalid Error State */
@@ -414,7 +434,7 @@ dialog.modal::backdrop {
 
 
 /* ==========================================================================
-   8. Site Header (.site-header) & Navigation
+   8. Site Header (.site-header) & Navigation (Light Theme)
    ========================================================================== */
 
 .site-header {
@@ -423,17 +443,17 @@ dialog.modal::backdrop {
   left: 0;
   right: 0;
   z-index: 1000;
-  background-color: rgba(11, 11, 15, 0.88);
+  background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--color-graphite);
+  border-bottom: 1px solid #E2E8F0;
   transition: background-color var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(11, 11, 15, 0.97);
-  border-bottom-color: rgba(245, 197, 66, 0.25);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.55), 0 0 15px rgba(225, 29, 46, 0.15);
+  background-color: rgba(255, 255, 255, 0.98);
+  border-bottom-color: #CBD5E1;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .site-header__container {
@@ -470,17 +490,17 @@ dialog.modal::backdrop {
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--color-ivory);
+  color: #1E293B;
   padding: 8px 4px;
   text-decoration: none;
   transition: color var(--transition-micro);
 }
 
 .site-nav__link:hover {
-  color: var(--color-gold);
+  color: var(--color-crimson);
 }
 
-/* Gold underline growing from center */
+/* Crimson underline growing from center */
 .site-nav__link::after {
   content: '';
   position: absolute;
@@ -488,7 +508,7 @@ dialog.modal::backdrop {
   left: 50%;
   width: 0%;
   height: 2px;
-  background: var(--grad-gold);
+  background: var(--color-crimson);
   transform: translateX(-50%);
   transition: width var(--transition-base);
   border-radius: var(--radius-full);
@@ -498,9 +518,9 @@ dialog.modal::backdrop {
   width: 100%;
 }
 
-/* Active page with gold dot indicator */
+/* Active page with crimson dot indicator */
 .site-nav__link.is-active {
-  color: var(--color-gold);
+  color: var(--color-crimson);
   font-weight: 700;
 }
 
@@ -513,7 +533,7 @@ dialog.modal::backdrop {
   height: 5px;
   border-radius: 50%;
   background-color: var(--color-crimson);
-  box-shadow: 0 0 6px var(--color-crimson-bright);
+  box-shadow: 0 0 6px rgba(225, 29, 46, 0.4);
 }
 
 .site-header__actions {
@@ -523,31 +543,35 @@ dialog.modal::backdrop {
 }
 
 .header-call-btn {
-  background: var(--grad-gold);
-  color: var(--color-obsidian);
+  background: var(--color-gold);
+  color: #0B0B0F;
   font-weight: 700;
   border-radius: var(--radius-full);
   padding: 8px 18px;
+  border: 1px solid #E8A317;
+  transition: all var(--transition-micro);
 }
 
 .header-call-btn:hover {
-  background: linear-gradient(135deg, #FBE7A1 0%, #F5C542 100%);
-  color: var(--color-obsidian);
-  box-shadow: 0 0 15px rgba(245, 197, 66, 0.4);
+  background: #E8A317;
+  color: #0B0B0F;
+  box-shadow: 0 4px 14px rgba(245, 197, 66, 0.4);
 }
 
 .header-portal-btn {
-  border: 1px solid var(--color-graphite);
-  color: var(--color-ivory);
+  border: 1.5px solid #CBD5E1;
+  color: #0F172A;
   border-radius: var(--radius-full);
   padding: 8px 18px;
-  background: transparent;
+  background: #FFFFFF;
+  font-weight: 600;
+  transition: all var(--transition-micro);
 }
 
 .header-portal-btn:hover {
-  border-color: var(--color-gold);
-  color: var(--color-gold);
-  background: rgba(245, 197, 66, 0.08);
+  border-color: var(--color-crimson);
+  color: var(--color-crimson);
+  background: #FEF2F2;
 }
 
 /* Mobile Nav Toggle Button */
@@ -560,8 +584,8 @@ dialog.modal::backdrop {
   width: 44px;
   height: 44px;
   padding: 8px;
-  background: transparent;
-  border: 1px solid var(--color-graphite);
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
   border-radius: var(--radius-md);
   cursor: pointer;
 }
@@ -576,14 +600,14 @@ dialog.modal::backdrop {
   display: block;
   width: 20px;
   height: 2px;
-  background-color: var(--color-ivory);
+  background-color: #0F172A;
   border-radius: var(--radius-full);
   transition: transform var(--transition-base), opacity var(--transition-micro), background-color var(--transition-micro);
 }
 
 .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle__bar:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
-  background-color: var(--color-gold);
+  background-color: var(--color-crimson);
 }
 
 .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle__bar:nth-child(2) {
@@ -593,15 +617,15 @@ dialog.modal::backdrop {
 
 .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle__bar:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
-  background-color: var(--color-gold);
+  background-color: var(--color-crimson);
 }
 
-/* Full-Screen Obsidian Mobile Menu Overlay */
+/* Full-Screen Light Mobile Menu Overlay */
 .mobile-nav {
   position: fixed;
   inset: 0;
   top: 72px;
-  background-color: rgba(11, 11, 15, 0.98);
+  background-color: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   z-index: 999;
@@ -643,7 +667,7 @@ dialog.modal::backdrop {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
   font-weight: 700;
-  color: var(--color-ivory);
+  color: #0F172A;
   padding: var(--space-2) 0;
   display: block;
   text-decoration: none;
@@ -652,7 +676,7 @@ dialog.modal::backdrop {
 
 .mobile-nav__link:hover,
 .mobile-nav__link.is-active {
-  color: var(--color-gold);
+  color: var(--color-crimson);
   transform: translateX(8px);
 }
 
@@ -664,16 +688,16 @@ dialog.modal::backdrop {
 }
 
 /* ==========================================================================
-   9. Site Footer (.site-footer)
+   9. Site Footer (.site-footer) (Light Theme)
    ========================================================================== */
 
 .site-footer {
-  background-color: var(--color-obsidian);
-  color: var(--color-mist);
-  padding-top: var(--space-16);
+  background-color: #F8FAFC;
+  color: #475569;
+  padding-top: var(--space-14);
   padding-bottom: var(--space-8);
   margin-top: auto;
-  border-top: 1px solid var(--color-graphite);
+  border-top: 1px solid #E2E8F0;
 }
 
 .site-footer__grid {
@@ -701,7 +725,7 @@ dialog.modal::backdrop {
 
 .site-footer__heading {
   font-family: var(--font-display);
-  color: #FFFFFF;
+  color: #0F172A;
   font-size: var(--text-base);
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -716,7 +740,7 @@ dialog.modal::backdrop {
   display: inline-block;
   width: 18px;
   height: 2px;
-  background: var(--grad-gold);
+  background: var(--color-crimson);
 }
 
 .site-footer__deals,
@@ -724,8 +748,8 @@ dialog.modal::backdrop {
   font-style: normal;
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
-  color: var(--color-gold-soft);
-  opacity: 0.85;
+  color: #334155;
+  opacity: 1;
 }
 
 .site-footer__contact-list,
@@ -736,7 +760,7 @@ dialog.modal::backdrop {
 }
 
 .site-footer__link {
-  color: var(--color-ivory);
+  color: #334155;
   font-size: var(--text-sm);
   text-decoration: none;
   transition: color var(--transition-micro), transform var(--transition-micro);
@@ -744,26 +768,26 @@ dialog.modal::backdrop {
 }
 
 .site-footer__link:hover {
-  color: var(--color-gold);
+  color: var(--color-crimson);
   transform: translateX(4px);
 }
 
 .site-footer__link--highlight {
-  color: var(--color-gold);
+  color: var(--color-crimson);
   font-weight: 700;
 }
 
 .site-footer__bottom {
-  margin-top: var(--space-12);
+  margin-top: var(--space-10);
   padding-top: var(--space-6);
-  border-top: 1px solid var(--color-graphite);
+  border-top: 1px solid #E2E8F0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   align-items: center;
   text-align: center;
   font-size: var(--text-xs);
-  color: var(--color-mist);
+  color: #64748B;
 }
 
 @media (min-width: 768px) {
@@ -1152,3 +1176,100 @@ dialog.modal-dialog::backdrop {
   border-top: 1px solid #F1F5F9;
   margin-top: 4px;
 }
+
+
+/* ==========================================================================
+   12. Retailer Portal Login Layout & Component Rules (Light Theme)
+   ========================================================================== */
+
+.portal-login-page {
+  background-color: #F8FAFC;
+  min-height: calc(100vh - 72px - 280px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  box-sizing: border-box;
+}
+
+.portal-login-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-xl);
+  padding: 36px 40px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.portal-login-logo {
+  height: 42px;
+  width: auto;
+  margin: 0 auto 12px auto;
+  display: block;
+}
+
+.portal-login-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.portal-badge {
+  display: inline-block;
+  background: #FFF8EC;
+  border: 1px solid #FDE68A;
+  color: #B45309;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.brand-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.demo-creds {
+  background: #F8FAFC;
+  border: 1px dashed #CBD5E1;
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 12px;
+  color: #475569;
+  margin-top: 20px;
+  line-height: 1.5;
+}
+
+.demo-creds code {
+  background: #E2E8F0;
+  color: #0F172A;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.portal-back-link {
+  color: #64748B;
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color var(--transition-micro);
+}
+
+.portal-back-link:hover {
+  color: var(--color-crimson);
+}
+
