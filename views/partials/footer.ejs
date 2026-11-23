@@ -39,7 +39,7 @@
           <% if (hasValue(business.phone.display) && hasValue(business.phone.tel)) { %>
             <li>
               <span class="site-footer__contact-icon" aria-hidden="true">📞</span>
-              <a href="<%= business.phone.tel %>" class="site-footer__link site-footer__link--highlight">
+              <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="site-footer__link site-footer__link--highlight">
                 <%= business.phone.display %>
               </a>
             </li>

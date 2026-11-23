@@ -30,7 +30,7 @@
           &larr; Back to Home
         </a>
         <% if (hasValue(business.phone.tel)) { %>
-          <a href="<%= business.phone.tel %>" class="btn btn--secondary">
+          <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--secondary">
             Call <%= business.phone.display %>
           </a>
         <% } %>
