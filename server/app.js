@@ -15,6 +15,7 @@ const vouchersData = require('../data/vouchers.json');
 const dbLayer = require('../db/database');
 const emailService = require('./services/email.service');
 const adminRoutes = require('./routes/admin.routes');
+const portalRoutes = require('./routes/portal.routes');
 
 const app = express();
 
@@ -208,7 +209,13 @@ app.post('/api/enquiries', async (req, res) => {
 // Mount Protected Admin Back-Office Routes
 app.use('/admin', adminRoutes);
 
-// Placeholder Pages (Policy & B2B Portal)
+// Mount Retailer & Merchant B2B Portal Routes
+app.use('/portal', portalRoutes);
+
+// Redirect /retailer/login to /portal/login
+app.get('/retailer/login', (req, res) => res.redirect('/portal/login'));
+
+// Placeholder Pages (Policy & Legal)
 const placeholderPages = {
   '/privacy-policy': {
     title: 'Privacy Policy',
@@ -221,10 +228,6 @@ const placeholderPages = {
   '/terms': {
     title: 'Terms & Conditions',
     description: 'Service terms for customers, merchants, and retail partners are being drafted.'
-  },
-  '/retailer/login': {
-    title: 'Retailer & Merchant Portal',
-    description: 'Dedicated B2B virtual wallet, bill payment submission, and ledger access. Portal opening soon.'
   }
 };
 

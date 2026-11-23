@@ -129,4 +129,177 @@ router.post('/api/enquiries/:reference/status', requireAdminAuth, (req, res) => 
   });
 });
 
+// ============================================================================
+// Phase 4: Admin B2B Retailer & Bill Transaction Management
+// ============================================================================
+
+// 7. Manage Retailers View
+router.get('/retailers', requireAdminAuth, (req, res) => {
+  const retailers = dbLayer.getAllRetailers();
+  const b2bStats = dbLayer.getAdminPortalStats();
+
+  res.render('admin/retailers', {
+    pageTitle: 'Retailer & Merchant Management | Balaji Admin',
+    adminUser: req.session.user,
+    retailers,
+    b2bStats,
+    layout: false
+  });
+});
+
+// 8. Adjust Retailer Wallet Balance API
+router.post('/api/retailers/:id/wallet-adjust', requireAdminAuth, (req, res) => {
+  try {
+    const retailerId = parseInt(req.params.id, 10);
+    const { type, amount, reason } = req.body;
+
+    if (!['credit', 'debit'].includes(type)) {
+      return res.status(400).json({ success: false, message: 'Invalid adjustment type.' });
+    }
+
+    const cleanAmount = parseFloat(amount);
+    if (isNaN(cleanAmount) || cleanAmount <= 0) {
+      return res.status(400).json({ success: false, message: 'Invalid adjustment amount.' });
+    }
+
+    const updatedRetailer = dbLayer.adjustRetailerWallet(retailerId, {
+      type,
+      amount: cleanAmount,
+      reason,
+      adminUser: req.session.user.fullName || req.session.user.username
+    });
+
+    return res.json({
+      success: true,
+      message: `Successfully ${type === 'credit' ? 'credited' : 'debited'} ₹${cleanAmount.toFixed(2)}. New balance: ₹${updatedRetailer.wallet_balance.toFixed(2)}`,
+      walletBalance: updatedRetailer.wallet_balance
+    });
+  } catch (err) {
+    return res.status(400).json({ success: false, message: err.message || 'Failed to adjust wallet.' });
+  }
+});
+
+// 9. Manage Bill Payment Transactions Queue View
+router.get('/transactions', requireAdminAuth, (req, res) => {
+  const { status = 'all', category = 'all', search = '' } = req.query;
+  const transactions = dbLayer.getBillTransactions({ status, category, search, limit: 100 });
+  const b2bStats = dbLayer.getAdminPortalStats();
+
+  res.render('admin/transactions', {
+    pageTitle: 'B2B Bill Transactions Queue | Balaji Admin',
+    adminUser: req.session.user,
+    transactions,
+    b2bStats,
+    filters: { status, category, search },
+    layout: false
+  });
+});
+
+// 10. Single Transaction Detail for Admin Modal
+router.get('/api/transactions/:reference', requireAdminAuth, (req, res) => {
+  const { reference } = req.params;
+  const txn = dbLayer.getBillTransactionByReference(reference);
+  if (!txn) {
+    return res.status(404).json({ success: false, message: 'Transaction not found' });
+  }
+  return res.json({ success: true, transaction: txn });
+});
+
+// 11. Process Bill Transaction API (Approve / Reject / Process)
+router.post('/api/transactions/:reference/process', requireAdminAuth, (req, res) => {
+  try {
+    const { reference } = req.params;
+    const { status, receiptRef, receiptFile, adminNotes } = req.body;
+
+    const allowed = ['pending', 'processing', 'successful', 'failed'];
+    if (!allowed.includes(status)) {
+      return res.status(400).json({ success: false, message: 'Invalid status' });
+    }
+
+    const updatedTxn = dbLayer.processBillTransaction(reference, {
+      status,
+      receiptRef,
+      receiptFile,
+      adminNotes,
+      processedBy: req.session.user.fullName || req.session.user.username
+    });
+
+    return res.json({
+      success: true,
+      message: `Transaction ${reference} marked as ${status.toUpperCase()}!`,
+      transaction: updatedTxn
+    });
+  } catch (err) {
+    return res.status(400).json({ success: false, message: err.message || 'Failed to process transaction.' });
+  }
+});
+
+// 12. Commission Settings View
+router.get('/commissions', requireAdminAuth, (req, res) => {
+  const commissions = dbLayer.getCommissionSettings();
+
+  res.render('admin/commissions', {
+    pageTitle: 'Commission Structure Configuration | Balaji Admin',
+    adminUser: req.session.user,
+    commissions,
+    layout: false
+  });
+});
+
+// 13. Update Commission Setting API
+router.post('/api/commissions/:category', requireAdminAuth, (req, res) => {
+  try {
+    const { category } = req.params;
+    const { commissionType, commissionValue, isActive } = req.body;
+
+    const cleanVal = parseFloat(commissionValue);
+    if (isNaN(cleanVal) || cleanVal < 0) {
+      return res.status(400).json({ success: false, message: 'Invalid commission value' });
+    }
+
+    const updated = dbLayer.updateCommissionSetting(category, {
+      commissionType,
+      commissionValue: cleanVal,
+      isActive: isActive !== undefined ? parseInt(isActive, 10) : 1
+    });
+
+    return res.json({
+      success: true,
+      message: `Commission configuration for ${category} updated.`,
+      setting: updated
+    });
+  } catch (err) {
+    return res.status(400).json({ success: false, message: err.message || 'Failed to update commission.' });
+  }
+});
+
+// 14. Admin All Transactions Export CSV
+router.get('/api/export-transactions', requireAdminAuth, (req, res) => {
+  const transactions = dbLayer.getBillTransactions({ limit: 5000 });
+
+  const headers = ['Reference', 'Retailer Business', 'Retailer Phone', 'Date', 'Category', 'Provider', 'Consumer No', 'Customer Name', 'Customer Phone', 'Bill Amount', 'Commission', 'Status', 'Operator Receipt', 'Processed By', 'Processed At'];
+  const rows = transactions.map(t => [
+    `"${t.reference}"`,
+    `"${t.business_name}"`,
+    `"${t.retailer_phone}"`,
+    `"${t.created_at}"`,
+    `"${t.service_category}"`,
+    `"${t.service_provider}"`,
+    `"${t.consumer_number}"`,
+    `"${t.customer_name}"`,
+    `"${t.customer_phone}"`,
+    t.bill_amount.toFixed(2),
+    t.commission_amount.toFixed(2),
+    `"${t.status}"`,
+    `"${t.receipt_ref || ''}"`,
+    `"${t.processed_by || ''}"`,
+    `"${t.processed_at || ''}"`
+  ]);
+
+  const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+  res.setHeader('Content-Type', 'text/csv');
+  res.setHeader('Content-Disposition', `attachment; filename=balaji-all-transactions-${Date.now()}.csv`);
+  return res.send(csvContent);
+});
+
 module.exports = router;

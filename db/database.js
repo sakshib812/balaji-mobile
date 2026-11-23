@@ -38,6 +38,57 @@ db.exec(schemaSql);
   }
 })();
 
+// Auto-seed Default Retailer and Commission Settings for Phase 4
+(function seedPhase4B2B() {
+  // 1. Commission Settings
+  const defaultCommissions = [
+    { category: 'electricity', name: 'Electricity Bill', type: 'percentage', value: 0.50 },
+    { category: 'water', name: 'Water Bill', type: 'percentage', value: 0.50 },
+    { category: 'gas', name: 'Piped Gas / LPG', type: 'percentage', value: 0.50 },
+    { category: 'mobile_recharge', name: 'Mobile Prepaid / Postpaid', type: 'percentage', value: 1.50 },
+    { category: 'dth', name: 'DTH Recharge', type: 'percentage', value: 1.50 },
+    { category: 'insurance', name: 'Insurance Premium', type: 'percentage', value: 0.75 },
+    { category: 'fastag', name: 'FASTag Recharge', type: 'percentage', value: 0.30 },
+    { category: 'broadband', name: 'Broadband / Landline', type: 'percentage', value: 0.60 }
+  ];
+
+  for (const item of defaultCommissions) {
+    const existing = db.prepare('SELECT id FROM commission_settings WHERE service_category = ?').get(item.category);
+    if (!existing) {
+      db.prepare(`
+        INSERT INTO commission_settings (service_category, category_name, commission_type, commission_value)
+        VALUES (?, ?, ?, ?)
+      `).run(item.category, item.name, item.type, item.value);
+    }
+  }
+
+  // 2. Default Retailer
+  const userRow = db.prepare('SELECT id FROM users WHERE username = ?').get('retailer1');
+  if (!userRow) {
+    const salt = bcrypt.genSaltSync(10);
+    const hash = bcrypt.hashSync('Retailer@Balaji2026', salt);
+    db.prepare(`
+      INSERT INTO users (username, password_hash, role, full_name)
+      VALUES (?, ?, 'retailer', ?)
+    `).run('retailer1', hash, 'Harpreet Singh (Maur Point)');
+
+    const newUser = db.prepare('SELECT id FROM users WHERE username = ?').get('retailer1');
+    db.prepare(`
+      INSERT INTO retailers (user_id, business_name, owner_name, phone, email, wallet_balance, status)
+      VALUES (?, ?, ?, ?, ?, ?, 'active')
+    `).run(newUser.id, 'Maur Telecom & Pay Point', 'Harpreet Singh', '9417024178', 'retailer1@balajimobile.local', 15000.00);
+
+    // Initial Ledger top-up record
+    const retailer = db.prepare('SELECT id FROM retailers WHERE user_id = ?').get(newUser.id);
+    db.prepare(`
+      INSERT INTO wallet_transactions (retailer_id, type, amount, balance_before, balance_after, action_type, reference_id, description, created_by)
+      VALUES (?, 'credit', ?, 0.00, ?, 'admin_topup', 'BM-INIT-1001', 'Initial merchant virtual wallet balance', 'System')
+    `).run(retailer.id, 15000.00, 15000.00);
+
+    console.log('[DB] Seeded default retailer: retailer1 / Retailer@Balaji2026 (Wallet: Rs 15,000)');
+  }
+})();
+
 // Reference generator: BM-{TYPE}-{YEAR}-{NNNN}
 function getNextReference(type) {
   const prefixMap = {
@@ -66,6 +117,28 @@ function getNextReference(type) {
   }
 
   return `${prefix}-${year}-${nextNum}`;
+}
+
+// Bill Transaction Reference generator: BM-TXN-{YEAR}-{NNNN}
+function getNextTransactionReference() {
+  const year = new Date().getFullYear();
+  const searchPrefix = `BM-TXN-${year}-`;
+  const row = db.prepare(`
+    SELECT reference FROM bill_transactions
+    WHERE reference LIKE ?
+    ORDER BY id DESC LIMIT 1
+  `).get(`${searchPrefix}%`);
+
+  let nextNum = 1001;
+  if (row && row.reference) {
+    const parts = row.reference.split('-');
+    const lastNum = parseInt(parts[parts.length - 1], 10);
+    if (!isNaN(lastNum)) {
+      nextNum = lastNum + 1;
+    }
+  }
+
+  return `BM-TXN-${year}-${nextNum}`;
 }
 
 // Data Access Methods
@@ -201,6 +274,392 @@ const dbLayer = {
   // Find user by username
   findUserByUsername(username) {
     return db.prepare('SELECT * FROM users WHERE username = ? AND is_active = 1').get(username);
+  },
+
+  // =========================================================================
+  // Phase 4: Retailer & Merchant B2B Methods
+  // =========================================================================
+
+  // Find retailer profile by user ID
+  getRetailerByUserId(userId) {
+    return db.prepare(`
+      SELECT r.*, u.username, u.full_name as user_full_name
+      FROM retailers r
+      JOIN users u ON r.user_id = u.id
+      WHERE r.user_id = ?
+    `).get(userId);
+  },
+
+  // Find retailer profile by retailer ID
+  getRetailerById(retailerId) {
+    return db.prepare(`
+      SELECT r.*, u.username, u.full_name as user_full_name
+      FROM retailers r
+      JOIN users u ON r.user_id = u.id
+      WHERE r.id = ?
+    `).get(retailerId);
+  },
+
+  // List all retailers
+  getAllRetailers() {
+    return db.prepare(`
+      SELECT r.*, u.username
+      FROM retailers r
+      JOIN users u ON r.user_id = u.id
+      ORDER BY r.id ASC
+    `).all();
+  },
+
+  // Calculate pending held balance and effective balance
+  getRetailerEffectiveBalance(retailerId) {
+    const retailer = db.prepare('SELECT wallet_balance FROM retailers WHERE id = ?').get(retailerId);
+    if (!retailer) return { walletBalance: 0, pendingHold: 0, effectiveBalance: 0 };
+
+    const pendingRow = db.prepare(`
+      SELECT COALESCE(SUM(bill_amount), 0) as pending_hold
+      FROM bill_transactions
+      WHERE retailer_id = ? AND status IN ('pending', 'processing')
+    `).get(retailerId);
+
+    const pendingHold = pendingRow ? pendingRow.pending_hold : 0;
+    const effectiveBalance = Math.max(0, retailer.wallet_balance - pendingHold);
+
+    return {
+      walletBalance: retailer.wallet_balance,
+      pendingHold,
+      effectiveBalance
+    };
+  },
+
+  // Lookup commission rate and compute commission amount
+  calculateCommission(serviceCategory, billAmount) {
+    const setting = db.prepare(`
+      SELECT commission_type, commission_value
+      FROM commission_settings
+      WHERE service_category = ? AND is_active = 1
+    `).get(serviceCategory);
+
+    if (!setting) {
+      return 0.00;
+    }
+
+    if (setting.commission_type === 'flat') {
+      return parseFloat(setting.commission_value.toFixed(2));
+    } else {
+      const comm = (billAmount * setting.commission_value) / 100.0;
+      return parseFloat(comm.toFixed(2));
+    }
+  },
+
+  // Create Bill Transaction (Retailer submission)
+  createBillTransaction(payload) {
+    const retailer = db.prepare('SELECT id, wallet_balance, status FROM retailers WHERE id = ?').get(payload.retailerId);
+    if (!retailer) {
+      throw new Error('Retailer account not found');
+    }
+    if (retailer.status !== 'active') {
+      throw new Error('Retailer account is inactive or suspended');
+    }
+
+    const { effectiveBalance } = this.getRetailerEffectiveBalance(payload.retailerId);
+    const billAmount = parseFloat(payload.billAmount);
+
+    if (isNaN(billAmount) || billAmount <= 0) {
+      throw new Error('Invalid bill amount');
+    }
+
+    if (effectiveBalance < billAmount) {
+      throw new Error(`Insufficient wallet balance. Available: ₹${effectiveBalance.toFixed(2)}, Required: ₹${billAmount.toFixed(2)}`);
+    }
+
+    const reference = getNextTransactionReference();
+    const commissionAmount = this.calculateCommission(payload.serviceCategory, billAmount);
+    const now = new Date().toISOString();
+
+    db.prepare(`
+      INSERT INTO bill_transactions (
+        reference, retailer_id, service_category, service_provider,
+        consumer_number, customer_name, customer_phone,
+        bill_amount, commission_amount, status, created_at, updated_at
+      ) VALUES (
+        ?, ?, ?, ?,
+        ?, ?, ?,
+        ?, ?, 'pending', ?, ?
+      )
+    `).run(
+      reference,
+      payload.retailerId,
+      payload.serviceCategory,
+      payload.serviceProvider,
+      payload.consumerNumber,
+      payload.customerName,
+      payload.customerPhone,
+      billAmount,
+      commissionAmount,
+      now,
+      now
+    );
+
+    return db.prepare('SELECT * FROM bill_transactions WHERE reference = ?').get(reference);
+  },
+
+  // Process Bill Transaction (Admin action: update status, deduct balance on success, add commission, log ledger)
+  processBillTransaction(reference, { status, receiptRef, receiptFile, adminNotes, processedBy = 'Admin' }) {
+    const txn = db.prepare('SELECT * FROM bill_transactions WHERE reference = ?').get(reference);
+    if (!txn) {
+      throw new Error('Transaction not found');
+    }
+
+    if (txn.status === 'successful' || txn.status === 'failed') {
+      throw new Error(`Transaction is already finalized with status: ${txn.status}`);
+    }
+
+    const now = new Date().toISOString();
+    const retailer = db.prepare('SELECT id, wallet_balance FROM retailers WHERE id = ?').get(txn.retailer_id);
+
+    if (status === 'successful') {
+      if (retailer.wallet_balance < txn.bill_amount) {
+        throw new Error('Retailer wallet balance insufficient to settle this bill');
+      }
+
+      // 1. Deduct bill amount
+      const balBeforeDeduction = retailer.wallet_balance;
+      const balAfterDeduction = parseFloat((balBeforeDeduction - txn.bill_amount).toFixed(2));
+
+      db.prepare('UPDATE retailers SET wallet_balance = ?, updated_at = ? WHERE id = ?')
+        .run(balAfterDeduction, now, retailer.id);
+
+      db.prepare(`
+        INSERT INTO wallet_transactions (
+          retailer_id, type, amount, balance_before, balance_after,
+          action_type, reference_id, description, created_by, created_at
+        ) VALUES (?, 'debit', ?, ?, ?, 'bill_deduction', ?, ?, ?, ?)
+      `).run(
+        retailer.id,
+        txn.bill_amount,
+        balBeforeDeduction,
+        balAfterDeduction,
+        txn.reference,
+        `Bill payment: ${txn.service_category} - ${txn.consumer_number} (${txn.customer_name})`,
+        processedBy,
+        now
+      );
+
+      // 2. Credit commission if > 0
+      let finalBalance = balAfterDeduction;
+      if (txn.commission_amount > 0) {
+        finalBalance = parseFloat((balAfterDeduction + txn.commission_amount).toFixed(2));
+        db.prepare('UPDATE retailers SET wallet_balance = ?, updated_at = ? WHERE id = ?')
+          .run(finalBalance, now, retailer.id);
+
+        db.prepare(`
+          INSERT INTO wallet_transactions (
+            retailer_id, type, amount, balance_before, balance_after,
+            action_type, reference_id, description, created_by, created_at
+          ) VALUES (?, 'credit', ?, ?, ?, 'commission_payout', ?, ?, ?, ?)
+        `).run(
+          retailer.id,
+          txn.commission_amount,
+          balAfterDeduction,
+          finalBalance,
+          txn.reference,
+          `Commission earned: ${txn.service_category} (${txn.reference})`,
+          processedBy,
+          now
+        );
+      }
+    }
+
+    // Update bill_transactions row
+    db.prepare(`
+      UPDATE bill_transactions
+      SET status = ?, receipt_ref = COALESCE(?, receipt_ref),
+          receipt_file = COALESCE(?, receipt_file),
+          admin_notes = COALESCE(?, admin_notes),
+          processed_by = ?, processed_at = ?, updated_at = ?
+      WHERE reference = ?
+    `).run(
+      status,
+      receiptRef || null,
+      receiptFile || null,
+      adminNotes || null,
+      processedBy,
+      now,
+      now,
+      reference
+    );
+
+    return db.prepare('SELECT * FROM bill_transactions WHERE reference = ?').get(reference);
+  },
+
+  // Manual Admin Top-up or Debit Adjustment
+  adjustRetailerWallet(retailerId, { type, amount, reason, adminUser = 'Admin' }) {
+    const retailer = db.prepare('SELECT * FROM retailers WHERE id = ?').get(retailerId);
+    if (!retailer) throw new Error('Retailer not found');
+
+    const numAmount = parseFloat(amount);
+    if (isNaN(numAmount) || numAmount <= 0) throw new Error('Invalid amount');
+
+    const balBefore = retailer.wallet_balance;
+    let balAfter = balBefore;
+    const actionType = type === 'credit' ? 'admin_topup' : 'admin_debit';
+
+    if (type === 'credit') {
+      balAfter = parseFloat((balBefore + numAmount).toFixed(2));
+    } else {
+      if (balBefore < numAmount) throw new Error('Cannot debit more than current balance');
+      balAfter = parseFloat((balBefore - numAmount).toFixed(2));
+    }
+
+    const now = new Date().toISOString();
+    db.prepare('UPDATE retailers SET wallet_balance = ?, updated_at = ? WHERE id = ?')
+      .run(balAfter, now, retailerId);
+
+    const refId = `ADJ-${Date.now()}`;
+    db.prepare(`
+      INSERT INTO wallet_transactions (
+        retailer_id, type, amount, balance_before, balance_after,
+        action_type, reference_id, description, created_by, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      retailerId,
+      type,
+      numAmount,
+      balBefore,
+      balAfter,
+      actionType,
+      refId,
+      reason || `Manual balance adjustment by ${adminUser}`,
+      adminUser,
+      now
+    );
+
+    return db.prepare('SELECT * FROM retailers WHERE id = ?').get(retailerId);
+  },
+
+  // Query Bill Transactions with filters
+  getBillTransactions({ retailerId = null, status = null, category = null, limit = 50, offset = 0, search = null } = {}) {
+    let sql = `
+      SELECT t.*, r.business_name, r.owner_name, r.phone as retailer_phone
+      FROM bill_transactions t
+      JOIN retailers r ON t.retailer_id = r.id
+      WHERE 1=1
+    `;
+    const params = [];
+
+    if (retailerId) {
+      sql += ' AND t.retailer_id = ?';
+      params.push(retailerId);
+    }
+    if (status && status !== 'all') {
+      sql += ' AND t.status = ?';
+      params.push(status);
+    }
+    if (category && category !== 'all') {
+      sql += ' AND t.service_category = ?';
+      params.push(category);
+    }
+    if (search) {
+      sql += ` AND (
+        t.reference LIKE ? OR
+        t.consumer_number LIKE ? OR
+        t.customer_name LIKE ? OR
+        t.customer_phone LIKE ? OR
+        r.business_name LIKE ?
+      )`;
+      const wild = `%${search}%`;
+      params.push(wild, wild, wild, wild, wild);
+    }
+
+    sql += ' ORDER BY t.id DESC LIMIT ? OFFSET ?';
+    params.push(limit, offset);
+
+    return db.prepare(sql).all(...params);
+  },
+
+  // Get single transaction by reference
+  getBillTransactionByReference(reference) {
+    return db.prepare(`
+      SELECT t.*, r.business_name, r.owner_name, r.phone as retailer_phone
+      FROM bill_transactions t
+      JOIN retailers r ON t.retailer_id = r.id
+      WHERE t.reference = ?
+    `).get(reference);
+  },
+
+  // Get Wallet Ledger history
+  getWalletLedger({ retailerId = null, limit = 100, offset = 0 } = {}) {
+    let sql = `
+      SELECT w.*, r.business_name
+      FROM wallet_transactions w
+      JOIN retailers r ON w.retailer_id = r.id
+    `;
+    const params = [];
+    if (retailerId) {
+      sql += ' WHERE w.retailer_id = ?';
+      params.push(retailerId);
+    }
+    sql += ' ORDER BY w.id DESC LIMIT ? OFFSET ?';
+    params.push(limit, offset);
+
+    return db.prepare(sql).all(...params);
+  },
+
+  // Commission settings
+  getCommissionSettings() {
+    return db.prepare('SELECT * FROM commission_settings ORDER BY id ASC').all();
+  },
+
+  updateCommissionSetting(category, { commissionType, commissionValue, isActive }) {
+    const now = new Date().toISOString();
+    db.prepare(`
+      UPDATE commission_settings
+      SET commission_type = COALESCE(?, commission_type),
+          commission_value = COALESCE(?, commission_value),
+          is_active = COALESCE(?, is_active),
+          updated_at = ?
+      WHERE service_category = ?
+    `).run(commissionType, commissionValue, isActive, now, category);
+
+    return db.prepare('SELECT * FROM commission_settings WHERE service_category = ?').get(category);
+  },
+
+  // Dashboard Stats for Retailer
+  getPortalStats(retailerId) {
+    const balanceInfo = this.getRetailerEffectiveBalance(retailerId);
+
+    const totalTxns = db.prepare('SELECT COUNT(*) as count FROM bill_transactions WHERE retailer_id = ?').get(retailerId).count;
+    const successTxns = db.prepare("SELECT COUNT(*) as count FROM bill_transactions WHERE retailer_id = ? AND status = 'successful'").get(retailerId).count;
+    const pendingTxns = db.prepare("SELECT COUNT(*) as count FROM bill_transactions WHERE retailer_id = ? AND status IN ('pending', 'processing')").get(retailerId).count;
+
+    const volumeRow = db.prepare("SELECT COALESCE(SUM(bill_amount), 0) as total FROM bill_transactions WHERE retailer_id = ? AND status = 'successful'").get(retailerId);
+    const commRow = db.prepare("SELECT COALESCE(SUM(commission_amount), 0) as total FROM bill_transactions WHERE retailer_id = ? AND status = 'successful'").get(retailerId);
+
+    return {
+      walletBalance: balanceInfo.walletBalance,
+      pendingHold: balanceInfo.pendingHold,
+      effectiveBalance: balanceInfo.effectiveBalance,
+      totalTxns,
+      successTxns,
+      pendingTxns,
+      totalVolume: volumeRow.total,
+      totalCommission: commRow.total
+    };
+  },
+
+  // Dashboard Stats for Admin B2B Overview
+  getAdminPortalStats() {
+    const totalRetailers = db.prepare('SELECT COUNT(*) as count FROM retailers').get().count;
+    const totalWalletBalance = db.prepare('SELECT COALESCE(SUM(wallet_balance), 0) as total FROM retailers').get().total;
+    const totalPendingTxns = db.prepare("SELECT COUNT(*) as count FROM bill_transactions WHERE status IN ('pending', 'processing')").get().count;
+    const totalProcessedVolume = db.prepare("SELECT COALESCE(SUM(bill_amount), 0) as total FROM bill_transactions WHERE status = 'successful'").get().total;
+
+    return {
+      totalRetailers,
+      totalWalletBalance,
+      totalPendingTxns,
+      totalProcessedVolume
+    };
   }
 };
 

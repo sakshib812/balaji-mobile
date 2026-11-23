@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <link rel="icon" href="/images/brand/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body class="portal-body">
+
+  <%- include('partials/nav') %>
+
+  <main class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-10); flex: 1;">
+    <div style="max-width: 800px; margin: 0 auto;">
+
+      <!-- Header & Breadcrumb -->
+      <div style="margin-bottom: var(--space-6);">
+        <a href="/portal/dashboard" style="font-size: var(--text-xs); color: var(--color-brand); text-decoration: none; font-weight: 600;">
+          ← Back to Dashboard
+        </a>
+        <h1 style="font-size: var(--text-2xl); font-weight: 800; color: var(--color-brand); margin-top: var(--space-2);">
+          Submit Customer Bill Payment
+        </h1>
+        <p style="color: var(--color-text-muted); font-size: var(--text-sm);">
+          Enter customer utility details below. Deductions occur against your virtual wallet upon merchant processing.
+        </p>
+      </div>
+
+      <!-- Balance & Warning Banner -->
+      <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-6); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3);">
+        <div>
+          <span style="font-size: var(--text-xs); text-transform: uppercase; font-weight: 700; color: #166534;">Available Wallet Balance</span>
+          <div style="font-size: var(--text-xl); font-weight: 800; color: #15803D;">
+            ₹<span id="avail-balance"><%= balanceInfo.effectiveBalance.toFixed(2) %></span>
+          </div>
+        </div>
+        <div style="font-size: var(--text-xs); color: #166534; text-align: right;">
+          Total Wallet: ₹<%= balanceInfo.walletBalance.toFixed(2) %><br>
+          Pending Holds: ₹<%= balanceInfo.pendingHold.toFixed(2) %>
+        </div>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div id="form-alert" style="display: none; padding: var(--space-4); border-radius: var(--radius-md); margin-bottom: var(--space-6); font-size: var(--text-sm);"></div>
+
+      <!-- Bill Payment Form -->
+      <div class="portal-card" style="box-shadow: var(--shadow-md);">
+        <form id="bill-pay-form">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-5); margin-bottom: var(--space-5);">
+            <!-- Service Category -->
+            <div class="form-group">
+              <label for="service-category" class="form-label" style="font-weight: 600;">Service Category *</label>
+              <select id="service-category" class="form-input" required>
+                <option value="">Select Service...</option>
+                <% commissions.forEach(c => { %>
+                  <option value="<%= c.service_category %>" data-type="<%= c.commission_type %>" data-val="<%= c.commission_value %>">
+                    <%= c.category_name %> (<%= c.commission_type === 'percentage' ? `${c.commission_value}% comm` : `₹${c.commission_value} comm` %>)
+                  </option>
+                <% }) %>
+              </select>
+            </div>
+
+            <!-- Service Provider -->
+            <div class="form-group">
+              <label for="service-provider" class="form-label" style="font-weight: 600;">Biller / Operator *</label>
+              <input type="text" id="service-provider" class="form-input" required placeholder="e.g. PSPCL, Airtel, Tata Play, DHBVN">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-5); margin-bottom: var(--space-5);">
+            <!-- Consumer Number -->
+            <div class="form-group">
+              <label for="consumer-number" class="form-label" style="font-weight: 600;">Consumer No. / Account / Mobile *</label>
+              <input type="text" id="consumer-number" class="form-input" required placeholder="e.g. 500123987 or 9417024178">
+            </div>
+
+            <!-- Bill Amount -->
+            <div class="form-group">
+              <label for="bill-amount" class="form-label" style="font-weight: 600;">Bill Amount (₹) *</label>
+              <input type="number" step="0.01" min="1" id="bill-amount" class="form-input" required placeholder="e.g. 1500.00">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-5); margin-bottom: var(--space-6);">
+            <!-- Customer Name -->
+            <div class="form-group">
+              <label for="customer-name" class="form-label" style="font-weight: 600;">Customer Full Name *</label>
+              <input type="text" id="customer-name" class="form-input" required placeholder="e.g. Gurpreet Kaur">
+            </div>
+
+            <!-- Customer Phone -->
+            <div class="form-group">
+              <label for="customer-phone" class="form-label" style="font-weight: 600;">Customer Contact Number *</label>
+              <input type="tel" id="customer-phone" class="form-input" required placeholder="e.g. 9876543210">
+            </div>
+          </div>
+
+          <!-- Live Commission & Balance Summary Box -->
+          <div style="background: #F8FAFC; border: 1px dashed var(--color-border); border-radius: var(--radius-sm); padding: var(--space-4); margin-bottom: var(--space-6);">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: var(--text-sm); margin-bottom: var(--space-2);">
+              <span>Estimated Partner Commission:</span>
+              <strong id="commission-calc" style="color: #047857; font-size: var(--text-base);">₹0.00</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: var(--text-xs); color: var(--color-text-muted);">
+              <span>Net settlement to wallet:</span>
+              <span id="net-cost-calc">₹0.00</span>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: var(--space-3); font-size: var(--text-base); font-weight: 700;">
+            Confirm & Submit Bill Payment →
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      const form = document.getElementById('bill-pay-form');
+      const categorySelect = document.getElementById('service-category');
+      const amountInput = document.getElementById('bill-amount');
+      const commCalc = document.getElementById('commission-calc');
+      const netCalc = document.getElementById('net-cost-calc');
+      const submitBtn = document.getElementById('submit-btn');
+      const alertBox = document.getElementById('form-alert');
+      const availBalance = parseFloat(document.getElementById('avail-balance').innerText) || 0;
+
+      function updateCalculations() {
+        const amt = parseFloat(amountInput.value) || 0;
+        const opt = categorySelect.options[categorySelect.selectedIndex];
+        let comm = 0;
+
+        if (opt && opt.value) {
+          const type = opt.getAttribute('data-type');
+          const val = parseFloat(opt.getAttribute('data-val')) || 0;
+          if (type === 'flat') {
+            comm = val;
+          } else {
+            comm = (amt * val) / 100.0;
+          }
+        }
+
+        commCalc.innerText = '₹' + comm.toFixed(2);
+        netCalc.innerText = amt > 0 ? 'Deduction: ₹' + amt.toFixed(2) + ' (Net Cost: ₹' + (amt - comm).toFixed(2) + ')' : '₹0.00';
+
+        if (amt > availBalance) {
+          alertBox.style.display = 'block';
+          alertBox.style.backgroundColor = '#FEF2F2';
+          alertBox.style.color = '#991B1B';
+          alertBox.style.border = '1px solid #FCA5A5';
+          alertBox.innerHTML = '<strong>Warning:</strong> Bill amount (₹' + amt.toFixed(2) + ') exceeds your available balance (₹' + availBalance.toFixed(2) + '). Please lower amount or top up wallet.';
+          submitBtn.disabled = true;
+          submitBtn.style.opacity = '0.5';
+        } else {
+          if (alertBox.innerHTML.includes('Warning:')) {
+            alertBox.style.display = 'none';
+          }
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+        }
+      }
+
+      categorySelect.addEventListener('change', updateCalculations);
+      amountInput.addEventListener('input', updateCalculations);
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'Submitting Request...';
+
+        const payload = {
+          serviceCategory: categorySelect.value,
+          serviceProvider: document.getElementById('service-provider').value,
+          consumerNumber: document.getElementById('consumer-number').value,
+          customerName: document.getElementById('customer-name').value,
+          customerPhone: document.getElementById('customer-phone').value,
+          billAmount: parseFloat(amountInput.value)
+        };
+
+        try {
+          const res = await fetch('/portal/api/bill-pay', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+
+          if (data.success) {
+            alertBox.style.display = 'block';
+            alertBox.style.backgroundColor = '#F0FDF4';
+            alertBox.style.color = '#166534';
+            alertBox.style.border = '1px solid #BBF7D0';
+            alertBox.innerHTML = '<strong>Success!</strong> Bill payment request queued successfully. <br>Tracking Reference: <strong>' + data.reference + '</strong>. Commission: <strong>+₹' + data.commissionAmount.toFixed(2) + '</strong>.<br><a href="/portal/transactions" style="color: #15803D; font-weight: 700; text-decoration: underline; margin-top: 8px; display: inline-block;">View in Transaction History →</a>';
+            form.reset();
+            updateCalculations();
+          } else {
+            alertBox.style.display = 'block';
+            alertBox.style.backgroundColor = '#FEF2F2';
+            alertBox.style.color = '#991B1B';
+            alertBox.style.border = '1px solid #FCA5A5';
+            alertBox.innerText = data.message || 'Failed to submit bill payment.';
+          }
+        } catch (err) {
+          alertBox.style.display = 'block';
+          alertBox.style.backgroundColor = '#FEF2F2';
+          alertBox.style.color = '#991B1B';
+          alertBox.style.border = '1px solid #FCA5A5';
+          alertBox.innerText = 'Network error. Please try again.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerText = 'Confirm & Submit Bill Payment →';
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

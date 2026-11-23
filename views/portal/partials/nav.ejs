@@ -1,0 +1,30 @@
+<header class="portal-header">
+  <div class="container portal-nav-inner">
+    <div class="portal-brand-block">
+      <a href="/portal/dashboard" class="portal-brand-link">
+        <img src="/images/brand/logo.svg" alt="Balaji Mobile" style="height: 32px; width: auto; filter: brightness(0) invert(1);">
+        <span class="portal-brand-tag">B2B Portal</span>
+      </a>
+      <nav class="portal-nav-links">
+        <a href="/portal/dashboard" class="portal-link <%= currentPath === '/portal/dashboard' ? 'active' : '' %>">Dashboard</a>
+        <a href="/portal/bill-pay" class="portal-link <%= currentPath === '/portal/bill-pay' ? 'active' : '' %>">⚡ Pay Customer Bill</a>
+        <a href="/portal/transactions" class="portal-link <%= currentPath === '/portal/transactions' ? 'active' : '' %>">Transactions</a>
+        <a href="/portal/wallet" class="portal-link <%= currentPath === '/portal/wallet' ? 'active' : '' %>">Wallet & Passbook</a>
+      </nav>
+    </div>
+
+    <div class="portal-user-block">
+      <div class="wallet-pill" title="Current Virtual Wallet Balance">
+        <span class="wallet-label">Balance:</span>
+        <span class="wallet-amt">₹<%= (retailer && retailer.wallet_balance ? retailer.wallet_balance : 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
+      </div>
+      <div class="user-meta" style="text-align: right;">
+        <div style="font-weight: 700; font-size: var(--text-sm);"><%= retailer ? retailer.business_name : 'Retailer Partner' %></div>
+        <div style="font-size: var(--text-xs); color: rgba(255,255,255,0.7);"><%= retailer ? retailer.owner_name : '' %> (<%= retailer ? retailer.phone : '' %>)</div>
+      </div>
+      <a href="/portal/logout" class="btn btn-outline" style="border-color: rgba(255,255,255,0.3); color: #FFFFFF; font-size: var(--text-xs); padding: var(--space-2) var(--space-3);">
+        Logout
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,39 @@
+<header class="admin-navbar">
+  <div class="container admin-nav-inner" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4);">
+    <div style="display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;">
+      <a href="/admin/enquiries" style="display: flex; align-items: center;">
+        <img src="/images/brand/logo.svg" alt="Balaji Mobile" width="160" height="32" style="filter: brightness(0) invert(1);">
+      </a>
+      <span class="badge" style="background: rgba(37, 99, 235, 0.4); color: #93C5FD; font-size: 11px; padding: 2px 8px; border-radius: 9999px;">Operations Console</span>
+    </div>
+
+    <!-- Admin Navigation Tabs -->
+    <nav style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+      <a href="/admin/enquiries" class="btn btn--sm" style="background: <%= currentPath === '/admin/enquiries' ? 'rgba(255,255,255,0.2)' : 'transparent' %>; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); font-size: 13px;">
+        📋 Leads (<%= typeof stats !== 'undefined' && stats && stats.total ? stats.total : 'All' %>)
+      </a>
+      <a href="/admin/retailers" class="btn btn--sm" style="background: <%= currentPath === '/admin/retailers' ? 'rgba(255,255,255,0.2)' : 'transparent' %>; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); font-size: 13px;">
+        🏪 Retailers & Wallets
+      </a>
+      <a href="/admin/transactions" class="btn btn--sm" style="background: <%= currentPath === '/admin/transactions' ? 'rgba(255,255,255,0.2)' : 'transparent' %>; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); font-size: 13px;">
+        ⚡ Bill Payments Queue
+      </a>
+      <a href="/admin/commissions" class="btn btn--sm" style="background: <%= currentPath === '/admin/commissions' ? 'rgba(255,255,255,0.2)' : 'transparent' %>; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); font-size: 13px;">
+        ⚙️ Commissions
+      </a>
+    </nav>
+
+    <!-- User Profile & Logout -->
+    <div style="display: flex; align-items: center; gap: var(--space-3);">
+      <span style="font-size: var(--text-xs); color: #CBD5E1;">
+        <strong><%= adminUser ? adminUser.fullName : 'Admin' %></strong>
+      </span>
+      <a href="/" target="_blank" class="btn btn--sm btn--ghost" style="color: #CBD5E1; border: 1px solid rgba(255,255,255,0.2); font-size: 12px; padding: 4px 8px;">
+        Site &nearr;
+      </a>
+      <a href="/admin/logout" class="btn btn--sm" style="background: #334155; color: #FFFFFF; border: none; font-size: 12px; padding: 4px 10px;">
+        Logout
+      </a>
+    </div>
+  </div>
+</header>
