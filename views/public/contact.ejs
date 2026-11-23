@@ -1,0 +1,72 @@
+<!-- Balaji Mobile: Contact Showroom & Enquiry (/contact) -->
+
+<section style="padding: var(--space-12) 0 var(--space-8) 0; background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg) 100%); border-bottom: 1px solid var(--color-border-subtle);">
+  <div class="container">
+    <div style="max-width: 800px;" class="reveal">
+      <span class="badge badge--accent" style="margin-bottom: var(--space-2);">Customer Support Desk</span>
+      <h1>Visit Our Showroom &amp; Get in Touch</h1>
+      <p style="color: var(--color-text-muted); font-size: var(--text-lg); margin: 0;">
+        Have a question about a phone model, screen glass replacement, or utility bill? Call our team or visit us in Maur Mandi.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Info & Direct Enquiry Form Grid -->
+<section style="padding: var(--space-12) 0 var(--space-20) 0;">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-10);" class="contact-grid">
+      <!-- Store Identity & Address Card -->
+      <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+        <div class="card reveal">
+          <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4);">
+            <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(37, 99, 235, 0.1); color: var(--color-accent); display: flex; align-items: center; justify-content: center; font-size: 24px;" aria-hidden="true">
+              📍
+            </div>
+            <div>
+              <h2 style="font-size: var(--text-xl); margin-bottom: 2px;"><%= business.brandName %></h2>
+              <span style="font-size: var(--text-xs); color: var(--color-text-muted);"><%= business.legalName %></span>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-4); margin-bottom: var(--space-4);">
+            <strong style="font-size: var(--text-sm); display: block; margin-bottom: var(--space-1);">Store Address:</strong>
+            <% const addressLines = getAddressParts(); %>
+            <address style="font-style: normal; font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-relaxed);">
+              <% addressLines.forEach(function(line, idx) { %>
+                <span><%= line %></span><%= idx < addressLines.length - 1 ? '<br>' : '' %>
+              <% }); %>
+            </address>
+          </div>
+
+          <div style="border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-4);">
+            <strong style="font-size: var(--text-sm); display: block; margin-bottom: var(--space-1);">Direct Telephone:</strong>
+            <p style="font-size: var(--text-lg); font-weight: 700; color: var(--color-accent); margin: 0;">
+              <% if (hasValue(business.phone.tel)) { %>
+                <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" style="color: var(--color-accent); text-decoration: none;">
+                  📞 <%= business.phone.display %>
+                </a>
+              <% } else { %>
+                <%= business.phone.display %>
+              <% } %>
+            </p>
+            <span style="font-size: var(--text-xs); color: var(--color-text-muted);">Available Monday to Saturday</span>
+          </div>
+        </div>
+
+        <!-- Deals In Recap Box -->
+        <div class="card reveal reveal--delay-1" style="background: var(--color-surface-hover); border-color: var(--color-border-subtle);">
+          <h3 style="font-size: var(--text-base); margin-bottom: var(--space-3);">Services Offered in Store:</h3>
+          <ul style="display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text);">
+            <li>✓ All kinds of new mobile handsets across major brands</li>
+            <li>✓ Mobile glass (screen protector &amp; replacement glass)</li>
+            <li>✓ Fancy designer covers &amp; phone protection cases</li>
+            <li>✓ Premium accessories, fast chargers &amp; cables</li>
+            <li>✓ Utility bill payments &amp; mobile/DTH recharges</li>
+            <li>✓ Brand gift cards &amp; digital vouchers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

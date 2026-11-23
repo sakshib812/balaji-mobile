@@ -1,0 +1,116 @@
+<!-- Balaji Mobile: Gift Cards & Vouchers (/gift-cards) -->
+
+<section style="padding: var(--space-12) 0 var(--space-8) 0; background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg) 100%); border-bottom: 1px solid var(--color-border-subtle);">
+  <div class="container">
+    <div style="max-width: 800px;" class="reveal">
+      <span class="badge badge--neutral" style="margin-bottom: var(--space-2);">Multi-Brand Vouchers</span>
+      <h1>Gift Cards &amp; Brand Vouchers</h1>
+      <p style="color: var(--color-text-muted); font-size: var(--text-lg); margin: 0;">
+        Digital gift cards across top e-commerce, dining, electronics, and lifestyle brands. Instant delivery for personal and corporate gifting.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Category Filter Tabs -->
+<section style="padding: var(--space-6) 0; background-color: var(--color-surface); border-bottom: 1px solid var(--color-border-subtle); position: sticky; top: var(--header-height); z-index: 50; box-shadow: var(--shadow-sm);">
+  <div class="container">
+    <div style="display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-2); -webkit-overflow-scrolling: touch;">
+      <% categories.forEach(function(cat, idx) { %>
+        <button
+          type="button"
+          class="btn btn--sm <%= idx === 0 ? 'btn--primary is-active' : 'btn--secondary' %>"
+          data-voucher-tab="<%= cat === 'All' ? 'all' : cat %>"
+          style="border-radius: var(--radius-full); font-size: var(--text-xs);">
+          <%= cat %>
+        </button>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- Voucher Cards Grid -->
+<section style="padding: var(--space-12) 0 var(--space-16) 0;">
+  <div class="container">
+    <div id="voucher-catalog-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-6);">
+      <% vouchers.forEach(function(vc, idx) { %>
+        <div
+          class="card card--hoverable voucher-card reveal reveal--delay-<%= (idx % 3) + 1 %>"
+          data-category="<%= vc.category %>">
+          
+          <div class="card__header">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3);">
+              <span class="badge badge--neutral"><%= vc.category %></span>
+              <span class="badge badge--accent"><%= vc.badge %></span>
+            </div>
+            
+            <strong style="color: var(--color-brand); font-size: var(--text-sm); display: block; margin-bottom: 2px;"><%= vc.brand %></strong>
+            <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-2);"><%= vc.title %></h2>
+            <p style="font-size: var(--text-xs); color: var(--color-text-muted); line-height: var(--leading-relaxed); margin: 0; min-height: 48px;">
+              <%= vc.description %>
+            </p>
+          </div>
+
+          <div class="card__body">
+            <!-- Available Denominations -->
+            <div style="margin-bottom: var(--space-4);">
+              <span style="font-size: 11px; font-weight: 700; color: var(--color-text-strong); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: var(--space-2);">
+                Available Denominations:
+              </span>
+              <div style="display: flex; gap: var(--space-1); flex-wrap: wrap;">
+                <% vc.denominations.forEach(function(d) { %>
+                  <span style="font-size: 12px; padding: 3px 8px; background: var(--color-surface-hover); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); font-weight: 600; color: var(--color-text-strong);">
+                    ₹<%= d.toLocaleString('en-IN') %>
+                  </span>
+                <% }); %>
+              </div>
+            </div>
+
+            <div style="background: var(--color-bg); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: 11px; color: var(--color-text-muted);">
+              ⏳ <strong>Validity:</strong> <%= vc.validity %>
+            </div>
+          </div>
+
+          <div class="card__footer">
+            <span style="font-size: var(--text-xs); color: var(--color-success); font-weight: 600;">
+              ● Instant Issuance
+            </span>
+            <button
+              type="button"
+              class="btn btn--sm btn--primary"
+              data-enquiry-trigger
+              data-type="voucher"
+              data-title="<%= vc.title %>"
+              data-brand="<%= vc.brand %>"
+              data-denominations='<%- JSON.stringify(vc.denominations) %>'>
+              Order Voucher &rarr;
+            </button>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- Bulk & Corporate Orders Banner -->
+<section style="padding: var(--space-12) 0 var(--space-16) 0; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-surface) 100%); border-top: 1px solid var(--color-border-subtle);">
+  <div class="container">
+    <div class="card reveal" style="max-width: 800px; margin: 0 auto; padding: var(--space-8); text-align: center; border: 1px solid var(--color-border-card); box-shadow: var(--shadow-md);">
+      <span class="badge badge--accent" style="margin-bottom: var(--space-2);">Corporate &amp; Festive Gifting</span>
+      <h2 style="margin-bottom: var(--space-3);">Bulk Gifting for Businesses &amp; Organizations</h2>
+      <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto var(--space-6) auto; font-size: var(--text-sm);">
+        Looking for festive Diwali bonuses, client appreciation vouchers, or employee reward programs? Balaji Mobile provides bulk voucher procurement with custom denominations and GST invoicing.
+      </p>
+
+      <button
+        type="button"
+        class="btn btn--primary btn--lg"
+        data-enquiry-trigger
+        data-type="voucher"
+        data-title="Corporate Bulk Gifting Order"
+        data-brand="Multi-Brand Corporate">
+        Submit Corporate Bulk Enquiry &rarr;
+      </button>
+    </div>
+  </div>
+</section>

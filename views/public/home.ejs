@@ -1,109 +1,286 @@
-<!-- Balaji Mobile: Home Page Shell (Phase 1 Baseline) -->
-<section class="hero-shell" style="padding: var(--space-16) 0 var(--space-12) 0; background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg) 100%); border-bottom: 1px solid var(--color-border-subtle);">
+<!-- Balaji Mobile: Home Page (Phase 2 Rich Experience) -->
+
+<!-- Hero Section -->
+<section class="hero-section" style="padding: var(--space-16) 0 var(--space-12) 0; background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%); border-bottom: 1px solid var(--color-border-subtle); position: relative; overflow: hidden;">
   <div class="container">
-    <div class="hero-shell__content reveal" style="max-width: 800px; margin: 0 auto; text-align: center;">
-      <span class="badge badge--accent" style="margin-bottom: var(--space-4);">
-        Official Store · Maur Mandi
-      </span>
+    <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-8); align-items: center;" class="hero-grid">
+      <div class="reveal">
+        <div style="display: inline-flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-4);">
+          <span class="badge badge--accent">Authorised Multi-Brand Store</span>
+          <span class="badge badge--success">Maur Mandi, Punjab</span>
+        </div>
 
-      <h1 style="margin-bottom: var(--space-4); letter-spacing: -0.03em;">
-        <%= business.brandName %>
-      </h1>
+        <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-4); letter-spacing: -0.03em; line-height: 1.15;">
+          All Kinds of New Mobile Handsets &amp; Digital Services
+        </h1>
 
-      <% if (hasValue(business.dealsIn)) { %>
-        <p style="font-size: var(--text-xl); color: var(--color-text-muted); line-height: var(--leading-relaxed); margin-bottom: var(--space-8);">
-          <%= business.dealsIn.join(' · ') %>
+        <p style="font-size: var(--text-lg); color: var(--color-text-muted); line-height: var(--leading-relaxed); margin-bottom: var(--space-6); max-width: 620px;">
+          Explore the newest 5G smartphones from Apple, Samsung, OnePlus, Vivo, Oppo, and Realme. We provide instant screen glass replacement, fancy covers, utility bill payments, and digital brand vouchers under one roof.
         </p>
-      <% } %>
 
-      <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
-        <a href="/mobile" class="btn btn--primary btn--lg">
-          Explore Mobile Catalog
-        </a>
-        <a href="/retailer/login" class="btn btn--secondary btn--lg">
-          Retailer Portal
-        </a>
+        <div style="display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; margin-bottom: var(--space-8);">
+          <a href="/mobile" class="btn btn--primary btn--lg">
+            Browse Handset Catalog &rarr;
+          </a>
+          <a href="/utilities" class="btn btn--secondary btn--lg">
+            Pay Utility Bills
+          </a>
+          <% if (hasValue(business.phone.tel)) { %>
+            <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--ghost btn--lg">
+              📞 <%= business.phone.display %>
+            </a>
+          <% } %>
+        </div>
+
+        <!-- Trust Badges Strip -->
+        <div style="display: flex; gap: var(--space-6); flex-wrap: wrap; border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-6);">
+          <div style="display: flex; align-items: center; gap: var(--space-2);">
+            <span style="color: var(--color-accent); font-weight: 700; font-size: 20px;">✓</span>
+            <span style="font-size: var(--text-xs); color: var(--color-text-strong); font-weight: 600;">100% Genuine Handsets</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-2);">
+            <span style="color: var(--color-accent); font-weight: 700; font-size: 20px;">✓</span>
+            <span style="font-size: var(--text-xs); color: var(--color-text-strong); font-weight: 600;">Precision Glass Fitment</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-2);">
+            <span style="color: var(--color-accent); font-weight: 700; font-size: 20px;">✓</span>
+            <span style="font-size: var(--text-xs); color: var(--color-text-strong); font-weight: 600;">Instant Bill Receipts</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Three Core Pillars Section -->
-<section style="padding: var(--space-16) 0;">
+<!-- Store Specialties Strip -->
+<section style="padding: var(--space-8) 0; background-color: var(--color-brand); color: #FFFFFF;">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6);">
+      <div style="display: flex; align-items: center; gap: var(--space-3);">
+        <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: rgba(56, 189, 248, 0.15); color: var(--color-accent-glow); display: flex; align-items: center; justify-content: center; font-size: 22px;" aria-hidden="true">📱</div>
+        <div>
+          <strong style="display: block; font-size: var(--text-sm); color: #FFFFFF;">New 5G Handsets</strong>
+          <span style="font-size: var(--text-xs); color: #94A3B8;">Apple, Samsung, OnePlus &amp; more</span>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: var(--space-3);">
+        <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.15); color: #34D399; display: flex; align-items: center; justify-content: center; font-size: 22px;" aria-hidden="true">🛡️</div>
+        <div>
+          <strong style="display: block; font-size: var(--text-sm); color: #FFFFFF;">Mobile Glass &amp; Protection</strong>
+          <span style="font-size: var(--text-xs); color: #94A3B8;">Screen replacement &amp; 9H UV tempered</span>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: var(--space-3);">
+        <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: rgba(245, 158, 11, 0.15); color: #FBBF24; display: flex; align-items: center; justify-content: center; font-size: 22px;" aria-hidden="true">✨</div>
+        <div>
+          <strong style="display: block; font-size: var(--text-sm); color: #FFFFFF;">Fancy Covers &amp; Accs</strong>
+          <span style="font-size: var(--text-xs); color: #94A3B8;">Fast chargers, cases &amp; premium audio</span>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: var(--space-3);">
+        <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: rgba(37, 99, 235, 0.15); color: #60A5FA; display: flex; align-items: center; justify-content: center; font-size: 22px;" aria-hidden="true">⚡</div>
+        <div>
+          <strong style="display: block; font-size: var(--text-sm); color: #FFFFFF;">Utility Bill Clearance</strong>
+          <span style="font-size: var(--text-xs); color: #94A3B8;">Electricity, Gas, Recharges &amp; DTH</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 1: Featured Mobile Handsets -->
+<section style="padding: var(--space-16) 0 var(--space-12) 0;">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--space-8); flex-wrap: wrap; gap: var(--space-4);" class="reveal">
+      <div>
+        <span class="badge badge--accent" style="margin-bottom: var(--space-2);">Smartphones</span>
+        <h2>Featured 5G Smartphones</h2>
+        <p style="color: var(--color-text-muted); margin: 0;">Genuine store warranty with on-the-spot setup &amp; data transfer assistance.</p>
+      </div>
+      <a href="/mobile" class="btn btn--secondary">
+        View All <%= totalPhonesCount %> Handsets &rarr;
+      </a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-6);">
+      <% featuredPhones.forEach(function(phone, idx) { %>
+        <div class="card card--hoverable reveal reveal--delay-<%= (idx % 4) + 1 %>">
+          <div class="card__header">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3);">
+              <span class="badge badge--neutral"><%= phone.brand %></span>
+              <span class="badge badge--accent"><%= phone.badge %></span>
+            </div>
+            <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-1);"><%= phone.model %></h3>
+            <p style="color: var(--color-accent); font-weight: 700; font-size: var(--text-lg); margin: 0;">
+              <%= phone.priceDisplay %>
+            </p>
+          </div>
+
+          <div class="card__body">
+            <ul style="display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: var(--space-4);">
+              <li><strong>Display:</strong> <%= phone.specs.display %></li>
+              <li><strong>Camera:</strong> <%= phone.specs.camera %></li>
+              <li><strong>Processor:</strong> <%= phone.specs.processor %></li>
+              <li><strong>Battery:</strong> <%= phone.specs.battery %></li>
+            </ul>
+          </div>
+
+          <div class="card__footer">
+            <span style="font-size: var(--text-xs); color: var(--color-success); font-weight: 600;">In Stock (Maur Mandi)</span>
+            <button
+              type="button"
+              class="btn btn--sm btn--primary"
+              data-enquiry-trigger
+              data-type="mobile"
+              data-title="<%= phone.model %>"
+              data-brand="<%= phone.brand %>"
+              data-variants='<%- JSON.stringify(phone.variants) %>'
+              data-colors='<%- JSON.stringify(phone.colors) %>'>
+              Book Handset &rarr;
+            </button>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Utility Bill Settlement -->
+<section style="padding: var(--space-16) 0; background-color: var(--color-bg); border-top: 1px solid var(--color-border-subtle); border-bottom: 1px solid var(--color-border-subtle);">
   <div class="container">
     <div class="section-heading reveal">
-      <span class="section-heading__eyebrow">Our Core Services</span>
-      <h2 class="section-heading__title">Everything You Need Under One Roof</h2>
+      <span class="section-heading__eyebrow">FinTech &amp; Recharges</span>
+      <h2 class="section-heading__title">Fast, Reliable Utility Settlements</h2>
       <p class="section-heading__lead">
-        From the newest smartphones and protective glass to fast utility settlements and digital vouchers.
+        Avoid late fees and queue lines. Pay all your household and business utility bills at our Maur Mandi counter or via our partner network.
       </p>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8);">
-      <!-- Pillar 1: Mobile Handsets -->
-      <div class="card card--hoverable reveal reveal--delay-1">
-        <div class="card__header">
-          <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(37, 99, 235, 0.1); color: var(--color-accent); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: var(--space-3);" aria-hidden="true">
-            📱
-          </div>
-          <span class="badge badge--accent" style="margin-bottom: var(--space-2);">All Major Brands</span>
-          <h3>Mobile Phones &amp; Accessories</h3>
-        </div>
-        <div class="card__body">
-          <p style="color: var(--color-text-muted);">
-            All kinds of new mobile handsets across Apple, Samsung, OnePlus, Vivo, Oppo, Realme, and Xiaomi. Screen replacement glass and fancy covers.
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-6);">
+      <% services.forEach(function(svc, idx) { %>
+        <div class="card card--hoverable reveal reveal--delay-<%= (idx % 3) + 1 %>">
+          <div style="font-size: 32px; margin-bottom: var(--space-3);" aria-hidden="true"><%= svc.icon %></div>
+          <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-2);"><%= svc.title %></h3>
+          <p style="font-size: var(--text-xs); color: var(--color-text-muted); flex: 1 1 auto; margin-bottom: var(--space-4);">
+            <%= svc.description %>
           </p>
+          <div style="border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-3); display: flex; justify-content: space-between; align-items: center;">
+            <span class="badge badge--neutral"><%= svc.badge %></span>
+            <button
+              type="button"
+              class="btn btn--sm btn--secondary"
+              data-enquiry-trigger
+              data-type="utility"
+              data-title="<%= svc.title %>"
+              data-brand="<%= svc.popularBillers[0] %>">
+              Enquire &rarr;
+            </button>
+          </div>
         </div>
-        <div class="card__footer">
-          <span style="font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 500;">Phase 2 Catalog</span>
-          <a href="/mobile" class="btn btn--sm btn--primary">
-            View Phones &rarr;
-          </a>
+      <% }); %>
+    </div>
+
+    <div style="text-align: center; margin-top: var(--space-10);">
+      <a href="/utilities" class="btn btn--primary">
+        Explore All Utility Bill Services &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Brand Gift Cards Showcase -->
+<section style="padding: var(--space-16) 0;">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--space-8); flex-wrap: wrap; gap: var(--space-4);" class="reveal">
+      <div>
+        <span class="badge badge--neutral" style="margin-bottom: var(--space-2);">Digital Gifting</span>
+        <h2>Instant Brand Vouchers</h2>
+        <p style="color: var(--color-text-muted); margin: 0;">Perfect for festive gifting, employee rewards, and online shopping.</p>
+      </div>
+      <a href="/gift-cards" class="btn btn--secondary">
+        Browse All Gift Cards &rarr;
+      </a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-6);">
+      <% vouchers.forEach(function(vc, idx) { %>
+        <div class="card card--hoverable reveal reveal--delay-<%= (idx % 4) + 1 %>">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3);">
+            <strong style="color: var(--color-brand); font-size: var(--text-sm);"><%= vc.brand %></strong>
+            <span class="badge badge--accent"><%= vc.category %></span>
+          </div>
+          <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-2);"><%= vc.title %></h3>
+          <p style="font-size: var(--text-xs); color: var(--color-text-muted); flex: 1 1 auto; margin-bottom: var(--space-4);">
+            <%= vc.description %>
+          </p>
+          <div style="display: flex; gap: var(--space-1); flex-wrap: wrap; margin-bottom: var(--space-4);">
+            <% vc.denominations.slice(0, 4).forEach(function(d) { %>
+              <span style="font-size: 11px; padding: 2px 6px; background: var(--color-surface-hover); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); font-weight: 600;">₹<%= d %></span>
+            <% }); %>
+          </div>
+          <div class="card__footer" style="margin-top: 0; padding-top: var(--space-3);">
+            <span style="font-size: var(--text-xs); color: var(--color-text-muted);"><%= vc.validity %></span>
+            <button
+              type="button"
+              class="btn btn--sm btn--primary"
+              data-enquiry-trigger
+              data-type="voucher"
+              data-title="<%= vc.title %>"
+              data-brand="<%= vc.brand %>"
+              data-denominations='<%- JSON.stringify(vc.denominations) %>'>
+              Order &rarr;
+            </button>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Store Visit & Trust Signals -->
+<section style="padding: var(--space-16) 0; background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 100%); border-top: 1px solid var(--color-border-subtle);">
+  <div class="container">
+    <div class="card reveal" style="max-width: 900px; margin: 0 auto; padding: var(--space-10) var(--space-8); border: 1px solid var(--color-border-card); box-shadow: var(--shadow-lg);">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto var(--space-8) auto;">
+        <span class="badge badge--accent" style="margin-bottom: var(--space-2);">Visit Our Showroom</span>
+        <h2>Why Customers in Maur Mandi Trust Balaji Mobile</h2>
+        <p style="color: var(--color-text-muted);">
+          Serving the community with genuine products, honest advice, and friendly after-sales support.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6); margin-bottom: var(--space-8);">
+        <div style="padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border-subtle);">
+          <div style="font-size: 24px; margin-bottom: var(--space-2);" aria-hidden="true">🤝</div>
+          <strong style="display: block; margin-bottom: var(--space-1);">Honest Guidance</strong>
+          <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin: 0;">We help you pick the right smartphone matching your exact budget and camera/battery priorities.</p>
+        </div>
+
+        <div style="padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border-subtle);">
+          <div style="font-size: 24px; margin-bottom: var(--space-2);" aria-hidden="true">📲</div>
+          <strong style="display: block; margin-bottom: var(--space-1);">Free Data Transfer</strong>
+          <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin: 0;">Buying a new phone? Our team safely moves all your contacts, photos, and WhatsApp chats for free.</p>
+        </div>
+
+        <div style="padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border-subtle);">
+          <div style="font-size: 24px; margin-bottom: var(--space-2);" aria-hidden="true">📍</div>
+          <strong style="display: block; margin-bottom: var(--space-1);">Convenient Location</strong>
+          <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin: 0;">Located at Bus Stand Road, Near Darshan Diary in Maur Mandi (BTI) with easy vehicle parking.</p>
         </div>
       </div>
 
-      <!-- Pillar 2: Utility Payments -->
-      <div class="card card--hoverable reveal reveal--delay-2">
-        <div class="card__header">
-          <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.1); color: var(--color-success); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: var(--space-3);" aria-hidden="true">
-            ⚡
-          </div>
-          <span class="badge badge--success" style="margin-bottom: var(--space-2);">Instant Recharges</span>
-          <h3>Utility Bill Payments</h3>
-        </div>
-        <div class="card__body">
-          <p style="color: var(--color-text-muted);">
-            Seamless bill payments for electricity, piped gas, water, insurance premiums, mobile recharges, and DTH subscriptions with instant receipt generation.
-          </p>
-        </div>
-        <div class="card__footer">
-          <span style="font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 500;">Coming Soon</span>
-          <a href="/utilities" class="btn btn--sm btn--secondary">
-            View Services &rarr;
+      <div style="display: flex; justify-content: center; gap: var(--space-4); flex-wrap: wrap;">
+        <a href="/contact" class="btn btn--primary">
+          Get Store Directions &rarr;
+        </a>
+        <% if (hasValue(business.phone.tel)) { %>
+          <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--secondary">
+            Call Showroom: <%= business.phone.display %>
           </a>
-        </div>
-      </div>
-
-      <!-- Pillar 3: Gift Cards -->
-      <div class="card card--hoverable reveal reveal--delay-3">
-        <div class="card__header">
-          <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(56, 189, 248, 0.1); color: #0284C7; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: var(--space-3);" aria-hidden="true">
-            🎁
-          </div>
-          <span class="badge badge--neutral" style="margin-bottom: var(--space-2);">Brand Vouchers</span>
-          <h3>Gift Cards &amp; Vouchers</h3>
-        </div>
-        <div class="card__body">
-          <p style="color: var(--color-text-muted);">
-            Instant brand vouchers and digital gift cards for Amazon, Flipkart, Croma, Swiggy, and lifestyle brands with retail and corporate bulk order support.
-          </p>
-        </div>
-        <div class="card__footer">
-          <span style="font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 500;">Coming Soon</span>
-          <a href="/gift-cards" class="btn btn--sm btn--secondary">
-            View Vouchers &rarr;
-          </a>
-        </div>
+        <% } %>
       </div>
     </div>
   </div>

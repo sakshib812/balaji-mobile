@@ -8,6 +8,26 @@ const express = require('express');
 const expressLayouts = require('express-ejs-layouts');
 const helmet = require('helmet');
 const businessConfig = require('../data/business.json');
+const phonesData = require('../data/phones.json');
+const servicesData = require('../data/services.json');
+const vouchersData = require('../data/vouchers.json');
+
+// In-Memory Lead Store with sequential reference counter for Phase 2
+const enquiriesStore = [];
+let nextRefSequence = 1001;
+
+function generateReference(type) {
+  const prefixMap = {
+    mobile: 'BM-MOB',
+    utility: 'BM-UTL',
+    voucher: 'BM-GC',
+    general: 'BM-GEN'
+  };
+  const prefix = prefixMap[type] || 'BM-REQ';
+  const ref = `${prefix}-${nextRefSequence}`;
+  nextRefSequence++;
+  return ref;
+}
 
 const app = express();
 
@@ -84,32 +104,106 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Home Page Shell
+// Home Page
 app.get('/', (req, res) => {
   res.render('public/home', {
-    pageTitle: `${businessConfig.brandName} | Official Retail & Utility Services`,
-    metaDescription: 'Authorised retail store for new mobile phones, screen glass, premium mobile accessories, utility bill payments, and brand gift vouchers in Maur Mandi.'
+    pageTitle: `${businessConfig.brandName} | Handsets, Screen Glass, Utilities & Gifting`,
+    metaDescription: 'Authorised retail store for new 5G smartphones, screen replacement glass, fancy phone covers, utility bill payments, and digital brand gift cards in Maur Mandi.',
+    featuredPhones: phonesData.slice(0, 4),
+    totalPhonesCount: phonesData.length,
+    services: servicesData.slice(0, 6),
+    vouchers: vouchersData.slice(0, 4)
   });
 });
 
-// Placeholder / Coming Soon Routes (Prevents 404 from nav & quick links)
-const comingSoonPages = {
-  '/mobile': {
-    title: 'Mobile Phones (All Brands)',
-    description: 'Explore the latest 5G smartphones across Apple, Samsung, OnePlus, Vivo, Oppo, Realme, and Xiaomi. Catalog launching soon.'
-  },
-  '/utilities': {
-    title: 'Utility Bill Payment Services',
-    description: 'Electricity, water, gas bills, mobile recharge, and DTH settlements. Service desk opening soon.'
-  },
-  '/gift-cards': {
-    title: 'Gift Cards & Brand Vouchers',
-    description: 'Instant digital vouchers for Amazon, Flipkart, Croma, and lifestyle brands. Catalogue launching soon.'
-  },
-  '/contact': {
-    title: 'Contact Us',
-    description: 'Reach Balaji Mobile customer care, check store location, and request a callback.'
-  },
+// Mobile Catalog Page (/mobile)
+app.get('/mobile', (req, res) => {
+  const brands = ['All', ...new Set(phonesData.map(p => p.brand))];
+  res.render('public/mobile', {
+    pageTitle: `Mobile Phones (All Brands) | ${businessConfig.brandName}`,
+    metaDescription: 'Explore the latest 5G smartphones across Apple, Samsung, OnePlus, Vivo, Oppo, Realme, and Xiaomi at Balaji Mobile, Maur Mandi.',
+    phones: phonesData,
+    brands
+  });
+});
+
+// Utility Bill Services Page (/utilities)
+app.get('/utilities', (req, res) => {
+  res.render('public/utilities', {
+    pageTitle: `Utility Bill Payment Services | ${businessConfig.brandName}`,
+    metaDescription: 'Instant electricity, water, piped gas, mobile recharge, and DTH bill payment settlements with official receipts at Balaji Mobile.',
+    services: servicesData
+  });
+});
+
+// Gift Cards & Vouchers Page (/gift-cards)
+app.get('/gift-cards', (req, res) => {
+  const categories = ['All', 'E-Commerce', 'Food & Dining', 'Electronics & Retail', 'Fashion', 'Entertainment'];
+  res.render('public/gift-cards', {
+    pageTitle: `Gift Cards & Brand Vouchers | ${businessConfig.brandName}`,
+    metaDescription: 'Digital vouchers and gift cards for Amazon, Flipkart, Croma, Zomato, Swiggy, and Myntra. Retail and corporate orders available.',
+    vouchers: vouchersData,
+    categories
+  });
+});
+
+// Contact Page (/contact)
+app.get('/contact', (req, res) => {
+  res.render('public/contact', {
+    pageTitle: `Contact Store & Customer Desk | ${businessConfig.brandName}`,
+    metaDescription: 'Visit Balaji Mobile at Bus Stand Road, Near Darshan Diary, Maur Mandi. Call 94170-24178 for handset bookings and inquiries.'
+  });
+});
+
+// Unified Enquiry API Endpoint (POST /api/enquiries)
+app.post('/api/enquiries', (req, res) => {
+  const { customerName, customerPhone, type = 'general' } = req.body;
+
+  if (!customerName || customerName.trim().length < 2) {
+    return res.status(400).json({ success: false, message: 'Please provide a valid full name.' });
+  }
+
+  const phoneClean = (customerPhone || '').replace(/\D/g, '');
+  if (phoneClean.length !== 10) {
+    return res.status(400).json({ success: false, message: 'Please provide a valid 10-digit mobile number.' });
+  }
+
+  const reference = generateReference(type);
+  const enquiryRecord = {
+    id: enquiriesStore.length + 1,
+    reference,
+    type,
+    customerName: customerName.trim(),
+    customerPhone: phoneClean,
+    itemTitle: req.body.itemTitle || '',
+    brand: req.body.brand || '',
+    variant: req.body.variant || '',
+    color: req.body.color || '',
+    deliveryPreference: req.body.deliveryPreference || 'store_pickup',
+    consumerNumber: req.body.consumerNumber || '',
+    denomination: req.body.denomination || '',
+    quantity: req.body.quantity || 1,
+    message: req.body.message || '',
+    status: 'new',
+    createdAt: new Date().toISOString()
+  };
+
+  enquiriesStore.push(enquiryRecord);
+  console.log(`[Enquiry Logged] ${reference} - ${customerName} (${phoneClean}) - Type: ${type}`);
+
+  return res.status(201).json({
+    success: true,
+    reference,
+    message: 'Your enquiry has been received. Our team will contact you shortly.',
+    data: {
+      reference,
+      status: 'new'
+    }
+  });
+});
+
+// Placeholder Pages (Policy & B2B Portal)
+const placeholderPages = {
   '/privacy-policy': {
     title: 'Privacy Policy',
     description: 'Our customer data protection and privacy terms are being finalized.'
@@ -128,7 +222,7 @@ const comingSoonPages = {
   }
 };
 
-Object.entries(comingSoonPages).forEach(([routePath, info]) => {
+Object.entries(placeholderPages).forEach(([routePath, info]) => {
   app.get(routePath, (req, res) => {
     res.render('public/coming-soon', {
       pageTitle: `${info.title} | ${businessConfig.brandName}`,
