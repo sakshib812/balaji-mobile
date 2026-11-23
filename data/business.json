@@ -1,0 +1,32 @@
+{
+  "brandName": "Balaji Mobile",
+  "legalName": "M/s. Shri Bala Ji Mobile",
+  "tagline": "",
+  "phone": {
+    "display": "94170-24178",
+    "international": "+91 94170 24178",
+    "tel": "+919417024178",
+    "whatsapp": ""
+  },
+  "email": "",
+  "address": {
+    "line1": "Bus Stand Road",
+    "line2": "Near Darshan Diary",
+    "area": "Maur Mandi (BTI)",
+    "city": "",
+    "state": "",
+    "postalCode": ""
+  },
+  "hours": "",
+  "dealsIn": [
+    "New mobile handsets",
+    "Mobile glass",
+    "Fancy covers",
+    "Accessories"
+  ],
+  "legal": {
+    "gst": "",
+    "registration": ""
+  },
+  "social": {}
+}
