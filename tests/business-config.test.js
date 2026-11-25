@@ -7,8 +7,8 @@ const assert = require('node:assert/strict');
 const business = require('../data/business.json');
 
 test('business.json contains confirmed business details from card', () => {
-  assert.equal(business.brandName, 'Balaji Mobile');
-  assert.equal(business.legalName, 'M/s. Shri Bala Ji Mobile');
+  assert.equal(business.brandName, 'श्री Bala Ji Mobile');
+  assert.equal(business.legalName, 'M/s. श्री Bala Ji Mobile');
   assert.equal(business.phone.display, '94170-24178');
   assert.equal(business.phone.international, '+91 94170 24178');
   assert.equal(business.phone.tel, '+919417024178');

@@ -6,33 +6,30 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const expressLayouts = require('express-ejs-layouts');
-const session = require('express-session');
 const helmet = require('helmet');
 const businessConfig = require('../data/business.json');
 const phonesData = require('../data/phones.json');
 const servicesData = require('../data/services.json');
 const vouchersData = require('../data/vouchers.json');
-const dbLayer = require('../db/database');
+const giftCardsData = require('../data/giftCards');
+const mobileBrandsData = require('../data/mobileBrands.json');
 const emailService = require('./services/email.service');
-const adminRoutes = require('./routes/admin.routes');
-const portalRoutes = require('./routes/portal.routes');
-const giftcardRoutes = require('./routes/giftcard.routes');
 
 const app = express();
 
-// Session Configuration for Admin & Portals
-app.use(
-  session({
-    secret: process.env.SESSION_SECRET || 'balaji-mobile-secure-session-key-2026',
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 8 * 60 * 60 * 1000 // 8 hours
-    }
-  })
-);
+// In-Memory Enquiry Reference Generator (BM-[TYPE]-[YEAR]-[NNNN])
+let enquiryCounter = 1001;
+function generateReference(type) {
+  const prefixMap = {
+    mobile: 'BM-MOB',
+    utility: 'BM-UTL',
+    voucher: 'BM-GC',
+    general: 'BM-GEN'
+  };
+  const prefix = prefixMap[type] || 'BM-REQ';
+  const year = new Date().getFullYear();
+  return `${prefix}-${year}-${enquiryCounter++}`;
+}
 
 // Security Headers via Helmet
 app.use(
@@ -58,6 +55,17 @@ app.set('views', path.join(__dirname, '..', 'views'));
 app.set('view engine', 'ejs');
 app.use(expressLayouts);
 app.set('layout', 'layouts/base');
+
+// Prevent browser and proxy caching on dynamic HTML pages to ensure instantaneous UI updates
+app.use((req, res, next) => {
+  if (req.method === 'GET' && !req.path.match(/\.(css|js|svg|png|jpg|jpeg|webp|ico|mp4|webm|woff2?|ttf|csv)$/i)) {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    res.setHeader('Surrogate-Control', 'no-store');
+  }
+  next();
+});
 
 // Static File Serving
 app.use(express.static(path.join(__dirname, '..', 'public')));
@@ -103,7 +111,7 @@ app.get('/api/health', (req, res) => {
     status: 'ok',
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
-    service: 'Balaji Mobile Core'
+    service: 'श्री Bala Ji Mobile Core'
   });
 });
 
@@ -114,19 +122,46 @@ app.get('/', (req, res) => {
     metaDescription: 'Authorised retail store for new 5G smartphones, screen replacement glass, fancy phone covers, utility bill payments, and digital brand gift cards in Maur Mandi.',
     featuredPhones: phonesData.slice(0, 4),
     totalPhonesCount: phonesData.length,
-    services: servicesData.slice(0, 6),
-    vouchers: vouchersData.slice(0, 4)
+    services: servicesData,
+    vouchers: vouchersData.slice(0, 4),
+    mobileBrands: mobileBrandsData
   });
 });
 
 // Mobile Catalog Page (/mobile)
 app.get('/mobile', (req, res) => {
-  const brands = ['All', ...new Set(phonesData.map(p => p.brand))];
+  const brandList = ['Apple', 'Samsung', 'OnePlus', 'Vivo', 'Realme', 'Xiaomi', 'Oppo'];
+  const brands = ['All', ...brandList.filter(b => phonesData.some(p => p.brand === b))];
+
+  // Group handsets by brand so each category's models are cleanly grouped together
+  const groupedPhones = [...phonesData].sort((a, b) => {
+    const idxA = brandList.indexOf(a.brand);
+    const idxB = brandList.indexOf(b.brand);
+    if (idxA !== -1 && idxB !== -1) {
+      if (idxA !== idxB) return idxA - idxB;
+      return a.model.localeCompare(b.model);
+    }
+    return a.brand.localeCompare(b.brand);
+  });
+
   res.render('public/mobile', {
     pageTitle: `Mobile Phones (All Brands) | ${businessConfig.brandName}`,
-    metaDescription: 'Explore the latest 5G smartphones across Apple, Samsung, OnePlus, Vivo, Oppo, Realme, and Xiaomi at Balaji Mobile, Maur Mandi.',
-    phones: phonesData,
+    metaDescription: 'Explore the latest 5G smartphones across Apple, Samsung, OnePlus, Vivo, Oppo, Realme, and Xiaomi at श्री Bala Ji Mobile, Maur Mandi.',
+    phones: groupedPhones,
     brands
+  });
+});
+
+// Dedicated B2B Product Enquiry Page (/enquiry)
+app.get('/enquiry', (req, res) => {
+  const { id, type = 'mobile' } = req.query;
+  const selectedPhone = id ? phonesData.find(p => p.id === id || p.slug === id) : null;
+  res.render('public/enquiry', {
+    pageTitle: `B2B Product Enquiry | ${businessConfig.brandName}`,
+    metaDescription: 'Direct B2B wholesale and retail enquiry for 5G smartphones, utility payments, and gift cards at श्री Bala Ji Mobile, Maur Mandi.',
+    phones: phonesData,
+    selectedPhone,
+    initialType: type
   });
 });
 
@@ -134,19 +169,65 @@ app.get('/mobile', (req, res) => {
 app.get('/utilities', (req, res) => {
   res.render('public/utilities', {
     pageTitle: `Utility Bill Payment Services | ${businessConfig.brandName}`,
-    metaDescription: 'Instant electricity, water, piped gas, mobile recharge, and DTH bill payment settlements with official receipts at Balaji Mobile.',
+    metaDescription: 'Instant electricity, water, piped gas, mobile recharge, and DTH bill payment settlements with official receipts at श्री Bala Ji Mobile.',
     services: servicesData
   });
 });
 
-// Gift Cards & Vouchers Page (/gift-cards)
+// Services Section Anchor Alias (/services -> /#services)
+app.get('/services', (req, res) => {
+  res.redirect('/#services');
+});
+
+// Brands Section Anchor Alias (/brands -> /#brands)
+app.get('/brands', (req, res) => {
+  res.redirect('/#brands');
+});
+
+app.get('/faq', (req, res) => {
+  res.redirect('/#faq');
+});
+
+// Gift Cards & Vouchers Catalog Page (/gift-cards)
 app.get('/gift-cards', (req, res) => {
-  const categories = ['All', 'E-Commerce', 'Food & Dining', 'Electronics & Retail', 'Fashion', 'Entertainment'];
+  const { category = 'all' } = req.query;
   res.render('public/gift-cards', {
     pageTitle: `Gift Cards & Brand Vouchers | ${businessConfig.brandName}`,
     metaDescription: 'Digital vouchers and gift cards for Amazon, Flipkart, Croma, Zomato, Swiggy, and Myntra. Retail and corporate orders available.',
+    giftCards: giftCardsData,
     vouchers: vouchersData,
-    categories
+    categories: giftCardsData.categories,
+    activeCategory: category
+  });
+});
+
+// Gift Card Detail Page (/gift-cards/:slug)
+app.get('/gift-cards/:slug', (req, res) => {
+  const { slug } = req.params;
+  const cleanSlug = String(slug || '').toLowerCase();
+  let matchedCard = giftCardsData.find(c => c.slug === cleanSlug || c.id === cleanSlug);
+  if (!matchedCard && cleanSlug === 'amazon') {
+    matchedCard = giftCardsData.find(c => c.slug === 'amazon-pay-gift-card');
+  }
+  if (!matchedCard) {
+    matchedCard = giftCardsData.find(c => c.slug.toLowerCase().includes(cleanSlug) || cleanSlug.includes(c.slug.toLowerCase()));
+  }
+
+  if (!matchedCard) {
+    return res.status(404).render('public/404', {
+      pageTitle: `Gift Card Not Found | ${businessConfig.brandName}`,
+      metaDescription: 'The requested brand gift card could not be found.',
+      routePath: req.path
+    });
+  }
+
+  const moreCards = giftCardsData.filter(c => c.slug !== matchedCard.slug && c.categorySlug === matchedCard.categorySlug).slice(0, 6);
+
+  res.render('public/gift-card-detail', {
+    pageTitle: `${matchedCard.name} Gift Card | ${businessConfig.brandName}`,
+    metaDescription: `Buy ${matchedCard.name} digital gift card and brand vouchers with instant electronic delivery at ${businessConfig.brandName}.`,
+    giftCard: matchedCard,
+    moreCards
   });
 });
 
@@ -154,11 +235,11 @@ app.get('/gift-cards', (req, res) => {
 app.get('/contact', (req, res) => {
   res.render('public/contact', {
     pageTitle: `Contact Store & Customer Desk | ${businessConfig.brandName}`,
-    metaDescription: 'Visit Balaji Mobile at Bus Stand Road, Near Darshan Diary, Maur Mandi. Call 94170-24178 for handset bookings and inquiries.'
+    metaDescription: 'Visit श्री Bala Ji Mobile at Bus Stand Road, Near Darshan Diary, Maur Mandi. Call 94170-24178 for handset bookings and inquiries.'
   });
 });
 
-// Unified Enquiry API Endpoint (POST /api/enquiries) - Connected to SQLite & Email Pipeline
+// Unified Enquiry API Endpoint (POST /api/enquiries) - In-Memory & Email/Google Sheet Pipeline
 app.post('/api/enquiries', async (req, res) => {
   const { customerName, customerPhone, type = 'general' } = req.body;
 
@@ -172,52 +253,60 @@ app.post('/api/enquiries', async (req, res) => {
   }
 
   try {
-    // 1. Persist lead in SQLite database
-    const saved = dbLayer.createEnquiry({
-      ...req.body,
-      customerName: customerName.trim(),
-      customerPhone: phoneClean,
-      type
-    });
+    const reference = generateReference(type);
+    const now = new Date().toISOString();
 
-    console.log(`[DB Lead Created] Reference: ${saved.reference} - ${saved.customer_name} (${saved.customer_phone})`);
+    const enquiryData = {
+      reference,
+      type,
+      status: 'new',
+      priority: req.body.priority || 'normal',
+      customer_name: customerName.trim(),
+      customer_phone: phoneClean,
+      email: req.body.customerEmail || req.body.email || '',
+      business_name: req.body.businessName || '',
+      delivery_preference: req.body.deliveryPreference || 'store_pickup',
+      mobile_brand: req.body.brand || req.body.mobile_brand || '',
+      mobile_model: req.body.itemTitle || req.body.mobile_model || '',
+      mobile_variant: req.body.variant || req.body.mobile_variant || '',
+      mobile_color: req.body.color || req.body.mobile_color || '',
+      mobile_quantity: parseInt(req.body.quantity || req.body.mobile_quantity || 1, 10),
+      utility_service: req.body.serviceTitle || req.body.utility_service || '',
+      utility_biller: req.body.billerName || req.body.utility_biller || '',
+      utility_consumer_number: req.body.consumerNumber || req.body.utility_consumer_number || '',
+      gift_card_brand: req.body.voucherBrand || req.body.gift_card_brand || '',
+      gift_card_quantity: parseInt(req.body.quantity || req.body.gift_card_quantity || 1, 10),
+      gift_card_amount: req.body.denomination ? parseFloat(req.body.denomination) : (req.body.gift_card_amount ? parseFloat(req.body.gift_card_amount) : null),
+      message: req.body.message || req.body.notes || '',
+      source_page: req.body.sourcePage || req.headers.referer || '/',
+      created_at: now,
+      updated_at: now
+    };
 
-    // 2. Dispatch email notification (with fallback to ./outbox/{reference}.html)
-    emailService.dispatchEnquiryNotification(saved).then(result => {
-      dbLayer.updateEmailStatus(saved.reference, result.delivered ? 'sent' : 'failed');
-    }).catch(err => {
-      console.error('[Email Error]', err);
+    console.log(`[Lead Received] Reference: ${reference} - ${enquiryData.customer_name} (${enquiryData.customer_phone})`);
+
+    // Dispatch email notification and Google Apps Script / Sheet integration
+    emailService.dispatchEnquiryNotification(enquiryData).catch(err => {
+      console.error('[Notification Dispatch Error]', err);
     });
 
     return res.status(201).json({
       success: true,
-      reference: saved.reference,
+      reference,
       message: 'Your enquiry has been received. Our team will contact you shortly.',
       data: {
-        reference: saved.reference,
-        status: saved.status
+        reference,
+        status: enquiryData.status
       }
     });
   } catch (err) {
-    console.error('[Enquiry Save Error]', err);
+    console.error('[Enquiry Error]', err);
     return res.status(500).json({
       success: false,
       message: 'Failed to process enquiry. Please try again or call us directly.'
     });
   }
 });
-
-// Mount Protected Admin Back-Office Routes
-app.use('/admin', adminRoutes);
-
-// Mount Retailer & Merchant B2B Portal Routes
-app.use('/portal', portalRoutes);
-
-// Mount Gift Card Balance Software & Tools Routes
-app.use('/', giftcardRoutes);
-
-// Redirect /retailer/login to /portal/login
-app.get('/retailer/login', (req, res) => res.redirect('/portal/login'));
 
 // Policy & Legal Pages
 app.get('/privacy-policy', (req, res) => {
@@ -252,7 +341,7 @@ app.get('/dev/styleguide', (req, res) => {
   }
   res.render('dev/styleguide', {
     pageTitle: `Design System Styleguide (Direction A) | ${businessConfig.brandName}`,
-    metaDescription: 'Internal design system and component showcase for Balaji Mobile.'
+    metaDescription: 'Internal design system and component showcase for श्री Bala Ji Mobile.'
   });
 });
 

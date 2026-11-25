@@ -2,6 +2,8 @@
  * Balaji Mobile - Route & Navigation Verification Tests
  */
 
+process.env.NODE_ENV = 'test';
+
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
@@ -34,14 +36,14 @@ test('GET /api/health returns 200 OK and valid JSON', async () => {
   assert.equal(status, 200);
   const data = JSON.parse(text);
   assert.equal(data.status, 'ok');
-  assert.equal(data.service, 'Balaji Mobile Core');
+  assert.equal(data.service, 'श्री Bala Ji Mobile Core');
 });
 
 test('GET / renders home page with status 200 and Balaji Mobile branding', async () => {
   const { status, text, headers } = await fetchRoute('/');
   assert.equal(status, 200);
-  assert.ok(text.includes('Balaji Mobile'));
-  assert.ok(text.includes('M/s. Shri Bala Ji Mobile'));
+  assert.ok(text.includes('श्री Bala Ji Mobile'));
+  assert.ok(text.includes('M/s. श्री Bala Ji Mobile'));
   assert.ok(text.includes('94170-24178'));
   // Security Header check
   assert.equal(headers.get('x-content-type-options'), 'nosniff');
@@ -49,17 +51,20 @@ test('GET / renders home page with status 200 and Balaji Mobile branding', async
 
 test('Every navigation route returns 200 OK (no 404s)', async () => {
   const navRoutes = [
+    '/',
+    '/brands',
+    '/services',
     '/mobile',
     '/utilities',
     '/gift-cards',
-    '/tools/gift-card-balance',
-    '/contact'
+    '/contact',
+    '/faq'
   ];
 
   for (const route of navRoutes) {
     const { status, text } = await fetchRoute(route);
     assert.equal(status, 200, `Route ${route} returned status ${status}`);
-    assert.ok(text.includes('Balaji Mobile'), `Route ${route} missing brand title`);
+    assert.ok(text.includes('श्री Bala Ji Mobile'), `Route ${route} missing brand title`);
     assert.ok(!text.includes('404'), `Route ${route} rendered 404`);
   }
 });
@@ -68,14 +73,13 @@ test('Every footer policy & quick link returns 200 OK (no 404s)', async () => {
   const footerRoutes = [
     '/privacy-policy',
     '/refund-policy',
-    '/terms',
-    '/retailer/login'
+    '/terms'
   ];
 
   for (const route of footerRoutes) {
     const { status, text } = await fetchRoute(route);
     assert.equal(status, 200, `Route ${route} returned status ${status}`);
-    assert.ok(text.includes('Balaji Mobile'), `Route ${route} missing brand title`);
+    assert.ok(text.includes('श्री Bala Ji Mobile'), `Route ${route} missing brand title`);
     assert.ok(!text.includes('404'), `Route ${route} rendered 404`);
   }
 });
@@ -85,7 +89,7 @@ test('Non-existent route renders branded 404 page with status 404', async () => 
   assert.equal(status, 404);
   assert.ok(text.includes('404'));
   assert.ok(text.includes('Page Not Found'));
-  assert.ok(text.includes('Balaji Mobile'));
+  assert.ok(text.includes('श्री Bala Ji Mobile'));
 });
 
 test('GET /mobile renders mobile handsets catalog with brand filters', async () => {
@@ -96,6 +100,13 @@ test('GET /mobile renders mobile handsets catalog with brand filters', async () 
   assert.ok(text.includes('OnePlus 12 5G'));
   assert.ok(text.includes('data-brand-filter="Apple"'));
   assert.ok(text.includes('data-brand-filter="Samsung"'));
+});
+
+test('GET /enquiry renders B2B handset enquiry page', async () => {
+  const { status, text } = await fetchRoute('/enquiry');
+  assert.equal(status, 200);
+  assert.ok(text.includes('Product &amp; Handset Enquiry'));
+  assert.ok(text.includes('Required Contact Details'));
 });
 
 test('GET /utilities renders utility services directory', async () => {
@@ -113,6 +124,15 @@ test('GET /gift-cards renders gift voucher catalog with categories', async () =>
   assert.ok(text.includes('Amazon Pay Gift Card'));
   assert.ok(text.includes('Flipkart Digital Voucher'));
   assert.ok(text.includes('data-voucher-tab="E-Commerce"'));
+});
+
+test('GET /gift-cards/:slug renders gift card detail page with amounts', async () => {
+  const { status, text } = await fetchRoute('/gift-cards/amazon-pay');
+  assert.equal(status, 200);
+  assert.ok(text.includes('Amazon Pay'));
+  assert.ok(text.includes('Gift card value'));
+  assert.ok(text.includes('amount-chips-group'));
+  assert.ok(text.includes('How gift cards work'));
 });
 
 test('POST /api/enquiries validates input and creates tracking reference', async () => {

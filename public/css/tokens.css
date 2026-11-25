@@ -105,7 +105,7 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Fluid Modular Type Scale */
-  --text-hero: clamp(2.25rem, 1.75rem + 2.5vw, 4.25rem);   /* 36px - 68px viewport fit */
+  --text-hero: clamp(1.85rem, 1.35rem + 1.8vw, 3.15rem);   /* 30px - 50px viewport fit */
   --text-display: clamp(1.85rem, 1.45rem + 1.8vw, 3.25rem); /* 30px - 52px */
   --text-4xl: clamp(1.65rem, 1.25rem + 1.5vw, 2.5rem);     /* 26px - 40px */
   --text-3xl: clamp(1.4rem, 1.15rem + 1.2vw, 2rem);        /* 22px - 32px */

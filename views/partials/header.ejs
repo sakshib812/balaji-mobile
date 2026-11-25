@@ -2,20 +2,25 @@
   <div class="container site-header__container">
     <!-- Brand Logo -->
     <a href="/" class="site-header__logo-link" aria-label="<%= business.brandName %> home">
-      <img src="/images/brand/logo.svg" alt="<%= business.brandName %>" width="200" height="40" class="site-header__logo-img">
+      <img src="/images/brand/logo.svg" alt="<%= business.brandName %>" width="106" height="38" class="site-header__logo-img">
     </a>
 
     <!-- Desktop Navigation -->
     <nav class="site-nav" aria-label="Main Navigation">
       <ul class="site-nav__list">
         <li class="site-nav__item">
-          <a href="/mobile" class="site-nav__link <%= currentPath === '/mobile' ? 'is-active' : '' %>" <%= currentPath === '/mobile' ? 'aria-current="page"' : '' %>>
-            Mobile Phones
+          <a href="/" class="site-nav__link <%= currentPath === '/' ? 'is-active' : '' %>" <%= currentPath === '/' ? 'aria-current="page"' : '' %>>
+            Home
           </a>
         </li>
         <li class="site-nav__item">
-          <a href="/utilities" class="site-nav__link <%= currentPath === '/utilities' ? 'is-active' : '' %>" <%= currentPath === '/utilities' ? 'aria-current="page"' : '' %>>
-            Utility Bills
+          <a href="/#services" class="site-nav__link" data-scroll-anchor>
+            Services
+          </a>
+        </li>
+        <li class="site-nav__item">
+          <a href="/#brands" class="site-nav__link" data-scroll-anchor>
+            Brands
           </a>
         </li>
         <li class="site-nav__item">
@@ -24,13 +29,8 @@
           </a>
         </li>
         <li class="site-nav__item">
-          <a href="/tools/gift-card-balance" class="site-nav__link <%= currentPath === '/tools/gift-card-balance' ? 'is-active' : '' %>" <%= currentPath === '/tools/gift-card-balance' ? 'aria-current="page"' : '' %>>
-            Balance Tool
-          </a>
-        </li>
-        <li class="site-nav__item">
-          <a href="/contact" class="site-nav__link <%= currentPath === '/contact' ? 'is-active' : '' %>" <%= currentPath === '/contact' ? 'aria-current="page"' : '' %>>
-            Contact
+          <a href="/#faq" class="site-nav__link" data-scroll-anchor>
+            FAQ
           </a>
         </li>
       </ul>
@@ -38,19 +38,12 @@
 
     <!-- Header Actions -->
     <div class="site-header__actions">
-      <!-- Click-to-call button (Shown only if phone.tel is configured) -->
-      <% if (hasValue(business.phone.tel)) { %>
-        <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--sm btn--primary header-call-btn" aria-label="Call Balaji Mobile at <%= business.phone.display %>">
-          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <span class="header-call-btn__text"><%= business.phone.display %></span>
-        </a>
-      <% } %>
-
-      <!-- Retailer B2B Portal Login -->
-      <a href="/retailer/login" class="btn btn--sm btn--secondary header-portal-btn <%= currentPath === '/retailer/login' ? 'is-active' : '' %>" <%= currentPath === '/retailer/login' ? 'aria-current="page"' : '' %>>
-        Retailer Login
+      <!-- Talk to us Tab / Button (Redirects to Contact Details) -->
+      <a href="/contact" class="btn btn--sm btn--primary header-talk-btn" aria-label="Talk to us - Contact <%= business.brandName %>">
+        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 15px; height: 15px; margin-right: 6px;">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Talk to us</span>
       </a>
 
       <!-- Mobile Navigation Hamburger Toggle -->
@@ -72,13 +65,13 @@
           </a>
         </li>
         <li>
-          <a href="/mobile" class="mobile-nav__link <%= currentPath === '/mobile' ? 'is-active' : '' %>" <%= currentPath === '/mobile' ? 'aria-current="page"' : '' %>>
-            Mobile Phones
+          <a href="/#services" class="mobile-nav__link" data-scroll-anchor>
+            Services
           </a>
         </li>
         <li>
-          <a href="/utilities" class="mobile-nav__link <%= currentPath === '/utilities' ? 'is-active' : '' %>" <%= currentPath === '/utilities' ? 'aria-current="page"' : '' %>>
-            Utility Bills
+          <a href="/#brands" class="mobile-nav__link" data-scroll-anchor>
+            Brands
           </a>
         </li>
         <li>
@@ -87,26 +80,16 @@
           </a>
         </li>
         <li>
-          <a href="/tools/gift-card-balance" class="mobile-nav__link <%= currentPath === '/tools/gift-card-balance' ? 'is-active' : '' %>" <%= currentPath === '/tools/gift-card-balance' ? 'aria-current="page"' : '' %>>
-            Balance Tool
-          </a>
-        </li>
-        <li>
-          <a href="/contact" class="mobile-nav__link <%= currentPath === '/contact' ? 'is-active' : '' %>" <%= currentPath === '/contact' ? 'aria-current="page"' : '' %>>
-            Contact
+          <a href="/#faq" class="mobile-nav__link" data-scroll-anchor>
+            FAQ
           </a>
         </li>
       </ul>
 
       <div class="mobile-nav__actions">
-        <a href="/retailer/login" class="btn btn--secondary btn--lg" style="width: 100%;">
-          Retailer Login
+        <a href="/contact" class="btn btn--primary btn--lg" style="width: 100%;">
+          Talk to us &rarr;
         </a>
-        <% if (hasValue(business.phone.tel)) { %>
-          <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--primary btn--lg" style="width: 100%;">
-            Call <%= business.phone.display %>
-          </a>
-        <% } %>
       </div>
     </div>
   </nav>

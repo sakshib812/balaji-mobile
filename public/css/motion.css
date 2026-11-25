@@ -97,7 +97,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-bottom: var(--space-3);
+  margin-bottom: clamp(18px, 2.5vh, 28px);
   animation: eyebrowEntrance 500ms var(--ease-out) forwards;
 }
 
@@ -118,6 +118,8 @@
   overflow: hidden;
   vertical-align: top;
   margin-right: 0.2em;
+  padding-top: 0.12em;
+  margin-top: -0.12em;
 }
 
 .hero-word {

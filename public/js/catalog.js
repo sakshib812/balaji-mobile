@@ -21,13 +21,37 @@
 
     if (!modal || !form) return;
 
+    // Close Modal on any [data-modal-close] click (Cancel button, (X) button, Done button)
+    document.addEventListener('click', function (e) {
+      const closeBtn = e.target.closest('[data-modal-close]');
+      if (!closeBtn) return;
+      e.preventDefault();
+      if (typeof modal.close === 'function') {
+        modal.close();
+      }
+    });
+
+    // Close Modal on Backdrop Click
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal && typeof modal.close === 'function') {
+        modal.close();
+      }
+    });
+
+    // Close Modal on Escape Key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.open && typeof modal.close === 'function') {
+        modal.close();
+      }
+    });
+
     // Open Modal from any element marked with [data-enquiry-trigger]
     document.addEventListener('click', function (e) {
       const trigger = e.target.closest('[data-enquiry-trigger]');
       if (!trigger) return;
 
       const type = trigger.getAttribute('data-type') || 'general';
-      const title = trigger.getAttribute('data-title') || 'Balaji Mobile Service';
+      const title = trigger.getAttribute('data-title') || 'श्री Bala Ji Mobile Service';
       const brand = trigger.getAttribute('data-brand') || '';
       const itemId = trigger.getAttribute('data-id') || '';
 
@@ -37,7 +61,7 @@
       successView.style.display = 'none';
       submitError.style.display = 'none';
       submitBtn.disabled = false;
-      submitBtn.innerText = 'Confirm & Request Callback';
+      submitBtn.innerText = 'Submit Enquiry & Request Call';
 
       // Set Hidden Values
       document.getElementById('enquiry-type').value = type;
@@ -54,87 +78,82 @@
       bannerTitle.innerText = title;
 
       // Dynamic Section Toggles
+      const itemBanner = document.getElementById('modal-item-banner');
       const mobileFields = document.getElementById('mobile-specific-fields');
       const utilityFields = document.getElementById('utility-specific-fields');
       const voucherFields = document.getElementById('voucher-specific-fields');
 
-      mobileFields.style.display = 'none';
-      utilityFields.style.display = 'none';
-      voucherFields.style.display = 'none';
+      modal.setAttribute('data-enquiry-type', type);
+      if (itemBanner) itemBanner.style.display = 'flex';
+      if (mobileFields) mobileFields.style.display = 'none';
+      if (utilityFields) utilityFields.style.display = 'none';
+      if (voucherFields) voucherFields.style.display = 'none';
 
       if (type === 'mobile') {
-        modalEyebrow.innerText = 'Smartphone Booking';
-        modalTitle.innerText = 'Book ' + title;
-        bannerSubtitle.innerText = 'Brand: ' + (brand || 'Handset') + ' · Store Pickup / Delivery';
-        mobileFields.style.display = 'block';
+        modalEyebrow.innerText = 'B2B Handset Enquiry';
+        modalTitle.innerText = 'Enquire for ' + title;
+        bannerSubtitle.innerText = 'Brand: ' + (brand || 'Handset') + ' · Direct Dealer Pricing · Maur Mandi';
+        if (mobileFields) mobileFields.style.display = 'block';
 
-        // Populate Variants
+        // Populate Variants WITHOUT Prices
         const variantSelect = document.getElementById('modal-variant-select');
-        variantSelect.innerHTML = '';
-        let variants = [];
-        try {
-          variants = JSON.parse(trigger.getAttribute('data-variants') || '[]');
-        } catch (err) {}
-        if (variants.length > 0) {
-          variants.forEach(function (v) {
-            const opt = document.createElement('option');
-            opt.value = v.storage + ' / ' + v.ram + ' (₹' + v.price.toLocaleString('en-IN') + ')';
-            opt.innerText = v.storage + ' / ' + v.ram + ' - ₹' + v.price.toLocaleString('en-IN');
-            variantSelect.appendChild(opt);
-          });
-        } else {
-          variantSelect.innerHTML = '<option value="Standard">Standard Model</option>';
-        }
-
-        // Populate Colors
-        const colorSelect = document.getElementById('modal-color-select');
-        colorSelect.innerHTML = '';
-        let colors = [];
-        try {
-          colors = JSON.parse(trigger.getAttribute('data-colors') || '[]');
-        } catch (err) {}
-        if (colors.length > 0) {
-          colors.forEach(function (c) {
-            const opt = document.createElement('option');
-            opt.value = c;
-            opt.innerText = c;
-            colorSelect.appendChild(opt);
-          });
-        } else {
-          colorSelect.innerHTML = '<option value="Default">Any Available Color</option>';
+        if (variantSelect) {
+          variantSelect.innerHTML = '';
+          let variants = [];
+          try {
+            variants = JSON.parse(trigger.getAttribute('data-variants') || '[]');
+          } catch (err) {}
+          if (variants.length > 0) {
+            variants.forEach(function (v) {
+              const opt = document.createElement('option');
+              const label = v.storage + (v.ram ? ' · ' + v.ram : '');
+              opt.value = label;
+              opt.innerText = label;
+              variantSelect.appendChild(opt);
+            });
+          } else {
+            variantSelect.innerHTML = '<option value="Standard">Standard Model</option>';
+          }
         }
       } else if (type === 'utility') {
         modalEyebrow.innerText = 'Utility Bill Settlement';
         modalTitle.innerText = title;
         bannerSubtitle.innerText = 'Provider: ' + (brand || 'National Biller') + ' · Instant Receipt';
-        utilityFields.style.display = 'block';
+        if (utilityFields) utilityFields.style.display = 'block';
       } else if (type === 'voucher') {
         modalEyebrow.innerText = 'Brand Gift Card';
         modalTitle.innerText = 'Order ' + title;
-        bannerSubtitle.innerText = 'Instant Digital Voucher Delivery';
-        voucherFields.style.display = 'block';
+        if (itemBanner) itemBanner.style.display = 'none';
+        if (voucherFields) voucherFields.style.display = 'block';
 
         // Populate Denominations
         const denomSelect = document.getElementById('modal-denomination-select');
-        denomSelect.innerHTML = '';
-        let denoms = [];
-        try {
-          denoms = JSON.parse(trigger.getAttribute('data-denominations') || '[]');
-        } catch (err) {}
-        if (denoms.length > 0) {
-          denoms.forEach(function (d) {
-            const opt = document.createElement('option');
-            opt.value = d;
-            opt.innerText = '₹' + d.toLocaleString('en-IN');
-            denomSelect.appendChild(opt);
-          });
-        } else {
-          denomSelect.innerHTML = '<option value="1000">₹1,000</option>';
+        if (denomSelect) {
+          denomSelect.innerHTML = '';
+          let denoms = [];
+          try {
+            denoms = JSON.parse(trigger.getAttribute('data-denominations') || '[]');
+          } catch (err) {}
+          if (denoms.length > 0) {
+            denoms.forEach(function (d) {
+              const opt = document.createElement('option');
+              opt.value = d;
+              opt.innerText = '₹' + Number(d).toLocaleString('en-IN');
+              denomSelect.appendChild(opt);
+            });
+          } else {
+            denomSelect.innerHTML = '<option value="1000">₹1,000</option>';
+          }
+
+          const selectedAmt = trigger.getAttribute('data-selected-amount');
+          if (selectedAmt) {
+            denomSelect.value = selectedAmt;
+          }
         }
       } else {
         modalEyebrow.innerText = 'Customer Desk';
         modalTitle.innerText = 'General Store Enquiry';
-        bannerSubtitle.innerText = 'Balaji Mobile Showroom · Maur Mandi';
+        bannerSubtitle.innerText = 'श्री Bala Ji Mobile Showroom · Maur Mandi';
       }
 
       // Show Modal
@@ -157,28 +176,28 @@
       const consentError = document.getElementById('consent-error');
 
       // Clear Errors
-      nameError.style.display = 'none';
-      phoneError.style.display = 'none';
-      consentError.style.display = 'none';
-      submitError.style.display = 'none';
+      if (nameError) nameError.style.display = 'none';
+      if (phoneError) phoneError.style.display = 'none';
+      if (consentError) consentError.style.display = 'none';
+      if (submitError) submitError.style.display = 'none';
 
       let isValid = true;
 
       if (!nameInput.value || nameInput.value.trim().length < 2) {
-        nameError.style.display = 'block';
+        if (nameError) nameError.style.display = 'block';
         nameInput.focus();
         isValid = false;
       }
 
-      const phoneClean = phoneInput.value.replace(/\D/g, '');
+      const phoneClean = (phoneInput.value || '').replace(/\D/g, '');
       if (phoneClean.length !== 10) {
-        phoneError.style.display = 'block';
+        if (phoneError) phoneError.style.display = 'block';
         if (isValid) phoneInput.focus();
         isValid = false;
       }
 
-      if (!consentInput.checked) {
-        consentError.style.display = 'block';
+      if (consentInput && !consentInput.checked) {
+        if (consentError) consentError.style.display = 'block';
         isValid = false;
       }
 
@@ -186,10 +205,11 @@
 
       // Submit Payload
       submitBtn.disabled = true;
-      submitBtn.innerText = 'Transmitting Request...';
+      submitBtn.innerText = 'Submitting Request...';
 
       const formData = new FormData(form);
       const payload = Object.fromEntries(formData.entries());
+      payload.customerPhone = phoneClean;
 
       try {
         const response = await fetch('/api/enquiries', {
@@ -206,15 +226,15 @@
         if (response.ok && data.success) {
           formView.style.display = 'none';
           successView.style.display = 'block';
-          successRef.innerText = data.reference || 'BM-REQ-SUCCESS';
+          if (successRef) successRef.innerText = data.reference || 'BM-REQ-SUCCESS';
         } else {
           throw new Error(data.message || 'Server returned an error.');
         }
       } catch (err) {
         submitBtn.disabled = false;
-        submitBtn.innerText = 'Confirm & Request Callback';
-        submitError.style.display = 'flex';
-        submitErrorMsg.innerText = 'Unable to send enquiry right now. Please call us directly at 94170-24178.';
+        submitBtn.innerText = 'Submit Enquiry & Request Call';
+        if (submitError) submitError.style.display = 'flex';
+        if (submitErrorMsg) submitErrorMsg.innerText = 'Unable to send enquiry right now. Please call us directly at 94170-24178.';
       }
     });
   }
@@ -227,10 +247,9 @@
     if (!catalogGrid) return;
 
     const brandButtons = document.querySelectorAll('[data-brand-filter]');
-    const budgetSelect = document.getElementById('budget-filter');
     const sortSelect = document.getElementById('sort-filter');
     const searchInput = document.getElementById('catalog-search');
-    const cards = Array.from(catalogGrid.querySelectorAll('.phone-card'));
+    const cards = Array.from(catalogGrid.querySelectorAll('.b2b-phone-card, .phone-card'));
     const emptyState = document.getElementById('catalog-empty-state');
     const countBadge = document.getElementById('catalog-count-badge');
 
@@ -238,41 +257,39 @@
 
     function filterAndSortCards() {
       const searchTerm = (searchInput ? searchInput.value : '').toLowerCase().trim();
-      const budgetValue = budgetSelect ? budgetSelect.value : 'all';
       const sortValue = sortSelect ? sortSelect.value : 'popular';
 
       let visibleCount = 0;
 
       cards.forEach(function (card) {
-        const brand = card.getAttribute('data-brand') || '';
-        const model = card.getAttribute('data-model') || '';
-        const price = parseInt(card.getAttribute('data-price') || '0', 10);
+        const brand = (card.getAttribute('data-brand') || '').toLowerCase().trim();
+        const model = (card.getAttribute('data-model') || '').toLowerCase().trim();
         const text = (brand + ' ' + model).toLowerCase();
 
-        // Brand Match
-        const matchesBrand = activeBrand === 'all' || brand.toLowerCase() === activeBrand.toLowerCase();
+        // Exact Brand Match (or all)
+        const targetBrand = activeBrand.toLowerCase().trim();
+        const matchesBrand = targetBrand === 'all' || brand === targetBrand;
 
         // Search Match
         const matchesSearch = !searchTerm || text.includes(searchTerm);
 
-        // Budget Match
-        let matchesBudget = true;
-        if (budgetValue === 'under-20k') matchesBudget = price < 20000;
-        else if (budgetValue === '20k-40k') matchesBudget = price >= 20000 && price <= 40000;
-        else if (budgetValue === '40k-70k') matchesBudget = price >= 40000 && price <= 70000;
-        else if (budgetValue === 'above-70k') matchesBudget = price > 70000;
-
-        const isVisible = matchesBrand && matchesSearch && matchesBudget;
-        card.style.display = isVisible ? 'flex' : 'none';
-        if (isVisible) visibleCount++;
+        const isVisible = matchesBrand && matchesSearch;
+        if (isVisible) {
+          card.classList.remove('is-hidden');
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.classList.add('is-hidden');
+          card.style.display = 'none';
+        }
       });
 
       // Sorting
-      const visibleCards = cards.filter(c => c.style.display !== 'none');
-      if (sortValue === 'price-asc') {
-        visibleCards.sort((a, b) => parseInt(a.getAttribute('data-price')) - parseInt(b.getAttribute('data-price')));
-      } else if (sortValue === 'price-desc') {
-        visibleCards.sort((a, b) => parseInt(b.getAttribute('data-price')) - parseInt(a.getAttribute('data-price')));
+      const visibleCards = cards.filter(c => !c.classList.contains('is-hidden'));
+      if (sortValue === 'model-asc') {
+        visibleCards.sort((a, b) => (a.getAttribute('data-model') || '').localeCompare(b.getAttribute('data-model') || ''));
+      } else if (sortValue === 'brand-asc') {
+        visibleCards.sort((a, b) => (a.getAttribute('data-brand') || '').localeCompare(b.getAttribute('data-brand') || ''));
       }
       visibleCards.forEach(card => catalogGrid.appendChild(card));
 
@@ -288,14 +305,19 @@
     // Bind Brand Tabs
     brandButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        brandButtons.forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
+        brandButtons.forEach(b => {
+          b.classList.remove('is-active', 'btn--primary');
+          b.classList.add('btn--secondary');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('is-active', 'btn--primary');
+        btn.classList.remove('btn--secondary');
+        btn.setAttribute('aria-selected', 'true');
         activeBrand = btn.getAttribute('data-brand-filter');
         filterAndSortCards();
       });
     });
 
-    if (budgetSelect) budgetSelect.addEventListener('change', filterAndSortCards);
     if (sortSelect) sortSelect.addEventListener('change', filterAndSortCards);
     if (searchInput) searchInput.addEventListener('input', filterAndSortCards);
 
@@ -303,7 +325,6 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         if (searchInput) searchInput.value = '';
-        if (budgetSelect) budgetSelect.value = 'all';
         if (sortSelect) sortSelect.value = 'popular';
         const allBtn = document.querySelector('[data-brand-filter="all"]');
         if (allBtn) allBtn.click();

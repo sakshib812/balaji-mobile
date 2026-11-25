@@ -1,71 +1,219 @@
-<!-- Balaji Mobile: Contact Showroom & Enquiry (/contact) -->
+<!-- Balaji Mobile: Contact Showroom & Customer Desk (/contact) -->
 
-<section style="padding: var(--space-12) 0 var(--space-8) 0; background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg) 100%); border-bottom: 1px solid var(--color-border-subtle);">
+<section class="section--bg" style="padding: clamp(32px, 5vh, 60px) 0 clamp(20px, 3vh, 40px) 0; border-bottom: 1px solid var(--color-line);">
   <div class="container">
-    <div style="max-width: 800px;" class="reveal">
-      <span class="badge badge--accent" style="margin-bottom: var(--space-2);">Customer Support Desk</span>
-      <h1>Visit Our Showroom &amp; Get in Touch</h1>
-      <p style="color: var(--color-text-muted); font-size: var(--text-lg); margin: 0;">
-        Have a question about a phone model, screen glass replacement, or utility bill? Call our team or visit us in Maur Mandi.
+    <div style="max-width: 760px;" class="reveal">
+      <div class="contact-eyebrow">
+        <span class="contact-eyebrow-line" aria-hidden="true"></span>
+        <span>Customer Support Desk</span>
+      </div>
+      <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 3.2vw, 3rem); font-weight: 800; color: var(--color-ink); margin: 0 0 10px 0; line-height: var(--leading-tight);">
+        Visit Our Showroom &amp; Connect With Us
+      </h1>
+      <p style="color: var(--color-ink-soft); font-size: var(--text-base); margin: 0; line-height: var(--leading-normal);">
+        Have questions regarding 5G smartphone availability, tempered screen glass, utility clearing, or digital brand vouchers? Our Maur Mandi team is at your service.
       </p>
     </div>
   </div>
 </section>
 
-<!-- Contact Info & Direct Enquiry Form Grid -->
-<section style="padding: var(--space-12) 0 var(--space-20) 0;">
+<!-- Unified Contact Section (Travel_GC UI Architecture with Balaji Mobile Editorial Theme) -->
+<section id="contact" class="home-contact-section" style="border-top: none;">
   <div class="container">
-    <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-10);" class="contact-grid">
-      <!-- Store Identity & Address Card -->
-      <div style="display: flex; flex-direction: column; gap: var(--space-6);">
-        <div class="card reveal">
-          <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4);">
-            <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(37, 99, 235, 0.1); color: var(--color-accent); display: flex; align-items: center; justify-content: center;" aria-hidden="true">
-              <svg class="ui-icon" style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <div>
-              <h2 style="font-size: var(--text-xl); margin-bottom: 2px;"><%= business.brandName %></h2>
-              <span style="font-size: var(--text-xs); color: var(--color-text-muted);"><%= business.legalName %></span>
+    <div class="home-contact-grid">
+      <!-- Left Column: Eyebrow, Heading, Subtitle, Contact Details -->
+      <div class="home-contact-info-col reveal">
+        <div class="contact-eyebrow">
+          <span class="contact-eyebrow-line" aria-hidden="true"></span>
+          <span>Store Details</span>
+        </div>
+        <h2 id="contact-heading" class="home-contact-title">Direct In-Store Assistance &amp; B2B Helpline</h2>
+        <p class="home-contact-subtitle">Visit our physical showroom in Maur Mandi or submit an enquiry and our authorized team will assist you promptly.</p>
+
+        <div class="contact-details-list">
+          <!-- 1. Store Address -->
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <div class="contact-detail-text">
+              <span class="contact-detail-label">STORE LOCATION</span>
+              <address class="contact-detail-val">
+                <% const addressLines = getAddressParts(); %>
+                <strong><%= addressLines[0] || 'Bus Stand Road' %></strong><br>
+                <%= addressLines.slice(1).join(', ') || 'Maur Mandi, Punjab 151509' %>
+              </address>
             </div>
           </div>
 
-          <div style="border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-4); margin-bottom: var(--space-4);">
-            <strong style="font-size: var(--text-sm); display: block; margin-bottom: var(--space-1);">Store Address:</strong>
-            <% const addressLines = getAddressParts(); %>
-            <address style="font-style: normal; font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-relaxed);">
-              <% addressLines.forEach(function(line, idx) { %>
-                <span><%= line %></span><%= idx < addressLines.length - 1 ? '<br>' : '' %>
-              <% }); %>
-            </address>
-          </div>
-
-          <div style="border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-4);">
-            <strong style="font-size: var(--text-sm); display: block; margin-bottom: var(--space-1);">Direct Telephone:</strong>
-            <p style="font-size: var(--text-lg); font-weight: 700; color: var(--color-accent); margin: 0;">
+          <!-- 2. Direct Phone -->
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <div class="contact-detail-text">
+              <span class="contact-detail-label">CALL &amp; WHATSAPP</span>
               <% if (hasValue(business.phone.tel)) { %>
-                <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" style="color: var(--color-accent); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  <span><%= business.phone.display %></span>
-                </a>
+                <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="contact-detail-link"><%= business.phone.display %></a>
               <% } else { %>
-                <%= business.phone.display %>
+                <span class="contact-detail-val"><%= business.phone.display %></span>
               <% } %>
-            </p>
-            <span style="font-size: var(--text-xs); color: var(--color-text-muted);">Available Monday to Saturday</span>
+              <span style="font-size: 0.8rem; color: var(--color-ink-soft); margin-top: 2px;">Monday – Sunday &middot; 9:00 AM – 9:00 PM</span>
+            </div>
+          </div>
+
+          <!-- 3. Authorized Business -->
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+            </span>
+            <div class="contact-detail-text">
+              <span class="contact-detail-label">BUSINESS IDENTITY</span>
+              <span class="contact-detail-val"><%= business.legalName %></span>
+              <span style="font-size: 0.8rem; color: var(--color-ink-soft); margin-top: 2px;">Authorized Retail, B2B Device Quotes &amp; Gifting Desk</span>
+            </div>
+          </div>
+
+          <!-- 4. Quality & Invoice -->
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
+            <div class="contact-detail-text">
+              <span class="contact-detail-label">ASSURANCE</span>
+              <span class="contact-detail-val">100% Genuine Box Packs</span>
+              <span style="font-size: 0.8rem; color: var(--color-ink-soft); margin-top: 2px;">Official Brand Warranty &amp; Certified Bill Documentation</span>
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- Deals In Recap Box -->
-        <div class="card reveal reveal--delay-1" style="background: var(--color-surface-hover); border-color: var(--color-border-subtle);">
-          <h3 style="font-size: var(--text-base); margin-bottom: var(--space-3);">Services Offered in Store:</h3>
-          <ul style="display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text);">
-            <li>✓ All kinds of new mobile handsets across major brands</li>
-            <li>✓ Mobile glass (screen protector &amp; replacement glass)</li>
-            <li>✓ Fancy designer covers &amp; phone protection cases</li>
-            <li>✓ Premium accessories, fast chargers &amp; cables</li>
-            <li>✓ Utility bill payments &amp; mobile/DTH recharges</li>
-            <li>✓ Brand gift cards &amp; digital vouchers</li>
-          </ul>
+      <!-- Right Column: Enquiry Form Card -->
+      <div class="home-contact-form-col reveal reveal--delay-2">
+        <div class="hero-contact-card">
+          <!-- Active Form State -->
+          <div class="hero-form-inner" id="contact-form-inner">
+            <div class="hero-card-header">
+              <h3 id="hero-card-title" class="hero-card-title">Talk to our store team</h3>
+              <p class="hero-card-subtitle">Tell us what you need and we will call or WhatsApp you directly.</p>
+            </div>
+
+            <!-- Global Error Banner -->
+            <div id="contact-form-error" class="form-global-error" role="alert" style="display: none;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span id="contact-error-text">Please fill in required fields.</span>
+            </div>
+
+            <form id="contact-main-form" class="hero-form-body" novalidate>
+              <!-- Row 1: Name fields -->
+              <div class="form-grid-2col">
+                <div class="form-floating-group">
+                  <input type="text" id="contact-firstname" name="firstName" class="form-floating-input" placeholder=" " required autocomplete="given-name" />
+                  <label for="contact-firstname" class="form-floating-label">First Name *</label>
+                </div>
+                <div class="form-floating-group">
+                  <input type="text" id="contact-lastname" name="lastName" class="form-floating-input" placeholder=" " required autocomplete="family-name" />
+                  <label for="contact-lastname" class="form-floating-label">Last Name *</label>
+                </div>
+              </div>
+
+              <!-- Row 2: Mobile & Email -->
+              <div class="form-grid-2col">
+                <div class="form-floating-group">
+                  <span class="field-phone-prefix">+91</span>
+                  <input type="tel" id="contact-mobile" name="mobile" class="form-floating-input phone-input" placeholder=" " maxlength="10" required />
+                  <label for="contact-mobile" class="form-floating-label phone-label">Mobile Number *</label>
+                </div>
+                <div class="form-floating-group">
+                  <input type="email" id="contact-email" name="email" class="form-floating-input" placeholder=" " />
+                  <label for="contact-email" class="form-floating-label">Email (Optional)</label>
+                </div>
+              </div>
+
+              <!-- Row 3: User Type & Business Name -->
+              <div class="form-grid-2col">
+                <div class="form-floating-group has-value">
+                  <select id="contact-usertype" name="userType" class="form-floating-select">
+                    <option value="Customer">Retail Customer</option>
+                    <option value="Retailer">Merchant / Retailer</option>
+                    <option value="Wholesale">Wholesale Partner</option>
+                  </select>
+                  <label for="contact-usertype" class="form-floating-label">I am a *</label>
+                </div>
+                <div class="form-floating-group">
+                  <input type="text" id="contact-business" name="businessName" class="form-floating-input" placeholder=" " />
+                  <label for="contact-business" class="form-floating-label">Shop / Business</label>
+                </div>
+              </div>
+
+              <!-- Row 4: Service Interested In -->
+              <div class="form-floating-group has-value">
+                <select id="contact-interest" name="serviceInterest" class="form-floating-select">
+                  <option value="5G Mobile Handsets">New 5G Mobile Handsets</option>
+                  <option value="Utility Bill Clearance">Utility Bill Clearance &amp; Recharges</option>
+                  <option value="Digital Gift Cards">Digital Brand Gift Cards</option>
+                  <option value="Screen Glass & Accessories">Screen Protection Glass &amp; Accessories</option>
+                  <option value="Retailer Partnership">B2B Retailer Partnership</option>
+                </select>
+                <label for="contact-interest" class="form-floating-label">Interested in *</label>
+              </div>
+
+              <!-- Row 5: Message -->
+              <div class="form-floating-group">
+                <textarea id="contact-message" name="message" class="form-floating-input" style="height: 74px; padding-top: 24px; resize: none;" rows="2" placeholder=" "></textarea>
+                <label for="contact-message" class="form-floating-label">Your Message or Query (Optional)</label>
+              </div>
+
+              <!-- Consent Checkbox -->
+              <div class="form-checkbox-group">
+                <label class="custom-checkbox-wrapper">
+                  <input type="checkbox" id="contact-consent" name="consent" checked required class="custom-checkbox-input" />
+                  <span class="custom-checkbox-box" aria-hidden="true">
+                    <svg class="custom-checkbox-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="custom-checkbox-label">
+                    I agree to receive a callback and enquiry updates from श्री Bala Ji Mobile team.
+                  </span>
+                </label>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" id="contact-submit-btn" class="btn btn--primary btn-block form-submit-btn">
+                <span>Request a Callback &rarr;</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Success State -->
+          <div id="contact-form-success" class="form-success-card" style="display: none;" role="region" aria-live="polite">
+            <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+            <h3 class="success-title">Thank you! We've received your enquiry.</h3>
+            <p class="success-desc">
+              Your tracking reference: <strong id="contact-success-ref" style="color: var(--color-crimson);">BM-2026-CONFIRMED</strong>
+            </p>
+            <p style="font-size: 0.85rem; color: var(--color-ink-soft); margin-bottom: 20px;">
+              Our store desk in Maur Mandi has received your request and will call or WhatsApp you shortly.
+            </p>
+            <button type="button" id="contact-reset-btn" class="btn btn--secondary btn--sm">
+              Submit Another Enquiry
+            </button>
+          </div>
         </div>
       </div>
     </div>

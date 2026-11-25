@@ -256,6 +256,169 @@
     });
   }
 
+  // 8. Navigation Scroll-Spy & Smooth Anchor Controller
+  function initNavScrollSpy() {
+    const isHome = window.location.pathname === '/' || window.location.pathname === '';
+    const navLinks = document.querySelectorAll('.site-nav__link, .mobile-nav__link');
+    if (!navLinks.length) return;
+
+    // Helper: update active classes & aria-current attributes
+    function setActive(targetKey) {
+      navLinks.forEach(function (link) {
+        const href = link.getAttribute('href') || '';
+        let match = false;
+
+        if (targetKey === 'services' && (href === '/#services' || href === '#services')) {
+          match = true;
+        } else if (targetKey === 'brands' && (href === '/#brands' || href === '#brands')) {
+          match = true;
+        } else if (targetKey === 'faq' && (href === '/#faq' || href === '#faq')) {
+          match = true;
+        } else if (targetKey === 'home' && (href === '/' || href === '')) {
+          match = true;
+        }
+
+        if (match) {
+          link.classList.add('is-active');
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.classList.remove('is-active');
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    if (!isHome) return;
+
+    // Scroll-Spy calculation
+    let isClickScrolling = false;
+    let scrollTimeout = null;
+
+    function evaluateScroll() {
+      if (isClickScrolling) return;
+
+      const scrollY = window.scrollY || document.documentElement.scrollTop;
+      const headerOffset = 150;
+
+      const servicesEl = document.getElementById('services');
+      const brandsEl = document.getElementById('brands');
+      const faqEl = document.getElementById('faq');
+
+      let currentSection = 'home';
+      const faqTop = faqEl ? faqEl.getBoundingClientRect().top + scrollY - headerOffset : Infinity;
+      const brandsTop = brandsEl ? brandsEl.getBoundingClientRect().top + scrollY - headerOffset : Infinity;
+      const servicesTop = servicesEl ? servicesEl.getBoundingClientRect().top + scrollY - headerOffset : Infinity;
+
+      if (scrollY >= faqTop) {
+        currentSection = 'faq';
+      } else if (scrollY >= brandsTop) {
+        currentSection = 'brands';
+      } else if (scrollY >= servicesTop) {
+        currentSection = 'services';
+      } else {
+        currentSection = 'home';
+      }
+
+      setActive(currentSection);
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        window.requestAnimationFrame(function () {
+          evaluateScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // Smooth Click & Immediate Active State Assignment
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a[href*="#"], a[href="/"]');
+      if (!link) return;
+
+      const href = link.getAttribute('href');
+      if (!href) return;
+
+      // Handle Home link click on home page
+      if (href === '/') {
+        if (window.scrollY > 10) {
+          e.preventDefault();
+          isClickScrolling = true;
+          setActive('home');
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+          if (window.history.pushState) {
+            history.pushState(null, '', '/');
+          }
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(function () {
+            isClickScrolling = false;
+            evaluateScroll();
+          }, 850);
+        }
+        return;
+      }
+
+      // Handle section anchor links
+      const match = href.match(/(?:\/|^)#([a-zA-Z0-9_-]+)$/);
+      if (match) {
+        const targetId = match[1];
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          isClickScrolling = true;
+
+          if (targetId === 'services') {
+            setActive('services');
+          } else if (targetId === 'brands') {
+            setActive('brands');
+          } else {
+            setActive(targetId);
+          }
+
+          const headerOffset = 90;
+          const elementPosition = targetEl.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo({
+            top: elementPosition - headerOffset,
+            behavior: 'smooth'
+          });
+
+          if (window.history.pushState) {
+            history.pushState(null, '', '/#' + targetId);
+          }
+
+          // Close mobile menu if open
+          const toggleBtn = document.querySelector('[data-mobile-menu-toggle]');
+          const mobileNav = document.getElementById('mobile-nav');
+          if (toggleBtn && mobileNav && toggleBtn.getAttribute('aria-expanded') === 'true') {
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            mobileNav.setAttribute('hidden', '');
+            document.body.style.overflow = '';
+          }
+
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(function () {
+            isClickScrolling = false;
+            evaluateScroll();
+          }, 850);
+        }
+      }
+    });
+
+    // Check on initial load if URL has a hash
+    if (window.location.hash === '#services') {
+      setActive('services');
+    } else if (window.location.hash === '#brands') {
+      setActive('brands');
+    } else {
+      evaluateScroll();
+    }
+  }
+
   // Document Ready Initialization
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initAll);
@@ -271,5 +434,6 @@
     initMagneticButtons();
     initRevealsAndPerformance();
     initMobileMenu();
+    initNavScrollSpy();
   }
 })();

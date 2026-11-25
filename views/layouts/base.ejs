@@ -13,8 +13,10 @@
   <meta property="og:site_name" content="<%= business.brandName %>">
   <meta property="og:type" content="website">
 
-  <!-- Favicon -->
-  <link rel="icon" href="/images/brand/logo.svg" type="image/svg+xml">
+  <!-- Favicon (Square Emblem Only) -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
 
   <!-- Progressive Enhancement: Add .js class to <html> immediately -->
   <script>document.documentElement.classList.add('js');</script>
@@ -46,5 +48,7 @@
   <!-- Deferred Scripts -->
   <script src="/js/motion.js" defer></script>
   <script src="/js/catalog.js" defer></script>
+  <script src="/js/contact-form.js" defer></script>
+  <script src="/js/hero-video.js" defer></script>
 </body>
 </html>
